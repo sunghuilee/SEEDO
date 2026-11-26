@@ -34,26 +34,45 @@ module.exports = async (req, res) => {
   const prompt = req.body && typeof req.body.prompt === 'string' ? req.body.prompt : '';
   if (!prompt || prompt.length > MAX_PROMPT) return res.status(400).json({ error: 'bad_prompt' });
 
-  try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
+  // 이 모델은 답하기 전에 '생각'을 하고, 그 생각도 max_tokens에 포함된다.
+  // 짧은 피드백에는 생각이 필요 없어서 끄고, 혹시 켜져도 답이 잘리지 않게 한도를 넉넉히 둔다.
+  const call = (noThinking) =>
+    fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
         'x-api-key': key,
         'anthropic-version': '2023-06-01',
       },
-      body: JSON.stringify({
-        model: process.env.SEEDO_MODEL || 'claude-haiku-5-5',
-        max_tokens: 600,
-        messages: [{ role: 'user', content: prompt }],
-      }),
+      body: JSON.stringify(
+        Object.assign(
+          {
+            model: process.env.SEEDO_MODEL || 'claude-haiku-5-5',
+            max_tokens: 4000,
+            messages: [{ role: 'user', content: prompt }],
+          },
+          noThinking ? { thinking: { type: 'disabled' } } : {}
+        )
+      ),
     });
+
+  try {
+    let r = await call(true);
+    if (r.status === 400) {
+      // 생각 끄기를 받지 않는 모델이면 그 설정 없이 한 번 더
+      console.error('anthropic 400 (retry without thinking setting)', (await r.text()).slice(0, 300));
+      r = await call(false);
+    }
     if (!r.ok) {
       console.error('anthropic', r.status, (await r.text()).slice(0, 300));
       return res.status(502).json({ error: 'upstream' });
     }
     const data = await r.json();
     const text = (data.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
+    if (!text.trim()) {
+      console.error('anthropic empty text, stop_reason:', data.stop_reason);
+      return res.status(502).json({ error: 'empty' });
+    }
     return res.status(200).json({ text });
   } catch (e) {
     console.error('feedback', e && e.message);
