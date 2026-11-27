@@ -647,7 +647,9 @@ try{const v=localStorage.getItem('seedo:v3');if(v)S=Object.assign(S,JSON.parse(v
 if(!S.ans)S.ans={};
 if((S.warm||S.re||S.final||S.p1||S.p5)&&!S.ans.g1)S.ans.g1={warm:S.warm||'',re:S.re||'',final:S.final||'',p1:S.p1||null,p5:S.p5||null};
 ['warm','re','final','p1','p5'].forEach(k=>{delete S[k]});
-const AN=()=>S.ans[V.L.id]||(S.ans[V.L.id]={warm:'',re:'',final:'',p1:null,p5:null});
+const AN=()=>{const a=S.ans[V.L.id]||(S.ans[V.L.id]={warm:'',re:'',final:'',p1:null,p5:null});if(!a.miss)a.miss={};return a};
+/* 오답 기록: 실습마다 처음 틀린 답만 남김 */
+const miss=(k,v)=>{const a=AN();if(!a.miss[k]){a.miss[k]=v;save()}};
 const save=()=>{try{localStorage.setItem('seedo:v3',JSON.stringify(S))}catch(e){}};
 /* 날짜·연속 학습: 실제 학습한 날짜(S.days)로 계산 */
 const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -798,7 +800,7 @@ function my(){
   const dayHtml=[...days].map((c,i)=>{
     const k=c==='d'?'done':c==='t'?'today':c==='T'?'today done':c==='m'?'miss '+mc:'';
     return `<div class="day ${k}"><span class="dot">${c==='.'?'':I.sun}</span>${c==='t'||c==='T'?'오늘':names[i]}</div>`}).join('');
-  const recs=S.records;
+  const recs=S.records.filter(r=>r.miss);
   return `<section class="screen">
     <header class="my-top"><h1>MY</h1>
       <img class="char" style="${st.pos}" src="${A(st.img)}" alt="">
@@ -809,10 +811,11 @@ function my(){
       <div class="days">${dayHtml}</div></section>
     <div class="rec-head"><h2 class="sec-title">나의 기록</h2>${recs.length?`<span class="count">${recs.length}</span>`:''}</div>
     <div class="records">${recs.length?recs.map(r=>`<article class="card record tall">
-      <div class="top"><span class="tag">${esc(r.tag)}</span><span class="tag outline">주관식</span><span class="date">${esc(r.date)}</span></div>
-      <h3>${esc(r.q)}</h3><p class="ans">${esc(r.ans)}</p>
+      <div class="top"><span class="tag">${esc(r.tag)}</span>${r.sub?'<span class="tag outline">주관식</span>':''}<span class="date">${esc(r.date)}</span></div>
+      <h3>${esc(r.q)}</h3><p class="ans">${r.sub?`<b style="color:var(--warn)">${r.score}점</b> · `:'내 답 · '}${esc(r.ans)}</p>
+      ${r.right?`<p class="ans" style="background:none;padding:0 2px;color:var(--green);font-weight:700">정답 · ${esc(r.right)}</p>`:''}
       <button class="again" data-act="start" data-id="${r.id}" style="margin-top:6px">다시 풀기</button>
-    </article>`).join(''):`<div class="card empty-note" style="margin:0">아직 기록이 없어요.<br>학습을 끝내면 내가 쓴 답이 여기에 쌓여요.</div>`}</div>
+    </article>`).join(''):`<div class="card empty-note" style="margin:0">아직 틀린 문제가 없어요.<br>틀린 문제와 50점 이하 주관식 답이 여기에 모여요.</div>`}</div>
   </section>${tabbar()}
   ${V.settings?`<div class="dim" data-act="settings"></div>
   <div class="settings" role="dialog" aria-label="설정">
@@ -1488,7 +1491,7 @@ function lesson(){
       <div class="compare"><section class="card mine"><b>처음 쓴 느낌 · Warm-Up</b>${esc(a.warm)}</section>
         ${a.re?`<section class="card mine"><b><span>개념을 배우고 다시 쓴 답 · 실습 1</span></b>${esc(a.re)}</section>`:''}
         <section class="card mine"><b><span>마지막에 쓴 피드백 · 실습 5 · ${b}점</span></b>${esc(a.final)}</section></div>
-      <div class="stack"><button class="btn primary" data-act="home">홈으로</button><button class="btn ghost" data-act="tomy">내 기록 보기</button></div></div>`;
+      <div class="stack"><button class="btn primary" data-act="home">홈으로</button><button class="btn ghost" data-act="tomy">틀린 문제 보기</button></div></div>`;
   }
   let fb='';
   if(V.busy){fb=`<div class="sheet-dim" style="background:rgba(0,0,0,.18)"></div><div class="sheet fbk" role="status"><div class="voice"><img src="${A('char-think')}" alt=""><span class="bubble">음… 읽는 중<span class="dotdot"></span></span></div></div>`}
@@ -1555,7 +1558,7 @@ const ACT={
   exit(){V.view='tabs';render()},
   poke(e){const b=document.getElementById('hb');e.classList.remove('jump');b.classList.remove('swap');void e.offsetWidth;e.classList.add('jump');b.textContent=POKES[pokeN++%POKES.length];b.classList.add('swap')},
   go(e){const id=V.L.id;V.L.step=e.dataset.step;V.L.draft='';if(!S.done[id])S.prog[id]=0;render()},
-  warm(){const t=V.L.draft.trim();if(t.length<2)return;const a=AN();a.warm=t;a.re='';a.p1=null;save();V.L.step='concept';V.L.ci=0;V.L.draft='';render()},
+  warm(){const t=V.L.draft.trim();if(t.length<2)return;const a=AN();a.warm=t;a.re='';a.p1=null;a.miss={};save();V.L.step='concept';V.L.ci=0;V.L.draft='';render()},
   cnext(){const n=LS[V.L.id].concepts.length;if(V.L.ci<n-1){V.L.ci++;render()}else{V.L.step='practice';V.L.pi=0;V.L.draft='';V.L.solved=false;render()}},
   cprev(){V.L.ci--;render(false,'back')},
   pnext(){const L=V.L;S.prog[L.id]=Math.max(S.prog[L.id]||0,Math.min(L.pi+1,4));save();L.pi++;L.pick=null;L.pick2=null;L.solved=false;L.draft='';render()},
@@ -1573,6 +1576,7 @@ const ACT={
     L.solved=true;render()},
   again1(){const L=V.L;L.solved=false;L.draft=AN().re;render()},
   tap(e){const L=V.L,k=e.dataset.k,P=LS[L.id].p2;L.pick=k;
+    if(!P.ok(k)){miss('p2',{ans:'다른 곳을 찍었어요'})}
     if(!P.ok(k))L.fb={ok:false,say:P.no.say,ex:P.no.ex,btn:P.no.btn,items:[{l:'내가 찍은 곳',v:'여기가 아니에요',ok:false}]};
     render(true);const o=document.getElementById('one');if(o)o.focus()},
   async line2(){const L=V.L,P=LS[L.id].p2,t=(document.getElementById('one').value||'').trim();L.draft=t;
@@ -1584,17 +1588,17 @@ ${P.crit}
 출력: {"ok":boolean,"say":string}`);
     const ok=r?!!r.ok:P.line.test(t), sayAI=r&&str(r.say,100);
     if(ok){L.solved=true;L.fb={ok:true,say:P.okSay,ex:sayAI||P.okEx,btn:'확인',items:[{l:'찍은 곳',v:'맞아요',ok:true},{l:'이유 한 줄',v:'잘 썼어요',ok:true}]}}
-    else L.fb={ok:false,say:'위치는 맞았어. 이유만 더',ex:sayAI||P.moreEx,btn:'다시 쓰기',keep:true,items:[{l:'찍은 곳',v:'맞아요',ok:true},{l:'이유 한 줄',v:'더 써야 해요',ok:false}]};render(true)},
+    else{miss('p2',{ans:t});L.fb={ok:false,say:'위치는 맞았어. 이유만 더',ex:sayAI||P.moreEx,btn:'다시 쓰기',keep:true,items:[{l:'찍은 곳',v:'맞아요',ok:true},{l:'이유 한 줄',v:'더 써야 해요',ok:false}]}}render(true)},
   ab(e){V.L.pick=e.dataset.k;render(true)},
   why(e){V.L.pick2=+e.dataset.k;render(true)},
   check3(){const L=V.L,P=LS[L.id].p3;
     const it=[{l:'고른 화면',v:L.pick+'안',ok:L.pick===P.right},{l:'고른 이유',v:P.reasons[L.pick2],ok:L.pick2===P.ri}];
     if(L.pick===P.right&&L.pick2===P.ri){L.solved=true;L.fb={ok:true,say:P.okSay,ex:P.okEx,btn:'확인',items:it}}
-    else L.fb={ok:false,say:'아깝다, 다시 볼까?',ex:L.pick!==P.right?P.no1:P.no2,btn:'다시 풀기',keep:true,items:it};render(true)},
+    else{miss('p3',{ans:L.pick+'안 · '+P.reasons[L.pick2],right:P.right+'안 · '+P.reasons[P.ri]});L.fb={ok:false,say:'아깝다, 다시 볼까?',ex:L.pick!==P.right?P.no1:P.no2,btn:'다시 풀기',keep:true,items:it}}render(true)},
   opt4(e){const L=V.L,P=LS[L.id].p4,k=+e.dataset.k;L.pick=k;
     const it=[{l:'내가 고른 답',v:P.opts[k],ok:k===P.right}];
     if(k===P.right){L.solved=true;L.fb={ok:true,say:P.okSay,ex:P.okEx,btn:'확인',items:it}}
-    else L.fb={ok:false,say:'음, 다시 볼까? 할 수 있어',ex:P.no[k],btn:'다시 풀기',items:it};render(true)},
+    else{miss('p4',{ans:P.opts[k],right:P.opts[P.right]});L.fb={ok:false,say:'음, 다시 볼까? 할 수 있어',ex:P.no[k],btn:'다시 풀기',items:it}}render(true)},
   async final(){const L=V.L,LC=LS[L.id],a=AN(),t=L.draft.trim();if(t.length<6){L.fb=lazy;render(true);return}
     a.final=t;S.prog[L.id]=5;save();
     const r=await ask(`화면: ${LC.p5.ai}
@@ -1610,9 +1614,12 @@ say는 한두 문장(80자 이내)의 반응이야. 느낌만 있으면 "화면�
   rewrite(){V.L.graded=false;V.L.draft=AN().final;render()},
   finish(){const id=V.L.id,LC=LS[id],a=AN(),d=new Date(),k=dkey(d),date=`${d.getMonth()+1}월 ${d.getDate()}일`,L1=byId(id).title+' · ';
     S.done[id]=true;S.prog[id]=5;delete S.pos[id];if(!S.days.includes(k))S.days.push(k);S.tries[id]=(S.tries[id]||0)+1;S.preview=null;
-    const mine=[{tag:L1+'실습문제 5',q:LC.p5.rec,ans:a.final,date,id},
-      a.re&&{tag:L1+'실습문제 1',q:LC.warm.rec1,ans:a.re,date,id},
-      a.warm&&{tag:L1+'Warm-up',q:LC.warm.rec,ans:a.warm,date,id}].filter(Boolean);
+    const m=a.miss||{},g1=a.re?p1get():null,s1=g1?Math.round(((g1.f?1:0)+(g1.p?1:0)+(g1.c?1:0))/3*100):null,s5=p5get().score;
+    const mine=[s5<=50&&{tag:L1+'실습문제 5',q:LC.p5.rec,ans:a.final,score:s5,sub:true,date,id},
+      m.p4&&{tag:L1+'실습문제 4',q:LC.p4.title,ans:m.p4.ans,right:m.p4.right,date,id},
+      m.p3&&{tag:L1+'실습문제 3',q:LC.p3.title,ans:m.p3.ans,right:m.p3.right,date,id},
+      m.p2&&{tag:L1+'실습문제 2',q:LC.p2.title,ans:m.p2.ans,date,id},
+      s1!==null&&s1<=50&&{tag:L1+'실습문제 1',q:LC.warm.rec1,ans:a.re,score:s1,sub:true,date,id}].filter(Boolean).map(r=>(r.miss=true,r));
     S.records=mine.concat(S.records.filter(r=>r.id!==id));
     save();V.L.step='finish';render()},
   fbok(){const f=V.L.fb;V.L.fb=null;if(f.next)f.next();else if(!f.ok&&!f.lazy&&!f.keep)V.L.pick=null;render(!f.next)},
