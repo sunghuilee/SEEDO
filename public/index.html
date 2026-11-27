@@ -87,7 +87,7 @@ body{overflow:hidden}
 
 /* 홈 */
 .home-top{position:relative;height:206px}
-.home-top .logo{position:absolute;left:17px;top:20px;width:71px;height:25px}
+.home-top .logo{position:absolute;left:17px;top:22px;width:80px;height:auto}
 .home-top h1{position:absolute;left:20px;top:60px;font-size:22px;font-weight:800;letter-spacing:-.01em}
 .home-top .sub{position:absolute;left:20px;top:94px;font-size:13px;color:var(--mute);font-weight:500}
 .home-top .bubble{position:absolute;right:185px;top:128px;font-size:13px;z-index:1;white-space:nowrap}
@@ -99,14 +99,10 @@ body{overflow:hidden}
 .today-card .start{margin-top:13px;height:42px;border-radius:21px;background:#fff;color:var(--ink);font-weight:800;font-size:16px;
   display:flex;align-items:center;justify-content:center;width:100%;box-shadow:0 3px 4px rgba(0,0,0,.1)}
 .home-sec{margin:24px 25px 10px;font-size:15px;font-weight:700;color:var(--mute)}
-.resume{margin:0 20px;padding:21px 24px 18px;display:block;width:calc(100% - 40px)}
-.resume .row{display:flex;gap:12px;align-items:center;margin-bottom:14px}
-.resume .row img{width:64px;height:62px;border-radius:12px}
-.resume h3{font-size:18px;font-weight:800}
-.resume p{font-size:14px;color:var(--mute);font-weight:500}
-.resume .play{margin-left:auto;align-self:flex-start;width:32px;height:32px;border-radius:50%;background:var(--green);display:grid;place-items:center;flex:none}
-.resume .play svg{width:14px;height:14px;margin-left:2px}
-.resume .bar{height:7px;margin-bottom:5px}
+.resume{margin:0 20px;width:calc(100% - 40px);text-align:left}
+.resume .body h3{padding-right:34px}
+.resume .play{position:absolute;right:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.resume .play svg{width:12px;height:12px;margin-left:2px}
 .empty-note{margin:0 20px;padding:22px;text-align:center;color:var(--mute);font-weight:500}
 
 /* 뼈대형 회원가입 폼(홈 미리보기) / 읽히는 폼(Warm-Up) */
@@ -612,7 +608,7 @@ const I={
   checkC:'<svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.6 8.2 2.3 2.3 4.5-4.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   sun:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.5" stroke-dasharray="0.1 3.3"/></svg>'
 };
-const A=n=>`assets/${n}.png`;
+const A=n=>`assets/${n}${n.startsWith('th-')||n==='logo'?'.svg':'.png'}`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- 데이터 ---------- */
@@ -624,9 +620,9 @@ const UNITS=[
     {id:'g1',title:'게슈탈트 (1)',sub:'근접 · 유사 · 연결 · 폐쇄',thumb:'th-g1',ready:true},
     {id:'g2',title:'게슈탈트 (2)',sub:'전경-배경 · 대칭 · 공통 운명',thumb:'th-g2',ready:true}]},
   {name:'기억 · 선택 · 조작',lessons:[
-    {id:'chunk',title:'청킹',sub:'긴 정보는 작게 묶어요',thumb:'th-trash',ready:true},
-    {id:'hick',title:'힉의 법칙',sub:'고를 게 많으면 오래 걸려요',thumb:'th-door',ready:true},
-    {id:'fitts',title:'피츠의 법칙',sub:'작고 멀수록 누르기 어려워요',thumb:'th-door',ready:true}]}
+    {id:'chunk',title:'청킹',sub:'긴 정보는 작게 묶어요',thumb:'th-chunk',ready:true},
+    {id:'hick',title:'힉의 법칙',sub:'고를 게 많으면 오래 걸려요',thumb:'th-hick',ready:true},
+    {id:'fitts',title:'피츠의 법칙',sub:'작고 멀수록 누르기 어려워요',thumb:'th-fitts',ready:true}]}
 ];
 const ALL=UNITS.flatMap(u=>u.lessons);
 const byId=id=>ALL.find(l=>l.id===id);
@@ -742,10 +738,12 @@ function home(){
       <button class="start" data-act="start" data-id="g1">${S.done.g1?'다시 학습하기':'시작하기'}</button>
     </section>
     <h2 class="home-sec">이어서 하기</h2>
-    ${cont?`<button class="card resume" data-act="resume" data-id="${cont.id}">
-      <div class="row"><img src="${A(cont.thumb)}" alt=""><div><h3>${cont.title}</h3><p>${cont.sub}</p></div><span class="play">${I.play}</span></div>
-      <div class="bar"><i style="width:${pct(cont.id)}%"></i></div>
-      <div class="meta"><span>${where}</span><span>약 10분</span></div>
+    ${cont?`<button class="card lesson resume" data-act="resume" data-id="${cont.id}">
+      <img src="${A(cont.thumb)}" alt="">
+      <div class="body"><h3>${cont.title}</h3><p>${cont.sub}</p>
+        <div class="bar"><i style="width:${pct(cont.id)}%"></i></div>
+        <div class="meta"><span>${where}</span><span>약 10분</span></div>
+      </div><span class="play">${I.play}</span>
     </button>`:`<div class="card empty-note">${S.done.g1?'멈춰 둔 학습이 없어요.':'아직 시작한 학습이 없어요.'}</div>`}
   </section>${tabbar()}`;
 }
