@@ -639,7 +639,7 @@ const MY_STATES={
 };
 
 /* ---------- 상태 ---------- */
-const DEF={onboarded:false,name:'',fav:{},prog:{},done:{},pos:{},days:[],records:[],best:{},tries:{},notif:true,preview:null,ans:{}};
+const DEF={onboarded:false,name:'',fav:{},prog:{},done:{},pos:{},days:[],records:[],best:{},tries:{},notif:true,ans:{}};
 const fresh=()=>JSON.parse(JSON.stringify(DEF));
 let S=fresh();
 try{const v=localStorage.getItem('seedo:v3');if(v)S=Object.assign(S,JSON.parse(v))}catch(e){}
@@ -785,10 +785,9 @@ function learn(){
 }
 
 function my(){
-  const si=streakInfo(), pv=S.preview, names=['월','화','수','목','금','토','일'];
+  const si=streakInfo(), names=['월','화','수','목','금','토','일'];
   let st,days,n,t,week,cls,say,mc;
-  if(pv!==null&&MY_STATES[pv]){st=MY_STATES[pv];days=st.days;n=st.n;t=st.t;week=st.week;cls=st.cls;say=st.say;mc=st.mc}
-  else{
+  {
     const r=si.rest;days=si.week;week=si.wk;mc=r>=4?'red':'amber';
     if(r){st=MY_STATES[Math.min(r,4)];n=r+'일';t='쉬었어요';cls=r>=4?'red':r>=2?'amber':'';say=r>4?`${r}일??! 너 진짜<br>흙수저 되고싶어?!!`:st.say}
     else if(si.streak>=3){st=MY_STATES[0];n=si.streak+'일';t='연속 학습 중';cls='';say=`${si.streak}일 연속?<br>오, 싹수가 좀 보이는데~`}
@@ -818,8 +817,6 @@ function my(){
   <div class="settings" role="dialog" aria-label="설정">
     <button class="row" data-act="toast" data-msg="지금은 한국어만 지원해요"><span>언어 설정</span><small>한국어 ›</small></button>
     <div class="row"><span id="nl">알림</span><button class="switch" role="switch" aria-labelledby="nl" aria-checked="${S.notif}" data-act="notif"></button></div>
-    <hr><div class="demo"><small>프로토타입 전용 · 캐릭터 상태 미리 보기</small>
-      <div class="seg">${[['실제',null],['꽃',0],['1일',1],['2일',2],['3일',3],['4일',4]].map(d=>`<button data-act="preview" data-d="${d[1]}" aria-pressed="${pv===d[1]}">${d[0]}</button>`).join('')}</div></div>
     <hr><button class="row out" data-act="logout">${V.confirmOut?'기록이 모두 지워져요. 한 번 더 누르기':'로그아웃'}</button>
   </div>`:''}`;
 }
@@ -1548,7 +1545,6 @@ const ACT={
   filter(e){V.filter=e.dataset.f;document.getElementById('learn-list').innerHTML=learnList()},
   settings(){V.settings=!V.settings;V.confirmOut=false;render(true)},
   notif(){S.notif=!S.notif;save();render(true)},
-  preview(e){const d=e.dataset.d;S.preview=d==='null'?null:+d;save();render(true)},
   logout(){if(!V.confirmOut){V.confirmOut=true;render(true);return}
     S=fresh();save();V.confirmOut=false;V.settings=false;V.ob=0;V.filter='all';V.q='';V.tab='home';V.view='onb';render()},
   toast:e=>toast(e.dataset.msg),
@@ -1609,7 +1605,7 @@ say는 한두 문장(80자 이내)의 반응이야. 느낌만 있으면 "화면�
     S.best[L.id]=Math.max(S.best[L.id]||0,p5get().score);save();L.graded=true;render()},
   rewrite(){V.L.graded=false;V.L.draft=AN().final;render()},
   finish(){const id=V.L.id,LC=LS[id],a=AN(),d=new Date(),k=dkey(d),date=`${d.getMonth()+1}월 ${d.getDate()}일`,L1=byId(id).title+' · ';
-    S.done[id]=true;S.prog[id]=5;delete S.pos[id];if(!S.days.includes(k))S.days.push(k);S.tries[id]=(S.tries[id]||0)+1;S.preview=null;
+    S.done[id]=true;S.prog[id]=5;delete S.pos[id];if(!S.days.includes(k))S.days.push(k);S.tries[id]=(S.tries[id]||0)+1;
     const mine=[{tag:L1+'실습문제 5',q:LC.p5.rec,ans:a.final,date,id},
       a.re&&{tag:L1+'실습문제 1',q:LC.warm.rec1,ans:a.re,date,id},
       a.warm&&{tag:L1+'Warm-up',q:LC.warm.rec,ans:a.warm,date,id}].filter(Boolean);
