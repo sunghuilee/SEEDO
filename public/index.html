@@ -842,6 +842,40 @@ mark.mf{background:#D7ECFF}mark.mp{background:#FFE9A8}mark.mc{background:#E6DAFF
 .rl button.sub{display:block}
 .rl button.bn{display:flex}
 .rl button.rl-body{display:flex}
+
+/* 채점 결과 간결 버전 */
+.card.ans{padding:16px 18px}
+.card.ans small{display:block;font-size:12px;font-weight:800;color:var(--green);margin-bottom:6px}
+.card.ans>p{margin:0;font-size:15px;line-height:1.65}
+.card.ans .lgd{margin-top:10px}
+details.old{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+details.old summary,details.tg summary,details.ck summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}
+details summary::-webkit-details-marker{display:none}
+details.old summary{font-size:13px;font-weight:700;color:var(--mute)}
+details.old>p{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--ink-2)}
+.chv{margin-left:auto;display:grid;place-items:center;width:20px;height:20px;color:var(--mute);transition:transform .2s}
+.chv svg{width:14px;height:14px}
+details[open]>summary .chv{transform:rotate(180deg)}
+.card.res{padding:14px 16px 6px}
+.card.res .rh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.card.res .rh b{font-size:16px;font-weight:800}
+.card.res .cnt{font-size:12px;font-weight:800;border-radius:10px;padding:3px 10px;background:#FFF0E3;color:#B05A00}
+.card.res .cnt.full{background:#DDF1E5;color:#14733F}
+details.ck{border-top:1px solid var(--line);padding:12px 0}
+details.ck:first-of-type{border-top:0}
+details.ck summary i{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff}
+details.ck summary i svg{width:11px;height:11px}
+details.ck.ok summary i{background:var(--green)}details.ck.no summary i{background:var(--warn)}
+details.ck summary b{font-size:14px;font-weight:700;flex:1}
+details.ck summary span{font-size:11.5px;font-weight:800;border-radius:9px;padding:2px 8px}
+details.ck.ok summary span{background:#DDF1E5;color:#14733F}details.ck.no summary span{background:#FFE6CF;color:#B05A00}
+details.ck>p{margin:8px 0 0 30px;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+details.ck .bs{margin:8px 0 0 30px;background:var(--bg);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.5}
+details.ck .bs small{display:block;font-size:11px;font-weight:800;margin-bottom:2px;color:var(--mute)}
+details.card.tg{padding:0}
+details.card.tg summary{padding:14px 18px}
+details.card.tg summary b{font-size:14px;font-weight:700}
+details.card.tg .tgb{padding:0 14px 16px}
 </style>
 </head>
 <body>
@@ -1945,6 +1979,11 @@ const XI='<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-widt
 const chk=(label,ok,msg,base)=>`<div class="chk ${ok?'ok':'no'}"><div class="chd"><i>${ok?I.check:XI}</i><b>${label}</b><span>${ok?'잘 썼어요':'빠졌어요'}</span></div><p>${msg}</p>${base?`<div class="bs"><small>${ok?'기준 답은 이래요':'이렇게 쓰면 돼요'}</small>“${base}”</div>`:''}</div>`;
 const LGD3='<div class="lgd"><i class="mf">Fact</i><i class="mp">Principle</i><i class="mc">Consequence</i></div>';
 const LGD4=LGD3.replace('</div>','<i class="mi">개선안</i></div>');
+const CHV='<em class="chv"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg></em>';
+const ck=(label,ok,msg,base)=>`<details class="ck ${ok?'ok':'no'}" ${ok?'':'open'}><summary><i>${ok?I.check:XI}</i><b>${label}</b><span>${ok?'잘 썼어요':'빠졌어요'}</span>${CHV}</summary><p>${msg}</p>${base?`<div class="bs"><small>${ok?'기준 답은 이래요':'이렇게 쓰면 돼요'}</small>“${base}”</div>`:''}</details>`;
+const resCard=(n,t,rows,full)=>`<section class="card res"><div class="rh"><b>채점 결과</b><span class="cnt ${full?'full':''}">${n}/${t}</span></div>${rows}</section>`;
+const ansCard=(title,body,legend,oldTxt,oldLabel)=>`<section class="card ans"><small>${title}</small><p>${body}</p>${legend||''}${oldTxt?`<details class="old"><summary>${oldLabel}${CHV}</summary><p>${oldTxt}</p></details>`:''}</section>`;
+const tgCard=(title,inner)=>`<details class="card tg"><summary><b>${title}</b>${CHV}</summary><div class="tgb">${inner}</div></details>`;
 
 function lesson(){
   const L=V.L,LC=LS[L.id],a=AN(),title=byId(L.id).title; let h='';
@@ -1989,17 +2028,14 @@ function lesson(){
           <button class="btn primary" data-act="rewrite1" id="submit" ${L.draft.trim().length<2?'disabled':''}>제출하고 AI 피드백 받기</button></div>`;
       } else {
         const g=p1get(), all=g.f&&g.p&&g.c, B1=Object.fromEntries(LC.warm.base.map(x=>[x[0],x[1]]));
+        const n3=(g.f?1:0)+(g.p?1:0)+(g.c?1:0);
         h=flowHead(3,right)+`<div class="flow-body">
-          <div class="named"><img src="${A(all?'char-praise':'char-home')}" alt=""><span class="bubble">${esc(g.say).replace(LC.pname,`<em>${LC.pname}</em>`)}</span></div>
-          <div class="compare"><section class="card mine"><b>아까 쓴 답 · Warm-Up</b>${esc(a.warm)}</section>
-            <section class="card mine"><b><span>다시 쓴 답</span></b>${g.ai?esc(a.re):hl(a.re,{f:RXC().warmF,p:RXC().P,c:RXC().warmC})}${g.ai?'':LGD3}</section></div>
-          <section class="card panel fb"><h2>채점 결과 <span class="cnt ${all?'full':''}">${(g.f?1:0)+(g.p?1:0)+(g.c?1:0)}/3</span></h2>
-            ${chk('Fact · 화면의 어디',g.f,g.f?'화면의 어디인지 짚었어요.':'화면의 어디인지가 비어 있어요.',B1.Fact)}
-            ${chk('Principle · 어떤 원칙',g.p,g.p?'원칙 이름으로 말했어요.':`원칙 이름이 비어 있어요. 이 화면은 ${LC.pname}이에요.`,B1.Principle)}
-            ${chk('Consequence · 사용자에게 생기는 일',g.c,g.c?'사용자에게 생기는 일을 썼어요.':'사용자에게 생기는 일이 비어 있어요.',B1.Consequence)}
-            <div class="bs plain"><small>고치는 방법 (참고)</small>${B1['개선안']}</div>
-          </section>
-          <section class="card shot after"><b>${LC.warm.fixedTitle}</b>${LC.warm.mock(true)}</section>
+          <div class="named talk"><img src="${A(all?'char-praise':'char-home')}" alt=""><span class="bubble">${esc(g.say).replace(LC.pname,`<em>${LC.pname}</em>`)}</span></div>
+          ${ansCard('다시 쓴 답',g.ai?esc(a.re):hl(a.re,{f:RXC().warmF,p:RXC().P,c:RXC().warmC}),g.ai?'':LGD3,esc(a.warm),'아까 쓴 답 보기')}
+          ${resCard(n3,3,ck('Fact · 화면의 어디',g.f,g.f?'화면의 어디인지 짚었어요.':'화면의 어디인지가 비어 있어요.',B1.Fact)
+            +ck('Principle · 어떤 원칙',g.p,g.p?'원칙 이름으로 말했어요.':`원칙 이름이 비어 있어요. 이 화면은 ${LC.pname}이에요.`,B1.Principle)
+            +ck('Consequence · 생기는 일',g.c,g.c?'사용자에게 생기는 일을 썼어요.':'사용자에게 생기는 일이 비어 있어요.',B1.Consequence),all)}
+          ${tgCard('고친 화면과 방법 보기',LC.warm.mock(true)+`<div class="bs plain"><small>고치는 방법 (참고)</small>${B1['개선안']}</div>`)}
           <p class="note">${g.ai?'AI(Claude)가 내 답을 읽고 쓴 피드백이에요.':'AI에 연결되지 않아 키워드 규칙으로 판단했어요.'}</p>
           <div class="stack">${all?'<button class="btn primary" data-act="pnext">다음 실습</button><button class="btn ghost" data-act="again1">한 번 더 고쳐 쓰기</button>'
             :'<button class="btn primary" data-act="again1">빈칸 채워서 다시 쓰기</button><button class="btn ghost" data-act="pnext">다음 실습</button>'}</div></div>`;
@@ -2041,16 +2077,15 @@ function lesson(){
         :!g.f?`‘${esc(quoteOf(a.final))}’ 느낌은 맞아. 근데 화면의 어디가 그래? 한 군데만 짚어 줘.`
         :!g.c?'문제는 잘 찾았어. 그런데 그게 왜 문제인지가 빠졌어. 사용자한테 무슨 일이 생겨?'
         :'거의 다 왔어. 방금 배운 이름으로 한 번만 다시 말해 볼래?';
+      const n4=(g.f?1:0)+(g.p?1:0)+(g.c?1:0)+(g.i?1:0);
       h=flowHead(3,right)+`<div class="flow-body">${ring(g.score)}
-        <div class="named"><img src="${A(g.pass?'char-praise':'char-think')}" alt=""><span class="bubble">${say}</span></div>
-        <section class="card mine"><b>내가 고쳐 쓴 피드백</b>${g.ai?esc(a.final):hl(a.final,{f:RXC().p5F,p:RXC().P5||RXC().P,c:RXC().p5C,i:RXC().p5I})}${g.ai?'':LGD4}</section>
-        <section class="card panel fb"><h2>채점 결과 <span class="cnt ${g.score===100?'full':''}">${(g.f?1:0)+(g.p?1:0)+(g.c?1:0)+(g.i?1:0)}/4</span></h2>
-          ${chk('Fact · 25점',g.f,g.f?'화면의 특정 위치나 요소를 짚었어요.':'화면의 어디인지가 빠졌어요.',B5.F)}
-          ${chk('Principle · 25점',g.p,g.p?'원칙 이름을 맞게 썼어요.':'원칙 이름이 빠졌어요.',B5.P)}
-          ${chk('Consequence · 25점',g.c,g.c?'사용자에게 생기는 결과를 썼어요.':'사용자에게 생기는 일이 빠졌어요.',B5.C)}
-          ${chk('개선안 · 25점',g.i,g.i?'고칠 방법을 구체적으로 썼어요.':'어떻게 고칠지가 빠졌어요.',B5['개선안'])}
-        </section>
-        <section class="card panel fb"><h2>기준 답 전체</h2><p class="model">${LC.p5.base}</p></section>
+        <div class="named talk"><img src="${A(g.pass?'char-praise':'char-think')}" alt=""><span class="bubble">${say}</span></div>
+        ${ansCard('내가 고쳐 쓴 피드백',g.ai?esc(a.final):hl(a.final,{f:RXC().p5F,p:RXC().P5||RXC().P,c:RXC().p5C,i:RXC().p5I}),g.ai?'':LGD4,'','')}
+        ${resCard(n4,4,ck('Fact · 25점',g.f,g.f?'화면의 특정 위치나 요소를 짚었어요.':'화면의 어디인지가 빠졌어요.',B5.F)
+          +ck('Principle · 25점',g.p,g.p?'원칙 이름을 맞게 썼어요.':'원칙 이름이 빠졌어요.',B5.P)
+          +ck('Consequence · 25점',g.c,g.c?'사용자에게 생기는 결과를 썼어요.':'사용자에게 생기는 일이 빠졌어요.',B5.C)
+          +ck('개선안 · 25점',g.i,g.i?'고칠 방법을 구체적으로 썼어요.':'어떻게 고칠지가 빠졌어요.',B5['개선안']),g.score===100)}
+        ${tgCard('기준 답 전체 보기',`<p class="model">${LC.p5.base}</p>`)}
         <p class="note">통과 기준은 Fact와 Principle이 둘 다 있는가예요. ${g.ai?'AI(Claude)가 읽고 채점했어요.':'AI에 연결되지 않아 키워드 규칙으로 판단했어요.'}</p>
         <div class="stack">${g.pass?'<button class="btn primary" data-act="finish">학습 완료</button><button class="btn ghost" data-act="rewrite">더 고쳐 쓰기</button>'
           :'<button class="btn primary" data-act="rewrite">고쳐 쓰기</button><button class="btn ghost" data-act="finish">이대로 완료</button>'}</div></div>`;
