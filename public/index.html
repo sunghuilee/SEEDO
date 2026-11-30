@@ -700,7 +700,7 @@ mark.mf{background:#D7ECFF}mark.mp{background:#FFE9A8}mark.mc{background:#E6DAFF
 .rl .rl-q{font-size:14px;font-weight:700;margin:0;text-align:left}
 .rl .rl-note{font-size:11.5px;color:#8E8A8A;text-align:center}
 .rl .rl-btn{margin-top:0}
-.digs{flex-direction:column;gap:4px;height:auto;padding:14px 10px}
+.concept .fig.digs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:auto;padding:14px 10px}
 .digs .dg{font-size:19px;font-weight:700;letter-spacing:1px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .digs .dg.g{color:var(--green)}.digs .ar{color:var(--mute-2);font-size:14px}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:10px}
@@ -981,7 +981,7 @@ const began=id=>!S.done[id]&&(S.pos[id]||S.prog[id]>0);
 
 function home(){
   const cont=ALL.find(l=>began(l.id)), si=streakInfo(), q=cont&&S.pos[cont.id];
-  const where=!q?`실습 ${S.prog[cont&&cont.id]||0}/5`:q.step==='warm'?'Warm-Up':q.step==='concept'?`개념 ${q.ci+1}/${LS[cont.id].concepts.length}`:`실습 ${q.pi+1}/5`;
+  const where=!q?`실습 ${S.prog[cont&&cont.id]||0}/${NP(cont&&cont.id)}`:q.step==='warm'?'Warm-Up':q.step==='concept'?`개념 ${q.ci+1}/${LS[cont.id].concepts.length}`:`실습 ${q.pi+1}/${NP(cont&&cont.id)}`;
   return `<section class="screen">
     <header class="home-top">
       <img class="logo" src="${A('logo')}" alt="SEEDO">
