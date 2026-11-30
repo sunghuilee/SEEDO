@@ -222,13 +222,16 @@ body{overflow:hidden}
 .name-in{width:100%;max-width:260px;height:50px;margin-top:18px;border-radius:14px;border:1.5px solid var(--green);background:#fff;padding:0 16px;font:inherit;font-size:16px;text-align:center;color:var(--ink)}
 
 /* 학습 플로우 */
-.flow-head{padding:34px 23px 0}
 .flow-head .nav{display:flex;align-items:center;gap:8px;height:36px;margin-left:-8px}
 .flow-head .back{width:36px;height:36px;display:grid;place-items:center}
 .flow-head .back svg{width:8px;height:14px}
 .flow-head .nav b{font-size:15px;font-weight:700}
 .flow-head .nav span{margin-left:auto;font-size:13px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
-.segs{display:flex;gap:2px;margin-top:10px}
+.segs{display:flex;gap:4px;margin-top:10px}
+.segs .sg{flex:1;min-width:0}
+.segs .sg i{display:block;width:100%}
+.segs .sg span{display:block;margin-top:6px;font-size:12px;font-weight:500;color:var(--mute-2);font-variant-numeric:tabular-nums}
+.segs .sg.cur span{color:var(--green);font-weight:700}
 .segs i{flex:1;height:4px;border-radius:2px;background:#D9D9D9}
 .segs i.on{background:var(--green)}
 .flow-body{padding:26px 20px 0;display:flex;flex-direction:column;gap:16px}
@@ -602,6 +605,7 @@ mark.mf{background:#D7ECFF}mark.mp{background:#FFE9A8}mark.mc{background:#E6DAFF
 .rl-bar{height:42px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;border-bottom:1px solid #EEF0F4}
 .rl-body{padding:18px 18px 20px;display:flex;flex-direction:column}
 .rl-form{display:flex;flex-direction:column;gap:16px}
+.rl-form.bad{gap:30px}.rl-form.bad .rl-in+.rl-lb{margin-top:-26px}
 .rl-form.fix{gap:22px}.rl-form.fix .g{display:flex;flex-direction:column;gap:6px}
 .rl-lb{font-size:13px;font-weight:700;color:#333;line-height:1.2}
 .rl-in{height:42px;border:1px solid #D5DAE3;border-radius:10px;padding:0 12px;display:flex;align-items:center;color:#A0A7B3;font-size:13px;background:#fff}
@@ -649,6 +653,43 @@ mark.mf{background:#D7ECFF}mark.mp{background:#FFE9A8}mark.mc{background:#E6DAFF
 .rl-stats.fix .c{display:flex;flex-direction:column;align-items:center;gap:1px}
 .rl-stats.fix .c b{font-size:16px}.rl-stats.fix .c span{font-size:11px}
 .concept .key.soft{background:none;padding:0;font-size:14px;font-weight:500;color:var(--mute);margin-top:6px}
+
+
+
+
+.flow-head{padding:30px 23px 0}
+.flow-head .nav{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;gap:0;margin-left:-8px;margin-right:-8px;height:44px}
+.flow-head .nav b{text-align:center;font-size:16px;font-weight:700}
+.flow-head .nav .xbtn{width:36px;height:36px;display:grid;place-items:center;color:var(--mute);margin-left:auto}
+.flow-head .nav .xbtn svg{width:14px;height:14px}
+.pg{display:flex;gap:4px;margin-top:14px}
+.pg .pgs{flex:1;min-width:0}
+.pg .pgs i{display:block;width:100%;height:4px;border-radius:2px;background:#E4E4E4}
+.pg .pgs i.on{background:var(--green)}
+.pg .pgs span{display:block;text-align:center;margin-top:8px;font-size:11.5px;font-weight:500;color:#B3AEAE;white-space:nowrap}
+.pg .pgs.cur span{color:var(--green);font-weight:700}
+.stgi{margin-top:26px}
+.stgh{font-size:22px;font-weight:800;line-height:1.3}
+
+.stgh{font-size:18px;font-weight:700;line-height:1.35;margin-top:0}
+.flow-head .nav b{font-size:15px}
+.named .bubble,.voice .bubble,.named.talk .bubble{font-family:var(--font-ui);font-weight:500;font-size:14px;line-height:1.55;color:var(--ink);background:#fff;border:1px solid #E6EAE7;box-shadow:none;border-radius:18px 18px 18px 6px;padding:11px 14px}
+.named.talk{gap:6px;align-items:center;margin-top:0}
+.named.talk img{width:58px}
+.named.talk .bubble{margin-bottom:0}
+.named img{width:64px}
+.named .bubble{margin-bottom:0}
+.voice img{width:60px}
+.voice .bubble{margin-bottom:0}
+.sheet.fbk .voice .bubble{background:#fff;border-color:transparent}
+
+.ftw{display:flex;flex-direction:column}
+.ftabs{display:flex;gap:3px;position:relative;z-index:1}
+.ft{flex:1;text-align:center;font-size:13px;font-weight:600;color:var(--mute);background:#E6E9E6;padding:10px 4px 9px;border-radius:14px 14px 0 0;white-space:nowrap}
+.ft:first-child{border-top-left-radius:18px}.ft:last-child{border-top-right-radius:18px}
+.ft.cur{background:#fff;color:var(--green);font-weight:800;border:1px solid #E1E5EB;border-bottom:0;margin-bottom:-1px;padding-bottom:10px}
+.ft.done{color:var(--green);background:#EAF5EE}
+.ftw .rl{border-top-left-radius:0;border-top-right-radius:0}
 </style>
 </head>
 <body>
@@ -896,10 +937,14 @@ function onb(){
 }
 
 /* ---------- 학습 플로우 (문제 세트 · 학습마다 같은 5단 구성) ---------- */
-function flowHead(n,right){   // n: 4단계(Warm-Up·개념·실습·완료) 중 현재 단계
-  const fresh=n!==V.segN; V.segN=n;
-  return `<header class="flow-head"><div class="nav"><button class="back" data-act="exit" aria-label="학습 나가기">${I.back}</button><b>${byId(V.L.id).title}</b>${right?`<span>${right}</span>`:''}</div>
-    <div class="segs" role="img" aria-label="전체 4단계 중 ${n}단계">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''} ${i===n&&fresh?'now':''}"></i>`).join('')}</div></header>`;
+function flowHead(n,right){   // n: 4단계(Warm-up·개념 학습·실습·완료) 중 현재 단계, right: 단계 안의 진행(예: 2/3)
+  V.segN=n;
+  const L=V.L,LC=LS[L.id],names=['Warm-up','개념 학습','실습','완료'],cnt=/^\d+\/\d+$/.test(right||'')?right:'';
+  const head=['가볍게 시작해 볼까요?','개념을 차근차근 알아볼까요?',LC.v2?['같이 따라가 볼까요?','배운 말로 다시 써 볼까요?','직접 고쳐 말해 볼까요?'][L.pi]||'이제 직접 해 볼까요?':'이제 직접 풀어 볼까요?','수고했어요!'][n-1];
+  const pg=names.map((nm,k)=>`<div class="pgs ${k+1===n?'cur':''}"><i class="${k+1<=n?'on':''}"></i><span>${nm}</span></div>`).join('');
+  return `<header class="flow-head"><div class="nav"><button class="back" data-act="back" aria-label="이전으로">${I.back}</button><b>${byId(L.id).title}</b><button class="xbtn" data-act="exit" aria-label="학습 나가기">${XI}</button></div>
+    <div class="pg" role="img" aria-label="전체 4단계 중 ${n}단계, ${names[n-1]}">${pg}</div>
+    <div class="stgi"><h2 class="stgh">${head}</h2></div></header>`;
 }
 
 /* 화면 조각: 학습별 목업 */
@@ -1426,7 +1471,7 @@ const SVG_MUG='<svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="tr
 const formRL=fix=>{
   const f=[['이름','이름을 입력하세요'],['이메일','이메일을 입력하세요'],['비밀번호','8자 이상 입력하세요']];
   const inner=f.map(x=>fix?`<div class="g"><span class="rl-lb">${x[0]}</span><div class="rl-in">${x[1]}</div></div>`:`<span class="rl-lb">${x[0]}</span><div class="rl-in">${x[1]}</div>`).join('');
-  return `<div class="rl" role="img" aria-label="${fix?'라벨이 자기 입력칸에 바싹 붙고 항목 사이가 넓어진 회원가입 화면':'회원가입 화면. 이름, 이메일, 비밀번호 라벨이 위 입력칸과 아래 입력칸의 정확히 중간에 놓여서 어느 칸의 라벨인지 헷갈린다'}"><div class="rl-bar">회원가입</div><div class="rl-body"><div class="rl-form ${fix?'fix':''}">${inner}</div><div class="rl-btn">가입하기</div></div></div>`;
+  return `<div class="rl" role="img" aria-label="${fix?'라벨이 자기 입력칸에 바싹 붙고 항목 사이가 넓어진 회원가입 화면':'회원가입 화면. 이메일과 비밀번호 라벨이 자기 입력칸보다 바로 위 입력칸에 더 바짝 붙어 있어서 어느 칸의 라벨인지 헷갈린다'}"><div class="rl-bar">회원가입</div><div class="rl-body"><div class="rl-form ${fix?'fix':'bad'}">${inner}</div><div class="rl-btn">가입하기</div></div></div>`;
 };
 const cartRL=(mode,L)=>{
   const items=[['a','#EDE3CF',SVG_TEE,'베이직 티셔츠','19,900원'],['b','#D3DEEA',SVG_MUG,'머그컵','12,000원']];
@@ -1454,14 +1499,14 @@ const statsRL=fix=>{
 LS.near={
   v2:true,desc:'가까이 있는 것끼리 한 덩어리로 보여요.',cnames:'근접성을 카드 3장으로',introP:'따라가기 → 내 말로 쓰기 → 고쳐 말하기',pname:'근접성',
   cards:[
-    {tag:'1/3 · 이름과 뜻',t:'근접성',one:'가까이 있는 것끼리 한 덩어리로 보여요',
+    {tag:'이름과 뜻',t:'근접성',one:'가까이 있는 것끼리 한 덩어리로 보여요',
      body:()=>`<div class="fig"><svg width="210" height="54" viewBox="0 0 210 54" fill="#00A14D" aria-hidden="true"><circle cx="34" cy="14" r="8"/><circle cx="54" cy="14" r="8"/><circle cx="34" cy="36" r="8"/><circle cx="54" cy="36" r="8"/><circle cx="148" cy="14" r="8"/><circle cx="168" cy="14" r="8"/><circle cx="148" cy="36" r="8"/><circle cx="168" cy="36" r="8"/></svg></div>
        <p class="cap">점이 네 개씩 두 묶음으로 보이죠? 달라진 건 간격뿐이에요.</p>
        <div class="rule"><span><b>가까이</b> 있으면 한 덩어리</span><span><b>멀리</b> 있으면 따로따로</span></div>`},
-    {tag:'2/3 · 실제 사례',t:'프로필의 숫자와 이름',one:'숫자와 이름 사이 간격에 따라 짝이 달라 보여요',
+    {tag:'실제 사례',t:'프로필의 숫자와 이름',one:'숫자와 이름 사이 간격에 따라 짝이 달라 보여요',
      body:()=>`<div class="cmp2 col"><div><div class="t no">헷갈려요</div>${statsRL(false)}</div><div><div class="t ok">한눈에 보여요</div>${statsRL(true)}</div></div>
        <p class="cap">숫자와 이름 사이, 그리고 항목과 항목 사이가 같은 간격이면 340이 무엇의 숫자인지 헷갈려요. 숫자 바로 밑에 이름을 붙이고 항목 사이를 띄우면 짝이 바로 보여요.</p>`},
-    {tag:'3/3 · 이렇게 말해요',t:'이름을 넣어서 말해 봐요',soft:true,one:'이 틀에 넣으면 누구나 같은 말로 설명할 수 있어요',
+    {tag:'이렇게 말해요',t:'이름을 넣어서 말해 봐요',soft:true,one:'이 틀에 넣으면 누구나 같은 말로 설명할 수 있어요',
      body:()=>`<div class="tmpl"><b>어디</b>가 <b>가까이 · 멀리</b> 있어서,<br><b>근접성</b> 때문에,<br>사용자는 <b>~해요</b>.</div>
        <div class="exm"><small>예시</small>숫자가 이름에서 멀고 옆 숫자와 같은 간격이라서, 근접성 때문에 사용자는 340이 무엇의 숫자인지 헷갈려요.</div>
        <div class="tip"><b>팁</b>관련 있는 것 사이는 좁게, 관련 없는 것 사이는 넓게 두면 돼요.</div>`}],
@@ -1469,8 +1514,8 @@ LS.near={
       p5F:/간격|줄|사이|항목|묶음|알림|계정|설정|여백|구분|스위치|토글|메뉴/,p5C:/헷갈|모르|구분|안 보|어렵|혼란|읽|찾|뭉|덩어리|한참/,p5I:/줄이|넓히|좁히|띄우|붙이|나누|구분선|묶|벌리|제목|그룹|여백/},
   warm:{title:'회원가입 화면',say:'회원가입 하려는데 자꾸 멈칫하게 돼. 너도 그래? 어디서, 왜 그런 것 같아?',
     mock:fix=>formRL(!!fix),fixedTitle:'이렇게 고치면 묶여 보여요',
-    ai:'회원가입 화면. "이름", "이메일", "비밀번호" 라벨이 위 입력칸과 아래 입력칸의 정확히 중간에 놓여 있어서 어느 칸의 라벨인지 헷갈린다.',
-    base:[['Fact','라벨과 위아래 입력칸 사이 간격이 같다.'],['Principle','근접성. 가까운 것끼리 관련 있다고 본다.'],['Consequence','라벨을 엉뚱한 칸과 짝지어 잘못 입력하거나, 확인하느라 멈칫한다.'],['개선안','라벨을 자기 칸에 바싹 붙이고, 항목 사이를 넓힌다.']],
+    ai:'회원가입 화면. "이메일", "비밀번호" 라벨이 자기 입력칸보다 바로 위 입력칸에 더 바짝 붙어 있어서 어느 칸의 라벨인지 헷갈린다.',
+    base:[['Fact','이메일·비밀번호 라벨이 자기 칸보다 위 칸에 더 가깝다.'],['Principle','근접성. 가까운 것끼리 관련 있다고 본다.'],['Consequence','라벨을 엉뚱한 칸과 짝지어 잘못 입력하거나, 확인하느라 멈칫한다.'],['개선안','라벨을 자기 칸에 바싹 붙이고, 항목 사이를 넓힌다.']],
     rec:'회원가입 화면에서 멈칫하게 되는 곳을 느낀 대로 적기',rec1:'회원가입 화면, 근접성으로 다시 쓰기'},
   guided:{title:'쇼핑 앱 장바구니',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',
     s1:{say:'장바구니 한번 봐 봐. 상품 글자가 누구 건지 헷갈리는 데가 있어. 어디야? 눌러 봐!',ok:k=>k==='txa',
@@ -1494,20 +1539,19 @@ LS.near={
 };
 LS.near.concepts=LS.near.cards;
 
+const ftabs=si=>`<div class="ftabs" role="tablist" aria-label="실습 1 단계">${['찾기','이름 붙이기','결과 고르기'].map((nm,k)=>`<span class="ft ${k===si?'cur':k<si?'done':''}" role="tab" aria-selected="${k===si}">${k+1} ${nm}</span>`).join('')}</div>`;
 function v2Guided(){
   const L=V.L,LC=LS[L.id],G=LC.guided,si=L.si||0;
-  const subs=['찾기','이름 붙이기','결과 고르기'];
-  const chips=`<div class="subs" role="img" aria-label="실습 1은 3단계 중 ${si+1}단계">${subs.map((s,i)=>`<span class="${i===si&&!L.solved?'on':i<si||L.solved?'done':''}">${i+1} ${s}</span>`).join('')}</div>`;
   let say,body;
   if(si===0){
-    say=talk(G.s1.say);body=cartRL('tap',L)+'<p class="note">화면에서 직접 눌러 보세요.</p>';
+    say=talk(G.s1.say);body=`<div class="ftw">${ftabs(0)}${cartRL('tap',L)}</div><p class="note">화면에서 직접 눌러 보세요.</p>`;
   } else {
     const Q=si===1?G.s2:G.s3;
     const opts=`<div class="reasons">${Q.opts.map((o,i)=>`<button data-act="v2opt" data-k="${i}" class="${L.pick===i?'sel'+(i===Q.right?' right':''):''}">${o}</button>`).join('')}</div>`;
     if(L.solved){say=talk(G.done,'char-praise');body=`<section class="card shot after"><b>이렇게 고치면 묶여 보여요</b>${cartRL('fix')}</section><div class="stack"><button class="btn primary" data-act="pnext">다음 실습</button></div>`}
-    else{say=talk(Q.say);body=cartRL('static')+opts}
+    else{say=talk(Q.say);body=`<div class="ftw">${ftabs(si)}${cartRL('static')}</div>`+opts}
   }
-  return flowHead(3,'1/3')+`<div class="flow-body"><h1 class="vh">${G.title}</h1>${say}${chips}${body}</div>`;
+  return flowHead(3,'1/3')+`<div class="flow-body"><h1 class="vh">${G.title}</h1>${say}${body}</div>`;
 }
 
 /* 개념 카드·채점 화면 도우미 */
@@ -1706,6 +1750,20 @@ const ACT={
   go(e){const id=V.L.id;V.L.step=e.dataset.step;V.L.draft='';if(!S.done[id])S.prog[id]=0;render()},
   warm(){const t=V.L.draft.trim();if(t.length<2)return;const a=AN();a.warm=t;a.re='';a.p1=null;save();V.L.step='concept';V.L.ci=0;V.L.draft='';render()},
   cnext(){const n=LS[V.L.id].concepts.length;if(V.L.ci<n-1){V.L.ci++;render()}else{V.L.step='practice';V.L.pi=0;V.L.draft='';V.L.solved=false;render()}},
+  back(){const L=V.L,LC=LS[L.id],a=AN(),N=NP(L.id),last=LC.concepts.length-1;
+    const reset=()=>{L.pick=null;L.pick2=null;L.fb=null;L.draft='';L.tries=0};
+    if(L.step==='intro'){ACT.exit();return}
+    if(L.step==='warm'){L.step='intro';reset()}
+    else if(L.step==='concept'){if(L.ci>0){L.ci--;reset()}else{L.step='warm';reset();L.draft=a.warm||''}}
+    else if(L.step==='practice'){
+      const rewritePi=1, finalPi=LC.v2?2:4, rewrite0=LC.v2?1:0;
+      if(LC.v2&&L.pi===0){ if((L.si||0)>0){L.si--;L.solved=false;reset()} else {L.step='concept';L.ci=last;reset()} }
+      else if(L.pi===rewrite0){ if(L.solved){L.solved=false;reset();L.draft=a.re||''} else if(LC.v2){L.pi=0;L.si=2;L.solved=true;reset()} else {L.step='concept';L.ci=last;reset()} }
+      else if(L.pi===finalPi){ if(L.graded){L.graded=false;reset();L.draft=a.final||''} else {L.pi=finalPi-1;L.solved=true;reset()} }
+      else {L.pi--;L.solved=true;reset()}
+    }
+    else if(L.step==='finish'){L.step='practice';L.pi=N-1;L.graded=true;reset()}
+    render(false,'back')},
   cprev(){V.L.ci--;render(false,'back')},
   pnext(){const L=V.L;S.prog[L.id]=Math.max(S.prog[L.id]||0,Math.min(L.pi+1,NP(L.id)-1));save();L.pi++;L.si=0;L.tries=0;L.pick=null;L.pick2=null;L.solved=false;L.draft='';render()},
   async rewrite1(){const L=V.L,LC=LS[L.id],a=AN(),t=L.draft.trim();if(t.length<6){L.fb=lazy;render(true);return}
