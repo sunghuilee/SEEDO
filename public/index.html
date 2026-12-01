@@ -647,8 +647,12 @@ mark.mf{background:#D7ECFF}mark.mp{background:#FFE9A8}mark.mc{background:#E6DAFF
 .cmp2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .cmp2 .t{font-size:12px;font-weight:800;margin-bottom:6px}.cmp2 .t.no{color:var(--warn)}.cmp2 .t.ok{color:var(--green)}
 .concept .key.soft{display:none}
-.tmpl{background:var(--mint);border-radius:12px;padding:14px 16px;font-weight:800;font-size:15px;line-height:1.6;margin-top:12px}
-.tmpl b{color:var(--green)}
+.tmpl{background:var(--mint);border-radius:14px;padding:16px 18px;margin-top:12px;display:flex;flex-direction:column;gap:14px}
+.tmpl .tl{display:block}
+.tmpl .tl>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tmpl .tl i{font-style:normal;font-size:11px;font-weight:700;color:#7C8A80}
+.tmpl .tl span{font-size:15px;line-height:1.4;font-weight:800;color:var(--ink)}
+.tmpl b{color:var(--green);font-weight:800}
 .exm{margin-top:14px;padding-left:12px;border-left:3px solid var(--mint);font-size:13.5px;line-height:1.55;color:var(--mute)}.exm small{display:block;font-size:11px;font-weight:700;color:var(--mute);margin-bottom:2px}
 .tip{margin-top:14px;display:flex;gap:8px;align-items:baseline;font-size:13px;line-height:1.5;color:var(--ink)}
 .tip b{flex:none;font-size:12px;color:var(--green)}
@@ -1605,7 +1609,7 @@ LS.near={
      body:()=>`<div class="cmp2 col"><div><div class="t no">헷갈려요</div>${statsRL(false)}</div><div><div class="t ok">한눈에 보여요</div>${statsRL(true)}</div></div>
        <p class="cap">숫자와 이름 사이, 그리고 항목과 항목 사이가 같은 간격이면 340이 무엇의 숫자인지 헷갈려요. 숫자 바로 밑에 이름을 붙이고 항목 사이를 띄우면 짝이 바로 보여요.</p>`},
     {tag:'이렇게 말해요',t:'이름을 넣어서 말해 봐요',soft:true,one:'이 틀에 넣으면 누구나 같은 말로 설명할 수 있어요',
-     body:()=>`<div class="tmpl"><b>어디</b>가 <b>가까이 · 멀리</b> 있어서,<br><b>근접성</b> 때문에,<br>사용자는 <b>~해요</b>.</div>
+     body:()=>`${tmplHtml('어디가 가까이 · 멀리 있어서,\n근접성 때문에,\n사용자는 ~해요.',['어디','가까이 · 멀리','근접성','~해요'])}
        <div class="exm"><small>예시</small>숫자가 이름에서 멀고 옆 숫자와 같은 간격이라서, 근접성 때문에 사용자는 340이 무엇의 숫자인지 헷갈려요.</div>
        <div class="tip"><b>팁</b>관련 있는 것 사이는 좁게, 관련 없는 것 사이는 넓게 두면 돼요.</div>`}],
   rx:{warmF:/라벨|입력|칸|이름|이메일|비밀번호|간격|사이|글자|중간|버튼|위|아래/,warmC:/헷갈|모르|멈칫|잘못|실수|어렵|찾|확인|혼란|틀리|어느/,P:/근접/,
@@ -1661,7 +1665,8 @@ const tp=(mode,L,k,cls,inner,label,sty)=>mode==='tap'
 const NAMES4=(me)=>['청킹','힉의 법칙','피츠의 법칙','근접성'].filter(x=>x!==me);
 const hiB=(s,words)=>words.reduce((a,w)=>a.replace(w,`<b>${w}</b>`),s.replace(/\n/g,'<br>'));
 const cardRule=(a,b)=>`<div class="rule"><span>${a}</span><span>${b}</span></div>`;
-const cardTail=(tm,words,ex,tip)=>()=>`<div class="tmpl">${hiB(tm,words)}</div><div class="exm"><small>예시</small>${ex}</div><div class="tip"><b>팁</b>${tip}</div>`;
+const tmplHtml=(tm,words)=>`<div class="tmpl">${tm.split('\n').map((ln,k)=>`<div class="tl ${['f','p','c'][k]||'f'}"><div><i>${['Fact','Principle','Consequence'][k]||''}</i><span>${hiB(ln,words)}</span></div></div>`).join('')}</div>`;
+const cardTail=(tm,words,ex,tip)=>()=>`${tmplHtml(tm,words)}<div class="exm"><small>예시</small>${ex}</div><div class="tip"><b>팁</b>${tip}</div>`;
 const optsOf=(me,right)=>{const o=NAMES4(me);o.splice(right,0,me);return o};
 
 /* --- 청킹 --- */
@@ -2135,9 +2140,6 @@ function lesson(){
     h=flowHead(4,'완료')+`<div class="confetti" aria-hidden="true">${Array.from({length:16},(_,i)=>`<i style="left:${4+i*6}%;background:${['#00A14D','#FFB400','#FF8FB1','#9BD3B3'][i%4]};animation-delay:${(i*37%10)/14}s"></i>`).join('')}</div><div class="flow-body">
       <div class="voice" style="justify-content:center;margin-top:6px"><img src="${A('char-yay')}" alt="" style="width:118px"><span class="bubble">${b>=75?'느낌으로 쓰던 애가<br>이제 근거로 쓰네?':'끝까지 했네. 인정.<br>내일 또 와라?'}</span></div>
       <div class="center"><h1>${title} 완료</h1><p class="desc" style="margin-top:6px">마지막 피드백 문장은 ${b}점이에요.</p></div>
-      <div class="compare"><section class="card mine"><b>처음 쓴 느낌 · Warm-Up</b>${esc(a.warm)}</section>
-        ${a.re?`<section class="card mine"><b><span>개념을 배우고 다시 쓴 답 · 실습 ${LC.v2?2:1}</span></b>${esc(a.re)}</section>`:''}
-        <section class="card mine"><b><span>마지막에 쓴 피드백 · 실습 ${NP(L.id)} · ${b}점</span></b>${esc(a.final)}</section></div>
       <div class="stack"><button class="btn primary" data-act="home">홈으로</button><button class="btn ghost" data-act="tomy">틀린 문제 보기</button></div></div>`;
   }
   let fb='';
