@@ -1091,7 +1091,7 @@ function my(){
     return `<div class="day ${k}"><span class="dot">${c==='.'?'':I.sun}</span>${c==='t'||c==='T'?'오늘':names[i]}</div>`}).join('');
   const recs=S.records.filter(r=>r.miss);
   return `<section class="screen">
-    <header class="my-top"><h1>MY</h1>
+    <header class="my-top"><h1>${S.name?esc(S.name):'MY'}</h1>
       <img class="char" style="${st.pos}" src="${A(st.img)}" alt="">
       <span class="bubble ${st.bc||''}" style="${st.bub}">${say}</span>
       <button class="gear ${V.settings?'on':''}" data-act="settings" aria-label="설정" aria-expanded="${V.settings}">${I.gear}</button>
