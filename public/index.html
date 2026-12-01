@@ -907,6 +907,11 @@ details.card.tg .tgb{padding:0 14px 16px}
   .home-top{height:172px}.home-top .logo{top:14px}.home-top h1{top:44px}.home-top .bubble{top:118px}.home-top .char{top:76px}
   .screen.flow{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
 }
+/* 폰 높이에 맞춰 화면 목업을 비율 그대로 줄여서 입력칸이 바로 보이게 */
+@media (max-width:480px) and (max-height:820px){.flow-body .rl,.flow-body .mk{zoom:.86}}
+@media (max-width:480px) and (max-height:740px){.flow-body .rl,.flow-body .mk{zoom:.62}}
+@media (max-width:480px) and (max-height:680px){.flow-body .rl,.flow-body .mk{zoom:.56}}
+@media (max-width:480px){.flow-body .card.shot{padding:10px 12px 12px}}
 </style>
 </head>
 <body>
