@@ -88,7 +88,7 @@ body{overflow:hidden}
 
 /* 홈 */
 .home-top{position:relative;height:190px}
-.home-top .logo{position:absolute;left:17px;top:22px;width:80px;height:auto}
+.home-top .logo{position:absolute;left:17px;top:22px;width:86px;height:auto}
 .home-top h1{position:absolute;z-index:1;left:20px;top:58px;font-size:21px;line-height:1.38;font-weight:400;letter-spacing:-.02em}
 .home-top h1 b{display:block;font-size:24px;font-weight:800}
 .home-top .bubble{position:absolute;right:193px;top:138px;font-size:13px;z-index:1;white-space:nowrap}
@@ -911,7 +911,7 @@ details.card.tg .tgb{padding:0 14px 16px}
   .intro-top{padding-top:calc(env(safe-area-inset-top,0px) + 24px)}
   .my-top{margin-top:-36px}
   .page-top{height:80px}.page-top h1{top:32px}.page-top .peek{top:2px}
-  .home-top{height:172px}.home-top .logo{top:14px}.home-top h1{top:44px}.home-top .bubble{top:118px}.home-top .char{top:76px}
+  .home-top{height:184px}.home-top .logo{top:26px}.home-top h1{top:58px}.home-top .bubble{top:130px}.home-top .char{top:88px}
   .screen.flow{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
 }
 /* 폰 높이에 맞춰 화면 목업을 비율 그대로 줄여서 입력칸이 바로 보이게 */
@@ -956,7 +956,18 @@ const I={
   checkC:'<svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.6 8.2 2.3 2.3 4.5-4.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   sun:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.5" stroke-dasharray="0.1 3.3"/></svg>'
 };
-const A=n=>`assets/${n}${n.startsWith('th-')||n==='logo'?'.svg':'.png'}`;
+const A=n=>`assets/${n}${n.startsWith('th-')?'.svg':'.png'}`;
+/* 로고: 초록 배경에 흰 글씨인 원본 PNG를 배경은 투명, 글자는 브랜드 초록으로 바꿔서 사용 */
+let LOGO='assets/logo-wordmark.png';
+(function(){const im=new Image();im.onload=()=>{try{
+  const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);
+  const d=x.getImageData(0,0,w,h),q=d.data,B=[q[0],q[1],q[2]];let x0=w,x1=0,y0=h,y1=0;
+  for(let k=0;k<q.length;k+=4){const t=Math.max(0,Math.min(1,((q[k]-B[0])/(255-B[0]||1)+(q[k+2]-B[2])/(255-B[2]||1))/2));
+    q[k]=0;q[k+1]=161;q[k+2]=77;q[k+3]=Math.round(t*255);
+    if(t>.05){const p=k/4,px=p%w,py=(p/w)|0;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py}}
+  x.putImageData(d,0,0);const pd=4,sx=Math.max(0,x0-pd),sy=Math.max(0,y0-pd),sw=Math.min(w,x1+pd)-sx,sh=Math.min(h,y1+pd)-sy;
+  const c2=document.createElement('canvas');c2.width=sw;c2.height=sh;c2.getContext('2d').drawImage(c,sx,sy,sw,sh,0,0,sw,sh);
+  LOGO=c2.toDataURL('image/png');document.querySelectorAll('img.logo').forEach(e=>e.src=LOGO)}catch(e){}};im.src='assets/logo-wordmark.png'})();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- 데이터 ---------- */
@@ -1084,7 +1095,7 @@ function home(){
   const cont=ALL.find(l=>began(l.id)), si=streakInfo(), where=cont&&whereOf(cont.id);
   return `<section class="screen">
     <header class="home-top">
-      <img class="logo" src="${A('logo')}" alt="SEEDO">
+      <img class="logo" src="${LOGO}" alt="SEEDO">
       <h1>${S.name?`<b>${esc(S.name)}님,</b> 안녕하세요!`:'<b>안녕하세요!</b>'}</h1>
       <span class="bubble" id="hb">${si.doneToday?'오늘 치 했네? 인정.':si.never?'처음이지? 하나만 해 보자':si.rest?'어디 갔다 왔어? ;;':'오~ 열심인데? 싹수가 보인다 보여'}</span>
       <button class="char" data-act="poke" aria-label="싹수 누르기"><img src="${A('char-home')}" alt=""></button>
