@@ -2185,6 +2185,16 @@ function fit(){const st=document.documentElement.style,K=.8,wide=innerWidth>480,
   H=wide?Math.min(874,Math.round((innerHeight-24)/K)):Math.min(innerHeight,Math.max(540,screen.height-170));   /* 폰: 브라우저마다 다른 주소창 높이에 흔들리지 않도록 기기 화면 높이로 기준을 잡음 */
   st.setProperty('--fit',wide?K:1);st.setProperty('--ph',H+'px');st.setProperty('--mz',H<=680?.56:H<=740?.62:H<=820?.86:1)}
 fit();addEventListener('resize',fit);
+/* 브라우저(사파리·크롬)가 글씨만 키워서 보여 줄 때, 실제 글씨 폭을 재서 1:1로 되돌림. 카카오톡처럼 안 키우는 곳에서는 아무 일도 안 함 */
+function textFit(){try{
+  const sp=document.createElement('span');sp.textContent='가나다라마바사아자차카타파하ABCDEFGHIJKLMN';
+  sp.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font:400 40px sans-serif';
+  document.body.appendChild(sp);const cv=document.createElement('canvas').getContext('2d');cv.font='400 40px sans-serif';
+  const ideal=cv.measureText(sp.textContent).width;let p=100;
+  for(let i=0;i<4;i++){const r=sp.getBoundingClientRect().width/ideal;if(Math.abs(r-1)<.03)break;p=Math.max(40,Math.min(100,p/r));
+    document.documentElement.style.setProperty('-webkit-text-size-adjust',p+'%');document.documentElement.style.setProperty('text-size-adjust',p+'%')}
+  sp.remove()}catch(e){}}
+textFit();addEventListener('load',textFit);
 function render(keepScroll,anim){
   if(V.view==='lesson'&&['warm','concept','practice'].includes(V.L.step)){S.pos[V.L.id]={step:V.L.step,ci:V.L.ci,pi:V.L.pi,si:V.L.si||0};save()}
   const sc=app.querySelector('.screen'), y=keepScroll&&sc?sc.scrollTop:0;
