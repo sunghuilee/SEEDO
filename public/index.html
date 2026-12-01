@@ -88,9 +88,9 @@ body{overflow:hidden}
 /* 홈 */
 .home-top{position:relative;height:206px}
 .home-top .logo{position:absolute;left:17px;top:22px;width:80px;height:auto}
-.home-top h1{position:absolute;left:20px;top:60px;font-size:22px;font-weight:800;letter-spacing:-.01em}
-.home-top .sub{position:absolute;left:20px;top:94px;font-size:13px;color:var(--mute);font-weight:500}
-.home-top .bubble{position:absolute;right:185px;top:128px;font-size:13px;z-index:1;white-space:nowrap}
+.home-top h1{position:absolute;z-index:1;left:20px;top:58px;font-size:24px;line-height:1.38;font-weight:400;letter-spacing:-.02em}
+.home-top h1 b{display:block;font-weight:800}
+.home-top .bubble{position:absolute;right:185px;top:136px;font-size:13px;z-index:1;white-space:nowrap}
 .home-top .char{position:absolute;right:38px;top:76px;width:168px}
 .today-card{position:relative;margin:0 20px;background:var(--card);border-radius:var(--r-card);padding:18px 19px 19px;box-shadow:var(--shadow);color:var(--ink)}
 .today-card .eyebrow{font-size:12px;font-weight:700;color:var(--green)}
@@ -1021,8 +1021,7 @@ function home(){
   return `<section class="screen">
     <header class="home-top">
       <img class="logo" src="${A('logo')}" alt="SEEDO">
-      <h1>안녕하세요${S.name?`, ${esc(S.name)}님`:''}!</h1>
-      <p class="sub">${si.doneToday?'오늘 학습을 끝냈어요.':si.never?'첫 학습을 시작해 볼까요?':'오늘도 가볍게 시작해 볼까요?'}</p>
+      <h1>${S.name?`<b>${esc(S.name)}님,</b>안녕하세요!`:'<b>안녕하세요!</b>'}</h1>
       <span class="bubble" id="hb">${si.doneToday?'오늘 치 했네? 인정.':si.never?'처음이지? 하나만 해 보자':si.rest?'어디 갔다 왔어? ;;':'오~ 열심인데? 싹수가 보인다 보여'}</span>
       <button class="char" data-act="poke" aria-label="싹수 누르기"><img src="${A('char-home')}" alt=""></button>
     </header>
