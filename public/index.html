@@ -2009,7 +2009,7 @@ function lesson(){
       ${talk(LC.warm.say,'char-wave')}
       <div class="card panel">${LC.warm.mock(false)}</div>
       <textarea id="ans" placeholder="용어는 몰라도 괜찮아요. 느낀 대로 적어 보세요." aria-label="느낀 점">${esc(L.draft)}</textarea>
-      <button class="btn primary" data-act="warm" id="submit" ${L.draft.trim().length<2?'disabled':''}>제출하기</button></div>`;
+      <button class="btn primary" data-act="warm" id="submit" ${L.draft.trim().length<2?'disabled':''}>개념 학습 시작하기</button></div>`;
   }
   else if(L.step==='concept'){
     const cs=LC.concepts,c=cs[L.ci],last=L.ci===cs.length-1;
