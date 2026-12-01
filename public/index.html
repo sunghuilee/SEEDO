@@ -1088,7 +1088,7 @@ function my(){
   }
   const dayHtml=[...days].map((c,i)=>{
     const k=c==='d'?'done':c==='t'?'today':c==='T'?'today done':c==='m'?'miss '+mc:'';
-    return `<div class="day ${k}"><span class="dot">${c==='.'?'':I.sun}</span>${c==='t'||c==='T'?'오늘':names[i]}</div>`}).join('');
+    return `<div class="day ${k}"${c==='t'||c==='T'?' aria-current=date':''}><span class="dot">${c==='.'?'':I.sun}</span>${names[i]}</div>`}).join('');
   const recs=S.records.filter(r=>r.miss);
   return `<section class="screen">
     <header class="my-top"><h1>${S.name?esc(S.name):'MY'}</h1>
