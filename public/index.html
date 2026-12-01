@@ -90,7 +90,7 @@ body{overflow:hidden}
 .home-top .logo{position:absolute;left:17px;top:22px;width:80px;height:auto}
 .home-top h1{position:absolute;z-index:1;left:20px;top:58px;font-size:21px;line-height:1.38;font-weight:400;letter-spacing:-.02em}
 .home-top h1 b{display:block;font-size:24px;font-weight:800}
-.home-top .bubble{position:absolute;right:195px;top:138px;font-size:13px;z-index:1;white-space:nowrap}
+.home-top .bubble{position:absolute;right:193px;top:138px;font-size:13px;z-index:1;white-space:nowrap}
 .home-top .char{position:absolute;right:38px;top:93px;width:151px}
 .today-card{position:relative;margin:0 20px;background:var(--card);border-radius:var(--r-card);padding:18px 19px 19px;box-shadow:var(--shadow);color:var(--ink)}
 .today-card .eyebrow{font-size:12px;font-weight:700;color:var(--green)}
@@ -100,8 +100,8 @@ body{overflow:hidden}
   display:flex;align-items:center;justify-content:center;width:100%}
 .home-sec{margin:24px 25px 10px;font-size:15px;font-weight:700;color:var(--mute)}
 .resume{margin:0 20px;width:calc(100% - 40px);text-align:left}
-.resume .body h3{padding-right:34px}
-.resume .play{position:absolute;right:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.resume .body h3{position:relative;padding-right:34px}
+.resume .play{position:absolute;right:-5px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:var(--green);display:grid;place-items:center}
 .resume .play svg{width:12px;height:12px;margin-left:2px}
 .empty-note{margin:0 20px;padding:22px;text-align:center;color:var(--mute);font-weight:500}
 
@@ -1039,10 +1039,10 @@ function home(){
     <h2 class="home-sec">이어서 하기</h2>
     ${cont?`<button class="card lesson resume" data-act="resume" data-id="${cont.id}">
       <img src="${A(cont.thumb)}" alt="">
-      <div class="body"><h3>${cont.title}</h3><p>${cont.sub}</p>
+      <div class="body"><h3>${cont.title}<span class="play">${I.play}</span></h3><p>${cont.sub}</p>
         <div class="bar"><i style="width:${pct(cont.id)}%"></i></div>
         <div class="meta"><span>${where}</span><span>약 10분</span></div>
-      </div><span class="play">${I.play}</span>
+      </div>
     </button>`:`<div class="card empty-note">${S.done.near?'멈춰 둔 학습이 없어요.':'아직 시작한 학습이 없어요.'}</div>`}
   </section>${tabbar()}`;
 }
