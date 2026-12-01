@@ -1020,7 +1020,7 @@ const pct=id=>{const q=S.pos[id];return S.done[id]?100:q?(q.step==='warm'?8:q.st
 const began=id=>!S.done[id]&&(S.pos[id]||S.prog[id]>0);
 
 /* 진행 위치 표시: Warm-Up → 개념 n/n → 실습 n/n (멈춘 곳이 없으면 푼 실습 수) */
-const whereOf=id=>{const q=S.pos[id];return !q?`실습 ${S.prog[id]||0}/${NP(id)}`:q.step==='warm'?'Warm-Up':q.step==='concept'?`개념 ${q.ci+1}/${LS[id].concepts.length}`:`실습 ${q.pi+1}/${NP(id)}`};
+const whereOf=id=>{const q=S.pos[id];return !q?(S.prog[id]?`실습 ${S.prog[id]}/${NP(id)}`:'시작 전'):q.step==='warm'?'Warm-Up':q.step==='concept'?`개념 ${q.ci+1}/${LS[id].concepts.length}`:`실습 ${q.pi+1}/${NP(id)}`};
 function home(){
   const cont=ALL.find(l=>began(l.id)), si=streakInfo(), where=cont&&whereOf(cont.id);
   return `<section class="screen">
