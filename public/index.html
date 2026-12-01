@@ -34,6 +34,7 @@
   --r-card:20px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%}
 body{background:var(--stage);color:var(--ink);font-family:var(--font-ui);font-size:14px;line-height:1.45;
   display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
@@ -902,8 +903,8 @@ details.card.tg summary b{font-size:14px;font-weight:700}
 details.card.tg .tgb{padding:0 14px 16px}
 /* 실제 휴대폰: 주소창·툴바에 가려지지 않게 보이는 높이에 맞추고, 위쪽 여백을 줄임 */
 @media (max-width:480px){
-  html,body{height:100%;height:100dvh}
-  .phone{height:100%;height:100dvh}
+  html,body{height:100%;height:100svh}
+  .phone{height:100%;height:100svh}
 }
 @media all{
   .flow-head{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
@@ -2180,7 +2181,8 @@ function sheet(){
 
 /* ---------- 렌더·동작 ---------- */
 const app=document.getElementById('app');
-function fit(){const st=document.documentElement.style,K=.8,wide=innerWidth>480,H=wide?Math.min(874,Math.round((innerHeight-24)/K)):innerHeight;
+function fit(){const st=document.documentElement.style,K=.8,wide=innerWidth>480,
+  H=wide?Math.min(874,Math.round((innerHeight-24)/K)):Math.min(innerHeight,Math.max(540,screen.height-170));   /* 폰: 브라우저마다 다른 주소창 높이에 흔들리지 않도록 기기 화면 높이로 기준을 잡음 */
   st.setProperty('--fit',wide?K:1);st.setProperty('--ph',H+'px');st.setProperty('--mz',H<=680?.56:H<=740?.62:H<=820?.86:1)}
 fit();addEventListener('resize',fit);
 function render(keepScroll,anim){
