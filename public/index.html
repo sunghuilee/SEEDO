@@ -106,11 +106,14 @@ body{overflow:hidden}
 .empty-note{margin:0 20px;padding:22px;text-align:center;color:var(--mute);font-weight:500}
 
 /* 뼈대형 회원가입 폼(홈 미리보기) / 읽히는 폼(Warm-Up) */
-.form-mock{background:#fff;border:1px solid #9E9E9E;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px;width:100%}
-.form-mock .lb{height:6px;border-radius:3px;background:#8C8C8C}
-.form-mock .in{height:18px;border-radius:3px;border:1px solid #D6DBE5}
-.form-mock .bt{display:flex;gap:8px}
-.form-mock .bt i{flex:1;height:20px;border-radius:3px;background:#9E9E9E}
+.form-mock{background:#fff;border:1px solid #9E9E9E;border-radius:8px;width:100%;overflow:hidden}
+.form-mock i{display:block}
+.form-mock .hd{height:20px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #E4E7EC}
+.form-mock .hd i{width:34px;height:6px;border-radius:3px;background:#6E6E6E}
+.form-mock .bd{padding:10px 12px 12px;display:flex;flex-direction:column}
+.form-mock .lb{height:6px;border-radius:3px;background:#8C8C8C;margin-bottom:13px}
+.form-mock .in{height:16px;border-radius:4px;border:1px solid #D6DBE5;margin-bottom:4px}
+.form-mock .bt{height:18px;border-radius:4px;background:#9E9E9E}
 .form-real{background:#fff;border:1px solid #BDBDBD;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:11px;width:100%;max-width:260px;margin:0 auto}
 .form-real span{font-size:12px;font-weight:700;color:#555;line-height:1}
 .form-real .in{height:30px;border-radius:5px;border:1px solid #D6DBE5}
@@ -1008,7 +1011,8 @@ function ring(score){
 /* ---------- 화면 조각 ---------- */
 const tabbar=()=>`<nav class="tabbar" aria-label="주요 메뉴">${[['home','홈',I.home],['learn','학습',I.grid],['my','MY',I.user]].map(t=>
   `<button data-act="tab" data-tab="${t[0]}" ${V.tab===t[0]?'aria-current="page"':''}>${t[2]}<span>${t[1]}</span></button>`).join('')}</nav>`;
-const formMock='<div class="form-mock"><i class="lb" style="width:40px"></i><i class="in"></i><i class="lb" style="width:52px"></i><i class="in"></i><i class="lb" style="width:64px"></i><i class="in"></i><div class="bt"><i></i><i></i></div></div>';
+/* 홈 미리보기: Warm-Up 회원가입 화면(formRL)과 같은 구조. 라벨이 자기 칸보다 위 칸에 붙어 있는 틀린 UI */
+const formMock='<div class="form-mock"><div class="hd"><i></i></div><div class="bd"><i class="lb" style="width:30px"></i><i class="in"></i><i class="lb" style="width:40px"></i><i class="in"></i><i class="lb" style="width:50px"></i><i class="in"></i><i class="bt"></i></div></div>';
 const formReal='<div class="form-real" role="img" aria-label="이름, 이메일, 비밀번호 라벨과 입력칸이 모두 같은 간격으로 놓이고, 취소와 가입 버튼이 똑같이 생긴 회원가입 화면"><span>이름</span><i class="in"></i><span>이메일</span><i class="in"></i><span>비밀번호</span><i class="in"></i><div class="bt"><b>취소</b><b>가입</b></div></div>';
 const formFixed='<div class="form-real fixed" role="img" aria-label="라벨이 자기 입력칸에 바싹 붙고 항목 사이가 넓어진 회원가입 화면"><span>이름</span><i class="in"></i><span>이메일</span><i class="in"></i><span>비밀번호</span><i class="in"></i><div class="bt"><b>취소</b><b>가입</b></div></div>';
 const NP=id=>LS[id]&&LS[id].v2?3:5;
@@ -1021,7 +1025,7 @@ function home(){
   return `<section class="screen">
     <header class="home-top">
       <img class="logo" src="${A('logo')}" alt="SEEDO">
-      <h1>${S.name?`<b>${esc(S.name)}님,</b>안녕하세요!`:'<b>안녕하세요!</b>'}</h1>
+      <h1>${S.name?`<b>${esc(S.name)}님,</b> 안녕하세요!`:'<b>안녕하세요!</b>'}</h1>
       <span class="bubble" id="hb">${si.doneToday?'오늘 치 했네? 인정.':si.never?'처음이지? 하나만 해 보자':si.rest?'어디 갔다 왔어? ;;':'오~ 열심인데? 싹수가 보인다 보여'}</span>
       <button class="char" data-act="poke" aria-label="싹수 누르기"><img src="${A('char-home')}" alt=""></button>
     </header>
@@ -1029,7 +1033,7 @@ function home(){
       <p class="eyebrow">오늘의 학습</p>
       <h2>아래 디자인의 문제점은?</h2>
       <div class="preview" role="img" aria-label="회원가입 폼 화면">${formMock}</div>
-      <button class="start" data-act="start" data-id="near">${S.done.near?'다시 학습하기':'시작하기'}</button>
+      <button class="start" data-act="today" data-id="near">${S.done.near?'다시 학습하기':'시작하기'}</button>
     </section>
     <h2 class="home-sec">이어서 하기</h2>
     ${cont?`<button class="card lesson resume" data-act="resume" data-id="${cont.id}">
@@ -2153,6 +2157,8 @@ const ACT={
   obnext(){if(V.ob<OB.length-1){V.ob++;render()}else{const el=document.getElementById('nm');S.name=el?el.value.trim().slice(0,8):'';ACT.obskip()}},
   obskip(){S.onboarded=true;save();V.view='tabs';V.tab='home';render()},
   start:e=>startLesson(e.dataset.id),
+  /* 홈 '오늘의 학습'은 소개 페이지 없이 Warm-Up부터 */
+  today(e){const id=e.dataset.id;startLesson(id,'warm');if(V.view==='lesson'){V.L.noIntro=true;if(!S.done[id])S.prog[id]=0}},
   resume(e){const id=e.dataset.id,q=S.pos[id];if(q)startLesson(id,q.step,q.pi,q.ci,q.si);else startLesson(id)},
   review:e=>startLesson(e.dataset.id,'concept'),
   open(e){const id=e.dataset.id;if(S.done[id]){V.sheet=id;render(true)}else if(S.pos[id])ACT.resume(e);else startLesson(id)},
@@ -2172,7 +2178,7 @@ const ACT={
   back(){const L=V.L,LC=LS[L.id],a=AN(),N=NP(L.id),last=LC.concepts.length-1;
     const reset=()=>{L.pick=null;L.pick2=null;L.fb=null;L.draft='';L.tries=0};
     if(L.step==='intro'){ACT.exit();return}
-    if(L.step==='warm'){L.step='intro';reset()}
+    if(L.step==='warm'){if(L.noIntro){ACT.exit();return}L.step='intro';reset()}
     else if(L.step==='concept'){if(L.ci>0){L.ci--;reset()}else{L.step='warm';reset();L.draft=a.warm||''}}
     else if(L.step==='practice'){
       const rewritePi=1, finalPi=LC.v2?2:4, rewrite0=LC.v2?1:0;
