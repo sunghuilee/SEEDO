@@ -86,19 +86,19 @@ body{overflow:hidden}
 .sec-title{font-size:16px;font-weight:700}
 
 /* 홈 */
-.home-top{position:relative;height:206px}
+.home-top{position:relative;height:190px}
 .home-top .logo{position:absolute;left:17px;top:22px;width:80px;height:auto}
 .home-top h1{position:absolute;z-index:1;left:20px;top:58px;font-size:21px;line-height:1.38;font-weight:400;letter-spacing:-.02em}
 .home-top h1 b{display:block;font-size:24px;font-weight:800}
 .home-top .bubble{position:absolute;right:193px;top:138px;font-size:13px;z-index:1;white-space:nowrap}
 .home-top .char{position:absolute;right:38px;top:93px;width:151px}
-.today-card{position:relative;margin:0 20px;background:var(--card);border-radius:var(--r-card);padding:18px 19px 19px;box-shadow:var(--shadow);color:var(--ink)}
+.today-card{position:relative;margin:0 20px;background:var(--card);border-radius:var(--r-card);padding:14px 16px 16px;box-shadow:var(--shadow);color:var(--ink)}
 .today-card .eyebrow{font-size:12px;font-weight:700;color:var(--green)}
 .today-card h2{font-size:17px;font-weight:800;margin-top:3px}
-.today-card .preview{background:var(--mint);border-radius:14px;padding:14px 48px;margin-top:12px;min-height:150px;display:flex;align-items:center}
-.today-card .start{margin-top:12px;height:44px;border-radius:22px;background:var(--green);color:#fff;font-weight:800;font-size:15px;
+.today-card .preview{background:var(--mint);border-radius:14px;padding:10px 48px;margin-top:10px;min-height:104px;display:flex;align-items:center}
+.today-card .start{margin-top:10px;height:42px;border-radius:22px;background:var(--green);color:#fff;font-weight:800;font-size:15px;
   display:flex;align-items:center;justify-content:center;width:100%}
-.home-sec{margin:24px 25px 10px;font-size:15px;font-weight:700;color:var(--mute)}
+.home-sec{margin:18px 25px 8px;font-size:15px;font-weight:700;color:var(--mute)}
 .resume{margin:0 20px;width:calc(100% - 40px);text-align:left}
 .resume .body h3{position:relative;padding-right:34px}
 .resume .play{position:absolute;right:-5px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:var(--green);display:grid;place-items:center}
@@ -132,29 +132,29 @@ body{overflow:hidden}
 .form-real .bt b{flex:1;height:32px;border-radius:5px;background:#9E9E9E;color:#fff;font-size:12px;display:grid;place-items:center}
 
 /* 학습 탭 */
-.page-top{position:relative;height:126px;overflow:hidden}
-.page-top h1{position:absolute;left:22px;top:68px;font-size:22px;font-weight:800}
-.page-top .peek{position:absolute;right:38px;top:40px;width:118px}
+.page-top{position:relative;height:112px;overflow:hidden}
+.page-top h1{position:absolute;left:22px;top:58px;font-size:22px;font-weight:800}
+.page-top .peek{position:absolute;right:38px;top:30px;width:118px}
 .search{position:relative;margin:0 20px;height:48px;border-radius:19px;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;gap:11px;padding:0 20px;z-index:1;border:1.5px solid transparent}
 .search:focus-within{border-color:var(--green)}
 .search svg{width:21px;height:21px;color:var(--mute);flex:none}
 .search input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:15px;font-weight:500;background:none;color:var(--ink)}
 .search input::placeholder{color:var(--mute)}
-.chips{display:flex;gap:6px;margin:19px 20px 0;flex-wrap:wrap}
+.chips{display:flex;gap:6px;margin:14px 20px 0;flex-wrap:wrap}
 .chip{height:27px;padding:0 13px;border-radius:13.5px;border:1px solid #D5D5D5;background:#fff;font-size:12px;font-weight:500;color:#6D6868;white-space:nowrap}
 .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
-.unit{display:flex;align-items:center;gap:11px;margin:24px 20px 0 24px;font-size:12px;font-weight:700;color:var(--green)}
+.unit{display:flex;align-items:center;gap:11px;margin:18px 20px 0 24px;font-size:12px;font-weight:700;color:var(--green)}
 .unit::after{content:"";flex:1;height:1px;background:var(--line)}
 .result-head{display:flex;align-items:center;gap:8px;margin:20px 24px 0}
-.lessons{display:flex;flex-direction:column;gap:13px;margin:16px 20px 0}
-.lesson{position:relative;display:flex;gap:11px;align-items:center;padding:17px 19px;min-height:104px}
+.lessons{display:flex;flex-direction:column;gap:10px;margin:12px 20px 0}
+.lesson{position:relative;display:flex;gap:11px;align-items:center;padding:12px 16px;min-height:80px}
 .lesson .open{position:absolute;inset:0;border-radius:var(--r-card)}
-.lesson img{width:64px;height:66px;object-fit:cover;border-radius:11px;flex:none}
+.lesson img{width:52px;height:54px;object-fit:cover;border-radius:11px;flex:none}
 .lesson .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.lesson h3{font-size:15px;font-weight:800;padding-right:26px}
+.lesson h3{font-size:14px;font-weight:800;padding-right:26px}
 .lesson p{font-size:12px;font-weight:500;color:var(--mute)}
-.lesson .bar{margin-top:9px;margin-bottom:3px}
-.lesson .done{margin-top:9px;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--green)}
+.lesson .bar{margin-top:6px;margin-bottom:2px}
+.lesson .done{margin-top:6px;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--green)}
 .lesson .done svg{width:16px;height:16px}
 .lesson .star{position:absolute;right:14px;top:9px;width:28px;height:28px;display:grid;place-items:center;z-index:1}
 .lesson .star svg{width:18px;height:17px}
@@ -590,6 +590,7 @@ mark{border-radius:4px;padding:0 2px;color:inherit}
 mark.mf{background:#D7ECFF}mark.mp{background:#FFE9A8}mark.mc{background:#E6DAFF}mark.mi{background:#CDEFD9}
 .lgd{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .lgd i{font-style:normal;font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 7px;color:#444}
+.lgd i.miss{background:transparent!important;border:1.5px dashed #C4C4C4;padding:0 6px;color:#9A9A9A}
 .lgd i.mf{background:#D7ECFF}.lgd i.mp{background:#FFE9A8}.lgd i.mc{background:#E6DAFF}.lgd i.mi{background:#CDEFD9}
 .res{list-style:none;padding:0;margin:12px 2px 0;display:flex;flex-direction:column;gap:7px}
 .res li{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:9px 12px;font-size:13px}
@@ -693,11 +694,14 @@ mark.mf{background:#D7ECFF}mark.mp{background:#FFE9A8}mark.mc{background:#E6DAFF
 .sheet.fbk .voice .bubble{background:#fff;border-color:transparent}
 .stgi{display:none}
 .flow-head{padding-bottom:4px}
-.named.talk .bubble,.flow-body .named .bubble{background:var(--mint);border:0;color:#173E2A;font-weight:600;font-size:15px;line-height:1.5;padding:13px 16px;border-radius:20px 20px 20px 6px}
+.named.talk .bubble,.flow-body .named .bubble{background:#DDF1E4;border:0;box-shadow:none;color:#12402A;font-weight:600;font-size:15px;line-height:1.5;padding:13px 16px;border-radius:20px 20px 20px 6px}
 .named.talk{gap:8px;align-items:flex-end}
 .named.talk img,.named img{width:68px}
 .named .bubble em{color:var(--green);font-weight:800}
-
+.flow-body .named{position:relative;gap:12px;align-items:center}
+.flow-body .named img,.flow-body .named.talk img{width:62px;flex:none}
+.flow-body .named .bubble{padding:11px 14px;font-size:14.5px}
+.flow-body .named .bubble{border-radius:18px 18px 18px 6px}
 .ftw{display:flex;flex-direction:column}
 .ftabs{display:flex;gap:3px;position:relative;z-index:1}
 .ft{flex:1;text-align:center;font-size:13px;font-weight:600;color:var(--mute);background:#E6E9E6;padding:10px 4px 9px;border-radius:14px 14px 0 0;white-space:nowrap}
@@ -715,6 +719,7 @@ mark.mf{background:#D7ECFF}mark.mp{background:#FFE9A8}mark.mc{background:#E6DAFF
 .rl .rl-q{font-size:14px;font-weight:700;margin:0;text-align:left}
 .rl .rl-note{font-size:11.5px;color:#8E8A8A;text-align:center}
 .rl .rl-btn{margin-top:0}
+.rl .rl-form+.rl-btn{margin-top:30px}
 .concept .fig.digs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:auto;padding:14px 10px}
 .digs .dg{font-size:19px;font-weight:700;letter-spacing:1px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .digs .dg.g{color:var(--green)}.digs .ar{color:var(--mute-2);font-size:14px}
@@ -1996,7 +2001,7 @@ function hl(t,rx){const rs=[];for(const k of ['f','p','c','i']){if(!rx[k])contin
   rs.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);let out='',pos=0;for(const [a,b,k] of rs){if(a<pos)continue;out+=esc(t.slice(pos,a))+`<mark class="m${k}">${esc(t.slice(a,b))}</mark>`;pos=b}return out+esc(t.slice(pos))}
 const XI='<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m2.5 2.5 5 5m0-5-5 5"/></svg>';
 const chk=(label,ok,msg,base)=>`<div class="chk ${ok?'ok':'no'}"><div class="chd"><i>${ok?I.check:XI}</i><b>${label}</b><span>${ok?'잘 썼어요':'빠졌어요'}</span></div><p>${msg}</p>${base?`<div class="bs"><small>${ok?'기준 답은 이래요':'이렇게 쓰면 돼요'}</small>“${base}”</div>`:''}</div>`;
-const LGD=(g,withI)=>`<div class="lgd">${[['mf','Fact',g.f],['mp','Principle',g.p],['mc','Consequence',g.c]].concat(withI?[['mi','개선안',g.i]]:[]).map(([c,n,ok])=>`<i class="${c}${ok?'':' miss'}">${ok?'':'✕ '}${n}</i>`).join('')}</div>`;
+const LGD=(g,withI)=>`<div class="lgd">${[['mf','Fact',g.f],['mp','Principle',g.p],['mc','Consequence',g.c]].concat(withI?[['mi','개선안',g.i]]:[]).map(([c,n,ok])=>`<i class="${c}${ok?'':' miss'}">${n}</i>`).join('')}</div>`;
 const CHV='<em class="chv"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg></em>';
 const ck=(label,ok,msg,base)=>`<details class="ck ${ok?'ok':'no'}" ${ok?'':'open'}><summary><i>${ok?I.check:XI}</i><b>${label}</b><span>${ok?'잘 썼어요':'빠졌어요'}</span>${CHV}</summary><p>${msg}</p>${base?`<div class="bs"><small>${ok?'기준 답은 이래요':'이렇게 쓰면 돼요'}</small>“${base}”</div>`:''}</details>`;
 const resCard=(n,t,rows,full)=>`<section class="card res"><div class="rh"><b>채점 결과</b><span class="cnt ${full?'full':''}">${n}/${t}</span></div>${rows}</section>`;
@@ -2053,7 +2058,7 @@ function lesson(){
           ${resCard(n3,3,ck('Fact · 화면의 어디',g.f,g.f?'화면의 어디인지 짚었어요.':'화면의 어디인지가 비어 있어요.',B1.Fact)
             +ck('Principle · 어떤 원칙',g.p,g.p?'원칙 이름으로 말했어요.':`원칙 이름이 비어 있어요. 이 화면은 ${LC.pname}이에요.`,B1.Principle)
             +ck('Consequence · 생기는 일',g.c,g.c?'사용자에게 생기는 일을 썼어요.':'사용자에게 생기는 일이 비어 있어요.',B1.Consequence),all)}
-          ${tgCard('고친 화면과 방법 보기',LC.warm.mock(true)+`<div class="bs plain"><small>고치는 방법 (참고)</small>${B1['개선안']}</div>`)}
+          ${tgCard('개선안 보기',LC.warm.mock(true)+`<div class="bs plain"><small>고치는 방법 (참고)</small>${B1['개선안']}</div>`)}
           <p class="note">${g.ai?'AI(Claude)가 내 답을 읽고 쓴 피드백이에요.':'AI에 연결되지 않아 키워드 규칙으로 판단했어요.'}</p>
           <div class="stack">${all?'<button class="btn primary" data-act="pnext">다음 실습</button><button class="btn ghost" data-act="again1">한 번 더 고쳐 쓰기</button>'
             :'<button class="btn primary" data-act="again1">빈칸 채워서 다시 쓰기</button><button class="btn ghost" data-act="pnext">다음 실습</button>'}</div></div>`;
