@@ -376,6 +376,9 @@ textarea::placeholder{color:var(--mute-2)}
 .sheet .opt.line{border:1px solid var(--line)} .sheet .opt.line span{color:var(--mute)}
 .sheet .close{display:block;margin:4px auto 0;padding:8px 20px;font-size:13px;font-weight:500;color:var(--ink-2)}
 .sheet.fbk{background:var(--mint)}
+.busy{position:absolute;inset:0;z-index:11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;animation:fade .2s}
+.busy img{width:115px;animation:bob 1.6s ease-in-out infinite}
+.busy span{color:#fff;font-size:14px;font-weight:700}
 .sheet.fbk.no{background:#FFF1E4}
 .sheet.fbk .voice .bubble{background:#fff;margin-bottom:18px}
 .sheet.fbk p.ex{font-size:14px;margin:10px 2px 16px}
@@ -2184,7 +2187,7 @@ function lesson(){
       <div class="stack"><button class="btn primary" data-act="home">홈으로</button><button class="btn ghost" data-act="tomy">틀린 문제 보기</button></div></div>`;
   }
   let fb='';
-  if(V.busy){fb=`<div class="sheet-dim" style="background:rgba(0,0,0,.18)"></div><div class="sheet fbk" role="status"><div class="voice"><img src="${A('char-think')}" alt=""><span class="bubble">음… 읽는 중<span class="dotdot"></span></span></div></div>`}
+  if(V.busy){fb=`<div class="sheet-dim" style="background:rgba(0,0,0,.55)"></div><div class="busy" role="status"><img src="${A('char-think')}" alt=""><span>읽는 중<span class="dotdot"></span></span></div>`}
   else if(L.fb){const f=L.fb;
     fb=`<div class="sheet-dim" style="background:rgba(0,0,0,.18)"></div><div class="sheet fbk ${f.ok?'':'no'}" role="dialog" aria-label="피드백">
       <div class="voice"><img src="${A(f.ok?'char-praise':f.lazy?'char-meh':'char-think')}" alt=""><span class="bubble">${f.say}</span></div>
