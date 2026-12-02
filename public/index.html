@@ -95,6 +95,7 @@ body{overflow:hidden}
 .home-top .char{position:absolute;right:38px;top:93px;width:151px}
 .today-card{position:relative;margin:0 20px;background:var(--card);border-radius:var(--r-card);padding:14px 16px 16px;box-shadow:var(--shadow);color:var(--ink)}
 .today-card .eyebrow{font-size:12px;font-weight:700;color:var(--green)}
+.today-card .today-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .today-card h2{font-size:17px;font-weight:800;margin-top:3px}
 .today-card .preview{background:var(--mint);border-radius:14px;padding:10px 48px;margin-top:10px;min-height:104px;display:flex;align-items:center}
 .today-card .start{margin-top:10px;height:42px;border-radius:22px;background:var(--green);color:#fff;font-weight:800;font-size:15px;
@@ -1101,7 +1102,7 @@ function home(){
       <button class="char" data-act="poke" aria-label="싹수 누르기"><img src="${A('char-home')}" alt=""></button>
     </header>
     <section class="today-card">
-      <p class="eyebrow">오늘의 학습</p>
+      <div class="today-head"><p class="eyebrow">오늘의 학습</p><span class="tag">${ALL.find(l=>l.id==='near').title}</span></div>
       <h2>아래 디자인의 문제점은?</h2>
       <div class="preview" role="img" aria-label="회원가입 폼 화면">${formMock}</div>
       <button class="start" data-act="today" data-id="near">${S.done.near?'다시 학습하기':'시작하기'}</button>
