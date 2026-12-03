@@ -940,8 +940,8 @@ details.card.tg .tgb{padding:0 14px 16px}
 .streak .w{font-size:13px}
 /* 전체 크기 90%: 실제로 쓰기 편한 앱 크기 */
 .phone>*{zoom:.9}
-.rl .rl-warn{background:#FDECEA;color:#C0392B;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:700;text-align:left}
 .rl .rl-in.num{font-size:16px;letter-spacing:.8px;font-weight:600}
+.shipimg{position:relative;margin:0}.shipimg img{display:block;width:100%;height:auto}.shipimg .hs{position:absolute;background:transparent;border:0;padding:0;border-radius:10px;cursor:pointer}.shipimg .hs.hit{outline:2px solid var(--warn);outline-offset:-2px}.shipimg .hs.hit.right{outline-color:var(--green);background:rgba(0,161,77,.12)}
 .menuimg{margin:0;border-radius:12px;overflow:hidden;background:#EEE}.menuimg img{display:block;width:100%;height:auto}
 </style>
 </head>
@@ -1711,13 +1711,9 @@ const optsOf=(me,right)=>{const o=NAMES4(me);o.splice(right,0,me);return o};
 
 /* --- 청킹 --- */
 const menuBoardRL=fix=>`<figure class="menuimg"><img src="assets/cafe-menu-${fix?'fix':'bad'}.webp" alt="${fix?'커피, 디카페인, 라떼, 스무디와 에이드, 티로 나뉘어 묶인 카페 메뉴판':'카페 메뉴판. 음료 스물두 개와 가격이 분류 없이 한 줄씩 길게 나열되어 있다'}" loading="lazy"></figure>`;
-const transferRL=(mode,L)=>{const fix=mode==='fix';return RL(fix?'계좌번호가 네 자리씩 끊겨 보이는 송금 화면':'송금 화면. 계좌번호 열일곱 자리가 끊김 없이 한 줄로 이어져 있다','송금하기',
-  `<div class="rl-body" style="gap:16px">`
-  +(fix?'':'<div class="rl-warn">입력한 정보를 다시 확인해 주세요</div>')
-  +tp(mode,L,'bank','fld','<span class="rl-lb">받는 은행</span><span class="rl-in">국민은행</span>','받는 은행')
-  +tp(mode,L,'acct','fld','<span class="rl-lb">계좌번호</span><span class="rl-in num">'+(fix?'1101  2345  6789  0123  4':'11012345678901234')+'</span>','계좌번호')
-  +tp(mode,L,'amt','fld','<span class="rl-lb">보낼 금액</span><span class="rl-in num">50,000원</span>','보낼 금액')
-  +tp(mode,L,'send','rl-btn','송금하기','송금하기 버튼','margin-top:2px')+`</div>`,mode==='tap'?'group':'img')};
+const shipRL=(mode,L)=>{const fix=mode==='fix',HS=[['item','상품 정보','left:6%;top:15.5%;width:88%;height:15%'],['track','운송장 번호','left:6.5%;top:35.5%;width:87%;height:16%'],['steps','배송 단계','left:6%;top:55%;width:88%;height:37%']];
+  return RL(fix?'운송장 번호가 네 자리씩 띄어 쓰인 배송 조회 화면':'배송 조회 화면. 운송장 번호 열여섯 자리가 띄어쓰기 없이 한 줄로 이어져 있다','',
+  `<figure class="shipimg"><img src="assets/ship-${fix?'fix':'bad'}.webp" alt="" loading="lazy">${mode==='tap'?HS.map(h=>tp(mode,L,h[0],'hs','',h[1],h[2])).join(''):''}</figure>`,mode==='tap'?'group':'img')};
 const longFormRL=()=>RL('회원가입 화면. 이름부터 추천인 코드까지 입력칸 열 개가 한 화면에 끝없이 이어져 있다','회원가입',
   `<div class="rl-body" style="gap:12px">${['이름','생년월일','성별','휴대폰 번호','이메일','비밀번호','비밀번호 확인','주소','상세 주소','추천인 코드'].map(x=>`<div class="fld"><span class="rl-lb">${x}</span><div class="rl-in sm">${x} 입력</div></div>`).join('')}<div class="rl-btn">가입하기</div></div>`);
 const phoneNumRL=fix=>RL(fix?'전화번호가 세 덩어리로 끊겨 보이는 화면':'전화번호 열한 자리가 끊김 없이 이어진 화면','',`<div class="rl-body" style="gap:4px;padding:14px 16px"><span class="rl-lb">전화번호</span><span class="rl-num">${fix?'010 1234 5678':'01012345678'}</span></div>`);
@@ -1731,12 +1727,12 @@ LS.chunk={v2:true,desc:'긴 정보는 작게 묶어야 읽기 쉬워요.',cnames
     ai:'카페 메뉴판. 음료 스물두 개와 가격이 분류 없이 한 줄씩 길게 나열되어 있어서 원하는 음료를 찾기 어렵다.',
     base:[['Fact','음료 스물두 개가 분류 없이 한 줄씩 길게 나열되어 있다.'],['Principle','청킹. 많은 정보는 덩어리로 묶어야 읽기 쉽다.'],['Consequence','원하는 음료를 찾으려고 처음부터 끝까지 훑어야 하고, 가격을 다른 줄과 헷갈린다.'],['개선안','커피, 디카페인, 라떼, 스무디와 에이드, 티로 묶어서 보여 준다.']],
     rec:'카페 메뉴판에서 눈이 길을 잃는 곳을 느낀 대로 적기',rec1:'카페 메뉴판, 청킹으로 다시 쓰기'},
-  guided:{title:'송금 화면',fixSay:'이렇게 고쳤어. 계좌번호를 네 자리씩 끊어 놨어. 이제 어디까지 봤는지 놓치지 않아.',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:transferRL,
-    s1:{say:'송금하려는데 “입력한 정보를 다시 확인해 주세요”래. 어디서 틀렸는지 눈으로 찾기가 너무 어려워. 읽다가 길을 잃는 데가 어디야? 눌러 봐!',ok:k=>k==='acct',names:{bank:'받는 은행',acct:'계좌번호',amt:'보낼 금액',send:'송금하기 버튼'},
-      no:{bank:{say:'거긴 괜찮아',ex:'은행 이름은 짧아서 한눈에 읽혀. 긴 숫자가 어디 있는지 봐.'},amt:{say:'거긴 괜찮아',ex:'금액은 숫자가 다섯 개뿐이야. 훨씬 더 길게 이어진 숫자를 찾아봐.'},send:{say:'거긴 괜찮아',ex:'버튼은 글자라서 읽기 쉬워. 숫자가 길게 이어진 곳을 찾아봐.'}},
-      okSay:'딱 거기야!',okEx:'계좌번호 열일곱 자리가 한 줄로 쭉 이어져 있어서 눈이 길을 잃어.'},
-    s2:{say:'방금 그 느낌, 이름이 뭐였더라? 골라 봐.',opts:optsOf('청킹',0),right:0,no:[null,'힉의 법칙은 고를 게 많을 때 오래 걸리는 거야. 여기선 고르는 게 아니라 긴 숫자를 읽는 게 문제야.','피츠의 법칙은 버튼이 작고 멀 때 누르기 어려운 거야. 여기선 누르기가 아니라 읽기가 문제야.','근접성은 가까운 것끼리 묶어 보는 거야. 여기선 긴 정보를 끊어 주지 않은 게 문제야.'],okSay:'맞아, 청킹!',okEx:'긴 정보를 3~4개씩 덩어리로 묶어 주는 게 청킹이야. 계좌번호는 덩어리가 없어서 읽기 어려운 거지.'},
-    s3:{say:'그래서 이 화면 쓰는 사람은 어떻게 될까?',opts:['어디까지 읽었는지 놓쳐서 숫자를 잘못 옮겨 적어요','송금하기 버튼을 못 눌러요','은행을 고르는 데 오래 걸려요'],right:0,no:[null,'버튼은 크고 잘 보여. 문제는 숫자를 읽는 쪽이야.','은행은 하나만 고르면 돼서 오래 안 걸려. 문제는 긴 숫자야.'],okSay:'그치!',okEx:'긴 숫자를 놓치면 한 자리만 틀려도 엉뚱한 계좌로 보내요. 어디가, 청킹이 안 돼서, 이런 결과. 이렇게 말하면 되는 거야.'}},
+  guided:{title:'배송 조회 화면',fixSay:'이렇게 고쳤어. 운송장 번호를 네 자리씩 띄어 놨어. 이제 어디까지 옮겨 적었는지 놓치지 않아.',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:shipRL,
+    s1:{say:'택배가 어디쯤 왔나 보려고 운송장 번호를 택배사 앱에 옮겨 적어야 해. 근데 눈이 자꾸 길을 잃어. 읽다가 길을 잃는 데가 어디야? 눌러 봐!',ok:k=>k==='track',names:{item:'상품 정보',track:'운송장 번호',steps:'배송 단계'},
+      no:{item:{say:'거긴 괜찮아',ex:'상품 이름과 옵션은 짧게 끊겨 있어서 한눈에 읽혀. 긴 숫자가 어디 있는지 봐.'},steps:{say:'거긴 괜찮아',ex:'배송 단계는 한 줄씩 나뉘어 있어서 읽기 편해. 숫자가 길게 이어진 곳을 찾아봐.'}},
+      okSay:'딱 거기야!',okEx:'운송장 번호 열여섯 자리가 한 줄로 쭉 이어져 있어서 눈이 길을 잃어.'},
+    s2:{say:'방금 그 느낌, 이름이 뭐였더라? 골라 봐.',opts:optsOf('청킹',0),right:0,no:[null,'힉의 법칙은 고를 게 많을 때 오래 걸리는 거야. 여기선 고르는 게 아니라 긴 숫자를 읽는 게 문제야.','피츠의 법칙은 버튼이 작고 멀 때 누르기 어려운 거야. 여기선 누르기가 아니라 읽기가 문제야.','근접성은 가까운 것끼리 묶어 보는 거야. 여기선 긴 정보를 끊어 주지 않은 게 문제야.'],okSay:'맞아, 청킹!',okEx:'긴 정보를 3~4개씩 덩어리로 묶어 주는 게 청킹이야. 운송장 번호는 덩어리가 없어서 읽기 어려운 거지.'},
+    s3:{say:'그래서 이 화면 쓰는 사람은 어떻게 될까?',opts:['어디까지 읽었는지 놓쳐서 번호를 잘못 옮겨 적어요','배송이 어디까지 왔는지 못 알아봐요','상품 이름을 못 읽어요'],right:0,no:[null,'배송 단계는 한 줄씩 나뉘어 있어서 잘 보여. 문제는 번호를 읽는 쪽이야.','상품 이름은 크고 또렷해. 문제는 긴 숫자야.'],okSay:'그치!',okEx:'긴 숫자를 놓치면 한 자리만 틀려도 조회가 안 되거나 엉뚱한 택배가 나와요. 어디가, 청킹이 안 돼서, 이런 결과. 이렇게 말하면 되는 거야.'}},
   p5:{title:'회원가입 화면',say:'팀원이 이 화면에 이렇게 남겼어. 어디가, 왜 그런지 드러나게 고쳐서 말해 줄래?',mock:'<div class="card panel shotm">'+longFormRL()+'</div>',quote:'가입이 너무 길어요',
     ai:'회원가입 화면. 이름부터 추천인 코드까지 입력칸 열 개가 한 화면에 이어져 있다.',
     base:'입력칸 열 개가 한 화면에 끝없이 이어져 있어서(F) 청킹이 안 돼 어디까지 했는지 가늠이 안 돼요(P). 그래서 끝까지 쓰기 전에 포기하고 나가요(C). 이름·연락처, 계정, 주소처럼 3~4개씩 묶어 단계로 나눠요(개선안).',rec:'회원가입 화면에 남은 막연한 피드백을 구체적으로 고쳐 쓰기'}};
