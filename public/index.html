@@ -926,6 +926,12 @@ details.card.tg .tgb{padding:0 14px 16px}
 .chip{height:32px;padding:0 14px;font-size:13px;border-radius:16px}
 .chips{gap:7px}
 .unit,.home-sec{font-size:13px;font-weight:700}
+/* 홈 상단: 작은 로고 위에, 토스·듀오링고처럼 큼직한 굵은 인사 한 덩어리. 이름만 초록 포인트 */
+.home-top .logo{left:20px;top:22px;width:90px}
+.home-top h1{top:62px;font-size:24px;font-weight:500;color:var(--ink);line-height:1.3;letter-spacing:-.03em}
+.home-top h1 b{font-size:24px;font-weight:700;color:var(--ink)}
+.home-top .bubble{top:148px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.home-top .bubble::after{content:"";position:absolute;right:-5px;top:50%;margin-top:-5px;border:5px solid transparent;border-right:0;border-left-color:var(--mint)}
 /* 학습 탭 위쪽 여백: 제목 · 검색 · 필터 · 단원 사이를 살짝 띄움 */
 .page-top{height:92px}.page-top .peek{top:14px}
 #learn-list>.chips{margin-top:20px}
@@ -1109,7 +1115,7 @@ function home(){
   return `<section class="screen">
     <header class="home-top">
       <img class="logo" src="${LOGO}" alt="SEEDO">
-      <h1>${S.name?`<b>${esc(S.name)}님,</b> 안녕하세요!`:'<b>안녕하세요!</b>'}</h1>
+      <h1>${S.name?`안녕하세요,<b>${esc(S.name)}님</b>`:'<b>안녕하세요!</b>'}</h1>
       <span class="bubble" id="hb">${si.doneToday?'오늘 치 했네? 인정.':si.never?'처음이지? 하나만 해 보자':si.rest?'어디 갔다 왔어? ;;':'오~ 열심인데? 싹수가 보인다 보여'}</span>
       <button class="char" data-act="poke" aria-label="싹수 누르기"><img src="${A('char-home')}" alt=""></button>
     </header>
