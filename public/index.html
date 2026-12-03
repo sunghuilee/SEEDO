@@ -942,6 +942,7 @@ details.card.tg .tgb{padding:0 14px 16px}
 .phone>*{zoom:.9}
 .rl .rl-in.num{font-size:16px;letter-spacing:.8px;font-weight:600}
 .shipimg{position:relative;margin:0}.shipimg img{display:block;width:100%;height:auto}.shipimg .hs{position:absolute;background:transparent;border:0;padding:0;border-radius:10px;cursor:pointer}.shipimg .hs.hit{outline:2px solid var(--warn);outline-offset:-2px}.shipimg .hs.hit.right{outline-color:var(--green);background:rgba(0,161,77,.12)}
+.menuimg.remote{max-width:230px;margin:0 auto}
 .menuimg{margin:0;border-radius:12px;overflow:hidden;background:#EEE}.menuimg img{display:block;width:100%;height:auto}
 </style>
 </head>
@@ -1738,8 +1739,7 @@ LS.chunk={v2:true,desc:'긴 정보는 작게 묶어야 읽기 쉬워요.',cnames
 LS.chunk.concepts=LS.chunk.cards;
 
 /* --- 힉의 법칙 --- */
-const helpMenuRL=fix=>RL(fix?'자주 찾는 문의 다섯 개와 더 보기만 있는 고객센터 화면':'고객센터 화면. 문의 메뉴 열네 개가 같은 크기로 빽빽하게 나열되어 있다','고객센터',
-  `<div class="rl-body"><p class="rl-q">어떤 도움이 필요하세요?</p><div class="mg">${(fix?['배송 조회','주문 취소','반품·교환','환불 문의','결제 오류']:['배송 조회','주문 취소','반품 신청','교환 신청','환불 문의','결제 오류','쿠폰 문의','적립금 안내','회원정보 변경','비밀번호 찾기','탈퇴 안내','상품 문의','이벤트 문의','기타 문의']).map(x=>`<span>${x}</span>`).join('')}${fix?'<span class="more">다른 문의 더 보기</span>':''}</div></div>`);
+const remoteRL=fix=>`<figure class="menuimg remote"><img src="assets/remote-${fix?'fix':'bad'}.png" alt="${fix?'전원, 방향 패드, 뒤로가기, 홈, 재생, 음소거, 볼륨 버튼만 남은 단순한 리모컨':'버튼 수십 개가 같은 크기로 빽빽하게 나열된 옛날 리모컨'}" loading="lazy"></figure>`;
 const planRL=(mode,L)=>{const fix=mode==='fix';const P=[['라이트','월 4,900원','광고 포함 · 1명'],['베이직','월 7,900원','광고 없음 · 1명'],['스탠다드','월 12,900원','광고 없음 · 2명'],['플러스','월 15,900원','고화질 · 2명'],['프리미엄','월 17,900원','고화질 · 4명'],['패밀리','월 21,900원','고화질 · 6명']];
   const card=p=>`<span class="pc"><b>${p[0]}</b><i>${p[2]}</i><em>${p[1]}</em></span>`;
   const list=fix?`<div class="pc rec"><span class="bd">추천</span><b>스탠다드</b><i>광고 없음 · 2명</i><em>월 12,900원</em></div><span class="lnk2">다른 요금제 보기</span>`:P.map(card).join('');
@@ -1752,11 +1752,11 @@ LS.hick={v2:true,desc:'고를 게 많으면 정하는 데 오래 걸려요.',cna
     {tag:'이름과 뜻',t:'힉의 법칙',one:'고를 수 있는 게 많을수록 정하는 데 오래 걸려요',body:()=>`<div class="fig"><svg width="230" height="60" viewBox="0 0 230 60" aria-hidden="true"><g fill="#00A14D"><rect x="14" y="20" width="18" height="18" rx="4"/><rect x="40" y="20" width="18" height="18" rx="4"/><rect x="66" y="20" width="18" height="18" rx="4"/></g><g fill="#9BD3B3">${[0,1,2,3,4,5].map(i=>`<rect x="${112+i*18}" y="12" width="14" height="14" rx="3"/><rect x="${112+i*18}" y="34" width="14" height="14" rx="3"/>`).join('')}</g></svg></div><p class="cap">고를 게 3개일 때보다 12개일 때 훨씬 오래 고민해요.</p>${cardRule('선택지가 <b>적으면</b> 빠르게','선택지가 <b>많으면</b> 오래 걸려요')}`},
     {tag:'실제 사례',t:'카테고리 메뉴',one:'보여 주는 개수에 따라 고르는 속도가 달라져요',body:()=>`<div class="cmp2 col"><div><div class="t no">헷갈려요</div>${menuChipsRL(false)}</div><div><div class="t ok">한눈에 보여요</div>${menuChipsRL(true)}</div></div><p class="cap">열두 개가 한꺼번에 나오면 어디서부터 봐야 할지 몰라요. 자주 쓰는 몇 개만 먼저 보여 주고 나머지는 접으면 빨리 골라요.</p>`},
     {tag:'이렇게 말해요',t:'이름을 넣어서 말해 봐요',soft:true,one:'이 틀에 넣으면 누구나 같은 말로 설명할 수 있어요',body:cardTail('어디에 선택지가 너무 많아서,\n힉의 법칙 때문에,\n사용자는 ~해요.',['어디','힉의 법칙','~해요'],'카테고리 열두 개가 모두 같은 크기로 나열돼서, 힉의 법칙 때문에 사용자는 어디를 눌러야 할지 오래 고민해요.','추천 하나를 먼저 보여 주고 나머지는 접어요.')}],
-  rx:{warmF:/메뉴|항목|버튼|문의|목록|열네|많|나열|화면|칸/,warmC:/고르|헷갈|오래|망설|모르|어렵|고민|못 찾|나가/,P:/힉/,p5F:/칩|관심|선택|항목|스물|많|화면|분야/,p5C:/부담|오래|망설|고르다|지쳐|포기|나가|시작도|막막|고민/,p5I:/줄이|접|더 보기|추천|먼저|나누|단계|여섯|몇 개/},
-  warm:{title:'고객센터',say:'고객센터 들어왔는데 어디를 눌러야 할지 모르겠어. 너도 그래? 어디서, 왜 그런 것 같아?',mock:fix=>helpMenuRL(!!fix),fixedTitle:'이렇게 고치면 빨리 골라요',
-    ai:'고객센터 화면. 문의 메뉴 열네 개가 같은 크기로 빽빽하게 나열되어 있어서 고르는 데 오래 걸린다.',
-    base:[['Fact','문의 메뉴 열네 개가 같은 크기로 한 화면에 나열돼 있다.'],['Principle','힉의 법칙. 선택지가 많을수록 고르는 데 오래 걸린다.'],['Consequence','어떤 걸 눌러야 하는지 몰라 오래 망설이거나 그냥 나간다.'],['개선안','자주 찾는 문의 몇 개만 보여 주고 나머지는 더 보기로 접는다.']],
-    rec:'고객센터 화면에서 어디를 눌러야 할지 헷갈리는 곳을 느낀 대로 적기',rec1:'고객센터 화면, 힉의 법칙으로 다시 쓰기'},
+  rx:{warmF:/리모컨|버튼|메뉴|항목|목록|수십|많|나열|빽빽|개/,warmC:/고르|헷갈|오래|망설|모르|어렵|고민|못 찾|찾|엉뚱|나가/,P:/힉/,p5F:/칩|관심|선택|항목|스물|많|화면|분야/,p5C:/부담|오래|망설|고르다|지쳐|포기|나가|시작도|막막|고민/,p5I:/줄이|접|더 보기|추천|먼저|나누|단계|여섯|몇 개/},
+  warm:{title:'리모컨',say:'이 리모컨으로 TV를 켜려는데 어떤 버튼을 눌러야 할지 모르겠어. 너도 그래? 어디서, 왜 그런 것 같아?',mock:fix=>remoteRL(!!fix),fixedTitle:'이렇게 고치면 빨리 골라요',
+    ai:'옛날 리모컨. 수십 개의 버튼이 비슷한 크기로 빽빽하게 나열되어 있어서 원하는 버튼을 찾는 데 오래 걸린다.',
+    base:[['Fact','리모컨에 수십 개의 버튼이 비슷한 크기로 빽빽하게 나열돼 있다.'],['Principle','힉의 법칙. 선택지가 많을수록 고르는 데 오래 걸린다.'],['Consequence','원하는 버튼을 찾느라 오래 걸리고 엉뚱한 버튼을 누르기도 한다.'],['개선안','기존 리모컨처럼 수십 개의 버튼을 노출하지 않고, 자주 사용하는 기능 위주로 구성해서 사용자가 빠르게 선택할 수 있도록 설계한다.']],
+    rec:'리모컨에서 어떤 버튼을 눌러야 할지 헷갈리는 곳을 느낀 대로 적기',rec1:'리모컨, 힉의 법칙으로 다시 쓰기'},
   guided:{title:'요금제 선택',fixSay:'이렇게 고쳤어. 추천 요금제를 먼저 크게 보여 줬어. 고를 때 덜 고민하게 돼.',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:planRL,
     s1:{say:'요금제 고르는 화면이야. 사람들이 고르다가 오래 걸리게 만드는 데가 있어. 어디야? 눌러 봐!',ok:k=>k==='list',names:{head:'안내 문장',list:'요금제 카드 여섯 개',note:'작은 안내 글자',cta:'선택하기 버튼'},
       no:{head:{say:'거긴 괜찮아',ex:'문장은 읽기 쉬워. 오래 걸리는 건 뭘 골라야 하는지야.'},note:{say:'거긴 괜찮아',ex:'작은 안내 글자는 고르는 데 영향이 없어. 고를 게 모여 있는 곳을 찾아봐.'},cta:{say:'거긴 괜찮아',ex:'버튼은 하나뿐이야. 선택지가 여러 개인 곳을 찾아봐.'}},
