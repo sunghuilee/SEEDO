@@ -940,6 +940,9 @@ details.card.tg .tgb{padding:0 14px 16px}
 .streak .w{font-size:13px}
 /* 전체 크기 90%: 실제로 쓰기 편한 앱 크기 */
 .phone>*{zoom:.9}
+.rl .rl-warn{background:#FDECEA;color:#C0392B;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:700;text-align:left}
+.rl .rl-in.num{font-size:16px;letter-spacing:.8px;font-weight:600}
+.menuimg{margin:0;border-radius:12px;overflow:hidden;background:#EEE}.menuimg img{display:block;width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -1707,10 +1710,10 @@ const cardTail=(tm,words,ex,tip)=>()=>`${tmplHtml(tm,words)}<div class="exm"><sm
 const optsOf=(me,right)=>{const o=NAMES4(me);o.splice(right,0,me);return o};
 
 /* --- 청킹 --- */
-const cardFormRL=fix=>RL(fix?'카드번호가 네 자리씩 띄어 쓰인 카드 등록 화면':'카드 등록 화면. 카드번호 열여섯 자리가 띄어쓰기 없이 한 줄로 붙어 있다','카드 등록',
-  `<div class="rl-body" style="gap:16px"><div class="fld"><span class="rl-lb">카드번호</span><div class="rl-in num">${fix?'1234  5678  9012  3456':'1234567890123456'}</div></div><div class="r2"><div class="fld"><span class="rl-lb">유효기간</span><div class="rl-in num">${fix?'12 / 28':'1228'}</div></div><div class="fld"><span class="rl-lb">CVC</span><div class="rl-in num">123</div></div></div><div class="rl-btn">등록하기</div></div>`);
+const menuBoardRL=fix=>`<figure class="menuimg"><img src="assets/cafe-menu-${fix?'fix':'bad'}.webp" alt="${fix?'커피, 디카페인, 라떼, 스무디와 에이드, 티로 나뉘어 묶인 카페 메뉴판':'카페 메뉴판. 음료 스물두 개와 가격이 분류 없이 한 줄씩 길게 나열되어 있다'}" loading="lazy"></figure>`;
 const transferRL=(mode,L)=>{const fix=mode==='fix';return RL(fix?'계좌번호가 네 자리씩 끊겨 보이는 송금 화면':'송금 화면. 계좌번호 열일곱 자리가 끊김 없이 한 줄로 이어져 있다','송금하기',
   `<div class="rl-body" style="gap:16px">`
+  +(fix?'':'<div class="rl-warn">입력한 정보를 다시 확인해 주세요</div>')
   +tp(mode,L,'bank','fld','<span class="rl-lb">받는 은행</span><span class="rl-in">국민은행</span>','받는 은행')
   +tp(mode,L,'acct','fld','<span class="rl-lb">계좌번호</span><span class="rl-in num">'+(fix?'1101  2345  6789  0123  4':'11012345678901234')+'</span>','계좌번호')
   +tp(mode,L,'amt','fld','<span class="rl-lb">보낼 금액</span><span class="rl-in num">50,000원</span>','보낼 금액')
@@ -1723,13 +1726,13 @@ LS.chunk={v2:true,desc:'긴 정보는 작게 묶어야 읽기 쉬워요.',cnames
     {tag:'이름과 뜻',t:'청킹',one:'긴 정보는 3~4개씩 덩어리로 묶으면 기억하기 쉬워요',body:()=>`<div class="fig digs"><span class="dg">0 1 0 1 2 3 4 5 6 7 8</span><span class="ar">↓</span><span class="dg g">010 · 1234 · 5678</span></div><p class="cap">같은 열한 자리 숫자인데, 묶으면 훨씬 쉽게 읽혀요.</p>${cardRule('<b>3~4개씩</b> 묶어요','길면 <b>단계</b>로 나눠요')}`},
     {tag:'실제 사례',t:'전화번호 표시',one:'숫자를 끊어 주면 읽고 옮겨 적기 쉬워요',body:()=>`<div class="cmp2 col"><div><div class="t no">헷갈려요</div>${phoneNumRL(false)}</div><div><div class="t ok">한눈에 보여요</div>${phoneNumRL(true)}</div></div><p class="cap">끊김 없이 이어진 숫자는 어디까지 읽었는지 놓치기 쉬워요. 세 덩어리로 끊어 주면 한 번에 눈에 들어와요.</p>`},
     {tag:'이렇게 말해요',t:'이름을 넣어서 말해 봐요',soft:true,one:'이 틀에 넣으면 누구나 같은 말로 설명할 수 있어요',body:cardTail('어디가 너무 길게 이어져 있어서,\n청킹이 안 돼서,\n사용자는 ~해요.',['어디','청킹','~해요'],'전화번호 열한 자리가 끊김 없이 이어져 있어서, 청킹이 안 돼서 사용자는 어디까지 읽었는지 놓쳐요.','3~4개씩 묶고, 정보가 많으면 단계로 나눠요.')}],
-  rx:{warmF:/카드|번호|숫자|자리|칸|입력|한 줄|붙|길/,warmC:/헷갈|틀리|놓치|놓쳐|놓친|어렵|오래|확인|길을|모르/,P:/청킹|청크/,p5F:/가입|항목|입력|칸|한 화면|양식|폼|필드|열 개|열개/,p5C:/포기|지치|부담|어디까지|오래|끝까지|막막|이탈|나가|안 해/,p5I:/나누|단계|묶|쪼개|줄이|구분|스텝|3~4|세 개|네 개/},
-  warm:{title:'카드 등록',say:'카드 등록하는데 번호 칸에서 자꾸 눈이 길을 잃어. 너도 그래? 어디서, 왜 그런 것 같아?',mock:fix=>cardFormRL(!!fix),fixedTitle:'이렇게 고치면 읽혀요',
-    ai:'카드 등록 화면. 카드번호 열여섯 자리가 띄어쓰기 없이 한 줄로 붙어 있어서 읽거나 확인하기 어렵다.',
-    base:[['Fact','카드번호 열여섯 자리가 끊김 없이 한 줄로 이어져 있다.'],['Principle','청킹. 긴 정보는 덩어리로 묶어야 읽기 쉽다.'],['Consequence','어디까지 입력했는지 놓치고 숫자를 틀리거나 다시 확인하느라 오래 걸린다.'],['개선안','네 자리씩 띄어서 보여 준다.']],
-    rec:'카드 등록 화면에서 눈이 길을 잃는 곳을 느낀 대로 적기',rec1:'카드 등록 화면, 청킹으로 다시 쓰기'},
+  rx:{warmF:/메뉴|음료|커피|목록|줄|나열|빽빽|한 줄|많|길|분류|구분|종류|가격/,warmC:/헷갈|찾|고르|못 |놓치|놓쳐|놓친|어렵|오래|훑|한참|길을|모르|막막/,P:/청킹|청크/,p5F:/가입|항목|입력|칸|한 화면|양식|폼|필드|열 개|열개/,p5C:/포기|지치|부담|어디까지|오래|끝까지|막막|이탈|나가|안 해/,p5I:/나누|단계|묶|쪼개|줄이|구분|스텝|3~4|세 개|네 개/},
+  warm:{title:'카페 메뉴판',say:'카페 메뉴판 보는데 내가 마시고 싶은 걸 못 찾겠어. 너도 그래? 어디서, 왜 그런 것 같아?',mock:fix=>menuBoardRL(!!fix),fixedTitle:'이렇게 고치면 골라져요',
+    ai:'카페 메뉴판. 음료 스물두 개와 가격이 분류 없이 한 줄씩 길게 나열되어 있어서 원하는 음료를 찾기 어렵다.',
+    base:[['Fact','음료 스물두 개가 분류 없이 한 줄씩 길게 나열되어 있다.'],['Principle','청킹. 많은 정보는 덩어리로 묶어야 읽기 쉽다.'],['Consequence','원하는 음료를 찾으려고 처음부터 끝까지 훑어야 하고, 가격을 다른 줄과 헷갈린다.'],['개선안','커피, 디카페인, 라떼, 스무디와 에이드, 티로 묶어서 보여 준다.']],
+    rec:'카페 메뉴판에서 눈이 길을 잃는 곳을 느낀 대로 적기',rec1:'카페 메뉴판, 청킹으로 다시 쓰기'},
   guided:{title:'송금 화면',fixSay:'이렇게 고쳤어. 계좌번호를 네 자리씩 끊어 놨어. 이제 어디까지 봤는지 놓치지 않아.',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:transferRL,
-    s1:{say:'송금 화면이야. 숫자를 보다가 어디까지 봤는지 놓치기 쉬운 데가 있어. 어디야? 눌러 봐!',ok:k=>k==='acct',names:{bank:'받는 은행',acct:'계좌번호',amt:'보낼 금액',send:'송금하기 버튼'},
+    s1:{say:'송금하려는데 “입력한 정보를 다시 확인해 주세요”래. 어디서 틀렸는지 눈으로 찾기가 너무 어려워. 읽다가 길을 잃는 데가 어디야? 눌러 봐!',ok:k=>k==='acct',names:{bank:'받는 은행',acct:'계좌번호',amt:'보낼 금액',send:'송금하기 버튼'},
       no:{bank:{say:'거긴 괜찮아',ex:'은행 이름은 짧아서 한눈에 읽혀. 긴 숫자가 어디 있는지 봐.'},amt:{say:'거긴 괜찮아',ex:'금액은 숫자가 다섯 개뿐이야. 훨씬 더 길게 이어진 숫자를 찾아봐.'},send:{say:'거긴 괜찮아',ex:'버튼은 글자라서 읽기 쉬워. 숫자가 길게 이어진 곳을 찾아봐.'}},
       okSay:'딱 거기야!',okEx:'계좌번호 열일곱 자리가 한 줄로 쭉 이어져 있어서 눈이 길을 잃어.'},
     s2:{say:'방금 그 느낌, 이름이 뭐였더라? 골라 봐.',opts:optsOf('청킹',0),right:0,no:[null,'힉의 법칙은 고를 게 많을 때 오래 걸리는 거야. 여기선 고르는 게 아니라 긴 숫자를 읽는 게 문제야.','피츠의 법칙은 버튼이 작고 멀 때 누르기 어려운 거야. 여기선 누르기가 아니라 읽기가 문제야.','근접성은 가까운 것끼리 묶어 보는 거야. 여기선 긴 정보를 끊어 주지 않은 게 문제야.'],okSay:'맞아, 청킹!',okEx:'긴 정보를 3~4개씩 덩어리로 묶어 주는 게 청킹이야. 계좌번호는 덩어리가 없어서 읽기 어려운 거지.'},
@@ -2109,7 +2112,7 @@ function lesson(){
     else if(pi===0){
       if(!L.solved){
         h=flowHead(3,right)+`<div class="flow-body">${hh(LC.warm.title+', 다시')}
-          ${talk(LC.v2?'아까 그 가입 화면 다시 보자. 이제 이름을 아니까 다르게 보일걸? 아까 쓴 걸 배운 말로 다시 써 봐.':'개념 봤으니까 이제 다르게 보일걸? 아까 쓴 답을 배운 이름으로 다시 써 봐.')}
+          ${talk(LC.v2?`아까 그 ${LC.warm.title} 다시 보자. 아까는 느낌대로 적었잖아. 이번엔 방금 배운 말로, 어디가 왜 문제인지 다시 써 봐.`:'개념 봤으니까 이제 다르게 보일걸? 아까 쓴 답을 배운 이름으로 다시 써 봐.')}
           <section class="card shot"><b>아까 본 화면</b>${LC.warm.mock(false)}</section>
           <section class="card mine"><b>아까 쓴 답 · Warm-Up</b>${esc(a.warm)}</section>
           <textarea id="ans" placeholder="어디가(Fact), 어떤 원칙 때문에(Principle), 그래서 사용자가(Consequence), 이렇게 고치면(개선안)" aria-label="다시 쓴 답">${esc(L.draft)}</textarea>
