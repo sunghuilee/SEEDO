@@ -2168,7 +2168,6 @@ function lesson(){
           +ck('Consequence · 25점',g.c,g.c?'사용자에게 생기는 결과를 썼어요.':'사용자에게 생기는 일이 빠졌어요.',B5.C)
           +ck('개선안 · 25점',g.i,g.i?'고칠 방법을 구체적으로 썼어요.':'어떻게 고칠지가 빠졌어요.',B5['개선안']),g.score===100)}
         ${LC.p5.fixMock?tgCard('개선안 보기',LC.p5.fixMock+`<div class="bs plain"><small>고치는 방법 (참고)</small>${B5['개선안']}</div>`):''}
-        ${tgCard('기준 답 전체 보기',`<p class="model">${LC.p5.base}</p>`)}
         <p class="note">통과 기준은 Fact와 Principle이 둘 다 있는가예요. ${g.ai?'AI(Claude)가 읽고 채점했어요.':'AI에 연결되지 않아 키워드 규칙으로 판단했어요.'}</p>
         <div class="stack">${g.pass?'<button class="btn primary" data-act="finish">학습 완료</button><button class="btn ghost" data-act="rewrite">더 고쳐 쓰기</button>'
           :'<button class="btn primary" data-act="rewrite">고쳐 쓰기</button><button class="btn ghost" data-act="finish">이대로 완료</button>'}</div></div>`;
@@ -2230,6 +2229,9 @@ function render(keepScroll,anim){
 const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const POKES=['왜 찔러? 학습이나 해','간지러워 ㅡㅡ','오늘 치 하고 가라?','오~ 열심인데? 싹수가 보인다 보여'];let pokeN=0;
 let tt; function toast(m){V.toast=m;clearTimeout(tt);tt=setTimeout(()=>{V.toast='';const t=app.querySelector('.toast');if(t)t.remove()},2200);render(true)}
+/* 실습 1의 정답 자리를 학습마다 섞는다(정답 보기와 오답 해설의 짝은 함께 옮긴다) */
+(()=>{const mv=(Q,to)=>{if(!Q||!Q.opts||!Q.no||Q.no.length!==Q.opts.length||to>=Q.opts.length)return;const f=Q.right,o=Q.opts.splice(f,1)[0],n=Q.no.splice(f,1)[0];Q.opts.splice(to,0,o);Q.no.splice(to,0,n);Q.right=to};
+  Object.keys(LS).filter(k=>LS[k].v2&&LS[k].guided).forEach((k,i)=>{const g=LS[k].guided;mv(g.s2,(i*3+1)%4);mv(g.s3,(i*2+2)%3)})})();
 function startLesson(id,step,pi,ci,si){
   const l=byId(id);V.sheet=null;
   if(!l.ready){toast('이 학습은 아직 문제를 준비하고 있어요');return}
