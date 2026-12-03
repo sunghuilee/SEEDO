@@ -941,9 +941,9 @@ details.card.tg .tgb{padding:0 14px 16px}
 /* 전체 크기 90%: 실제로 쓰기 편한 앱 크기 */
 .phone>*{zoom:.9}
 .rl .rl-in.num{font-size:16px;letter-spacing:.8px;font-weight:600}
-.shipimg{position:relative;margin:0}.shipimg img{display:block;width:100%;height:auto}.shipimg .hs{position:absolute;background:transparent;border:0;padding:0;border-radius:10px;cursor:pointer}.shipimg .hs.hit{outline:2px solid var(--warn);outline-offset:-2px}.shipimg .hs.hit.right{outline-color:var(--green);background:rgba(0,161,77,.12)}
-.menuimg.remote{max-width:230px;margin:0 auto}
-.menuimg{margin:0;border-radius:12px;overflow:hidden;background:#EEE}.menuimg img{display:block;width:100%;height:auto}
+.shipimg{position:relative;margin:0 auto}.shipimg img{display:block;width:100%;height:auto}.shipimg .hs{position:absolute;background:transparent;border:0;padding:0;border-radius:10px;cursor:pointer}.shipimg .hs.hit{outline:2px solid var(--warn);outline-offset:-2px}.shipimg .hs.hit.right{outline-color:var(--green);background:rgba(0,161,77,.12)}
+.menuimg,.shipimg{max-width:320px;margin-left:auto;margin-right:auto}.menuimg.remote{max-width:230px}.menuimg.tall{max-width:250px}.shipimg.ad{max-width:290px}.menuimg.wide{max-width:none}
+.menuimg{margin:0 auto;border-radius:12px;overflow:hidden;background:#EEE}.menuimg img{display:block;width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -1769,14 +1769,10 @@ LS.hick={v2:true,desc:'고를 게 많으면 정하는 데 오래 걸려요.',cna
 LS.hick.concepts=LS.hick.cards;
 
 /* --- 피츠의 법칙 --- */
-const carRL=fix=>`<figure class="menuimg"><img src="assets/car-${fix?'fix':'bad'}.webp" alt="${fix?'음량 조절이 큰 회전식 다이얼로 되어 있는 자동차 센터 디스플레이':'음량 조절이 화면 옆의 가늘고 좁은 터치 영역으로 되어 있는 자동차 센터 디스플레이'}" loading="lazy"></figure>`;
+const carRL=fix=>`<figure class="menuimg wide"><img src="assets/car-${fix?'fix':'bad'}.webp" alt="${fix?'음량 조절이 큰 회전식 다이얼로 되어 있는 자동차 센터 디스플레이':'음량 조절이 화면 옆의 가늘고 좁은 터치 영역으로 되어 있는 자동차 센터 디스플레이'}" loading="lazy"></figure>`;
 const adRL=(mode,L)=>{const fix=mode==='fix',HS=[['x','닫기 버튼','left:86%;top:3.5%;width:8%;height:6.5%'],['head','할인 문구','left:9%;top:11.5%;width:82%;height:22%'],['img','램프 사진','left:6%;top:36%;width:88%;height:42%'],['cta','쿠폰 받기 버튼','left:11.5%;top:81.5%;width:76.5%;height:10.5%']];
   return RL(fix?'닫기 X 버튼이 크게 키워진 첫 구매 할인 광고 팝업':'첫 구매 할인 광고 팝업. 닫기 X 버튼이 아주 작고 팝업 모서리에 붙어 있다','',
-  `<figure class="shipimg"><img src="assets/ad-${fix?'fix':'bad'}.webp" alt="" loading="lazy">${mode==='tap'?HS.map(h=>tp(mode,L,h[0],'hs','',h[1],h[2])).join(''):''}</figure>`,mode==='tap'?'group':'img')};
-const SVG_SAVE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>';
-const SVG_TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg>';
-const memoRL=()=>RL('메모 화면. 위쪽 바 오른쪽에 저장 아이콘과 삭제 아이콘이 아주 작고 바로 붙어 있다','',
-  `<div class="memobar"><span class="mb">‹</span><b>회의 메모</b><span class="mi">${SVG_SAVE}</span><span class="mi">${SVG_TRASH}</span></div><div class="rl-body" style="gap:8px;padding:14px 16px"><span class="ln"></span><span class="ln" style="width:80%"></span><span class="ln" style="width:92%"></span><span class="ln" style="width:60%"></span></div>`);
+  `<figure class="shipimg ad"><img src="assets/ad-${fix?'fix':'bad'}.webp" alt="" loading="lazy">${mode==='tap'?HS.map(h=>tp(mode,L,h[0],'hs','',h[1],h[2])).join(''):''}</figure>`,mode==='tap'?'group':'img')};
 const nextBtnRL=fix=>RL(fix?'다음 버튼이 아래에 크게 있는 화면':'다음 버튼이 위쪽 구석에 작은 글자로 있는 화면','',fix
   ?`<div class="rl-body nb"><span class="ln" style="width:70%;margin-top:6px"></span><span class="ln" style="width:50%;margin-top:8px"></span><span class="bb">다음</span></div>`:`<div class="rl-body nb"><span class="ln" style="width:70%;margin-top:6px"></span><span class="ln" style="width:50%;margin-top:8px"></span><span class="lk">다음</span></div>`);
 LS.fitts={v2:true,desc:'작고 멀수록 누르기 어려워요.',cnames:'피츠의 법칙을 카드 3장으로',introP:'따라가기 → 내 말로 쓰기 → 고쳐 말하기',pname:'피츠의 법칙',
@@ -1784,7 +1780,7 @@ LS.fitts={v2:true,desc:'작고 멀수록 누르기 어려워요.',cnames:'피츠
     {tag:'이름과 뜻',t:'피츠의 법칙',one:'누를 대상이 작고 멀수록 누르기 어려워요',body:()=>`<div class="fig"><svg width="250" height="60" viewBox="0 0 250 60" aria-hidden="true"><g fill="#00A14D"><circle cx="78" cy="30" r="17"/></g><g fill="#9BD3B3"><circle cx="212" cy="30" r="4.5"/></g><g fill="#333"><path d="M18 22l16 6-6 2-2 6z"/><path d="M142 22l16 6-6 2-2 6z"/></g></svg></div><p class="cap">크고 가까운 버튼은 쉽게, 작고 먼 버튼은 어렵게 눌려요.</p>${cardRule('<b>크게</b> 만들어요','<b>가까이</b> 둬요')}`},
     {tag:'실제 사례',t:'다음 버튼',one:'버튼의 크기와 자리에 따라 누르기 쉬운 정도가 달라져요',body:()=>`<div class="cmp2"><div><div class="t no">어려워요</div>${nextBtnRL(false)}</div><div><div class="t ok">쉬워요</div>${nextBtnRL(true)}</div></div><p class="cap">작은 글자가 위쪽 구석에 있으면 엄지로 누르기 어려워요. 아래쪽에 크게 놓으면 한 번에 눌려요.</p>`},
     {tag:'이렇게 말해요',t:'이름을 넣어서 말해 봐요',soft:true,one:'이 틀에 넣으면 누구나 같은 말로 설명할 수 있어요',body:cardTail('어디가 너무 작거나 멀어서,\n피츠의 법칙 때문에,\n사용자는 ~해요.',['어디','피츠의 법칙','~해요'],'다음 버튼이 위쪽 구석에 작게 있어서, 피츠의 법칙 때문에 사용자는 누르려다 빗나가요.','자주 누르는 버튼은 크게, 엄지가 닿는 아래쪽에, 위험한 버튼과는 떨어뜨려요.')}],
-  rx:{warmF:/음량|볼륨|터치|영역|좁|작|버튼|다이얼|슬라이더|화면|조절/,warmC:/어렵|못 맞|정확|여러 번|다시|잘못|실수|짜증|시선|위험|헷갈|엉뚱/,P:/피츠/,p5F:/아이콘|버튼|저장|삭제|작|붙|간격|옆|구석/,p5C:/잘못|실수|엉뚱|잃|지워|날아|누르|어렵|짜증/,p5I:/키우|크게|벌리|띄우|떨어|간격|멀리|아래|넓히/},
+  rx:{warmF:/음량|볼륨|터치|영역|좁|작|버튼|다이얼|슬라이더|화면|조절/,warmC:/어렵|못 맞|정확|여러 번|다시|잘못|실수|짜증|시선|위험|헷갈|엉뚱/,P:/피츠/,p5F:/재생|일시정지|정지|버튼|아이콘|작|컨트롤|이전|다음|플레이어|음악/,p5C:/잘못|실수|엉뚱|빗나|여러 번|다시|누르|어렵|짜증|놓/,p5I:/키우|크게|넓히|벌리|영역|크기|원|강조|확대/},
   warm:{title:'자동차 화면',say:'운전 중에 차 화면으로 음량을 맞추려는데, 원하는 만큼 맞추기가 너무 어려워. 너도 그래? 어디서, 왜 그런 것 같아?',mock:fix=>carRL(!!fix),fixedTitle:'이렇게 고치면 잘 맞춰져요',
     ai:'자동차 센터 디스플레이. 음량 조절이 화면 옆의 가늘고 좁은 터치 영역으로 되어 있어서, 손가락으로 원하는 만큼 정확히 맞추기 어렵다.',
     base:[['Fact','음량 조절이 폭이 좁은 터치 영역으로 되어 있다.'],['Principle','피츠의 법칙. 조작할 대상이 작고 좁을수록 정확히 누르기 어렵다.'],['Consequence','원하는 음량에 한 번에 맞추지 못하고 여러 번 다시 만지게 된다. 운전 중엔 시선도 뺏긴다.'],['개선안','조작 대상의 크기를 확보해서, 큰 회전식 다이얼처럼 더 쉽고 정확하게 음량을 조절할 수 있게 한다.']],
@@ -1795,9 +1791,10 @@ LS.fitts={v2:true,desc:'작고 멀수록 누르기 어려워요.',cnames:'피츠
       okSay:'딱 거기야!',okEx:'X 버튼이 아주 작고 구석에 있어서, 엄지로 정확히 누르기가 어려워.'},
     s2:{say:'방금 그 느낌, 이름이 뭐였더라? 골라 봐.',opts:optsOf('피츠의 법칙',0),right:0,no:[null,'청킹은 긴 정보를 묶는 거야. 여기선 누르는 대상의 크기가 문제야.','힉의 법칙은 선택지가 많을 때 오래 걸리는 거야. 여기선 개수가 아니라 크기와 거리가 문제야.','근접성은 가까운 것끼리 묶어 보는 거야. 여기선 누르기 어려운 크기가 문제야.'],okSay:'맞아, 피츠의 법칙!',okEx:'목표가 작고 멀수록 누르기 어려운 게 피츠의 법칙이야.'},
     s3:{say:'그래서 이 화면 쓰는 사람은 어떻게 될까?',opts:['작은 X를 한 번에 못 눌러서 여러 번 다시 눌러야 해요','광고 글자를 읽지 못해요','어느 버튼을 눌러야 할지 오래 고민해요'],right:0,no:[null,'글자는 잘 읽혀. 문제는 닫기 버튼 누르기야.','닫기 버튼이 어디 있는지는 다 보여. 고민이 아니라 작아서 못 누르는 게 문제야.'],okSay:'그치!',okEx:'작은 X는 한 번에 못 누르고 자꾸 빗나가서, 닫으려고 여러 번 다시 눌러야 해요. 어디가, 피츠의 법칙 때문에, 이런 결과. 이렇게 말하면 되는 거야.'}},
-  p5:{title:'메모 화면',say:'팀원이 이 화면에 이렇게 남겼어. 어디가, 왜 그런지 드러나게 고쳐서 말해 줄래?',mock:'<div class="card panel shotm">'+memoRL()+'</div>',quote:'버튼이 자꾸 잘못 눌려요',
-    ai:'메모 화면. 위쪽 바에 저장 아이콘과 삭제 아이콘이 아주 작고 바로 붙어 있다.',
-    base:'저장 아이콘과 삭제 아이콘이 아주 작고 바로 붙어 있어서(F) 피츠의 법칙 때문에 정확히 누르기 어려워요(P). 그래서 저장하려다 삭제를 눌러 메모를 잃어요(C). 아이콘을 키우고 간격을 벌리고 삭제는 따로 떨어뜨려요(개선안).',rec:'메모 화면에 남은 막연한 피드백을 구체적으로 고쳐 쓰기'}};
+  p5:{title:'음악 재생 화면',say:'팀원이 이 화면에 이렇게 남겼어. 어디가, 왜 그런지 드러나게 고쳐서 말해 줄래?',mock:'<div class="card panel shotm"><figure class="menuimg tall"><img src="assets/music-bad.webp" alt="음악 재생 화면. 이전 곡, 일시정지, 다음 곡 버튼이 아주 작은 아이콘이고, 특히 가운데 일시정지 아이콘이 가장 작다" loading="lazy"></figure></div>',quote:'일시정지를 누르려는데 버튼이 너무 작아서 자꾸 빗나가요',
+    fixMock:'<figure class="menuimg tall"><img src="assets/music-fix.webp" alt="일시정지 버튼이 크고 하얀 원으로 커졌고, 이전 곡과 다음 곡 버튼도 커진 음악 재생 화면" loading="lazy"></figure>',
+    ai:'음악 재생 화면. 이전 곡, 일시정지, 다음 곡 같은 재생 버튼이 아주 작은 아이콘이고, 특히 가장 자주 누르는 가운데 일시정지 아이콘이 제일 작다.',
+    base:'재생 버튼이 아주 작은 아이콘이고, 가장 자주 누르는 일시정지 버튼이 제일 작아서(F) 피츠의 법칙 때문에 정확히 누르기 어려워요(P). 그래서 자꾸 빗나가서 여러 번 다시 누르거나 엉뚱한 버튼을 눌러요(C). 일시정지 버튼을 크게 키우고 이전 곡과 다음 곡 버튼도 키워서 누를 영역을 넓혀요(개선안).',rec:'음악 재생 화면에 남은 막연한 피드백을 구체적으로 고쳐 쓰기'}};
 LS.fitts.concepts=LS.fitts.cards;
 
 /* ===== 한 개념씩 쪼갠 학습: 기표 · 행위 유도성 · 멘탈 모델 · 컨셉추얼 모델 · 전경-배경 · 대칭 · 공통 운명 ===== */
