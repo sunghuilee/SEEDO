@@ -926,6 +926,9 @@ details.card.tg .tgb{padding:0 14px 16px}
 .chip{height:32px;padding:0 14px;font-size:13px;border-radius:16px}
 .chips{gap:7px}
 .unit,.home-sec{font-size:13px;font-weight:700}
+/* 학습 시작 화면: 제목·단계·시작하기를 아래쪽으로 모아 엄지가 닿게 한다 */
+.flow-body.introb{min-height:calc(100% - 78px);justify-content:center;padding-bottom:40px}
+.flow-body.introb .intro-top{margin-top:0;padding-top:0}
 /* 홈 상단: 작은 로고 위에, 토스·듀오링고처럼 큼직한 굵은 인사 한 덩어리. 이름만 초록 포인트 */
 .home-top .logo{left:20px;top:22px;width:90px}
 .home-top h1{top:62px;font-size:24px;font-weight:500;color:var(--ink);line-height:1.3;letter-spacing:-.03em}
@@ -2085,7 +2088,7 @@ function lesson(){
     return `<${t} class="${cls} ${on?'hit'+(LC.p2.ok(k)?' right':''):''}" ${L.solved?'':`data-act="tap" data-k="${k}"`} ${sty?`style="${sty}"`:''} ${label?`aria-label="${label}"`:''}>${inner}</${t}>`};
   if(L.step==='intro'){
     h=`<header class="flow-head"><div class="nav"><button class="back" data-act="exit" aria-label="돌아가기">${I.back}</button></div></header>
-    <div class="flow-body" style="padding-top:0">
+    <div class="flow-body introb" style="padding-top:0">
       <div class="intro-top"><div><h1 style="padding:0">${title}</h1><p class="desc" style="margin-top:6px;padding:0">${LC.desc}</p></div><img src="${A('char-think')}" alt=""></div>
       <div class="card steps">${[['Warm-Up',LC.v2?'싹수랑 이야기하듯 느낀 대로 적기':'화면을 보고 느낀 대로 적기'],['개념 학습',LC.cnames],[LC.v2?'실습 3문제':'실습 5문제',LC.introP],['완료','처음 쓴 느낌과 지금 쓴 피드백 비교']].map((s,i)=>
         `<div class="step"><span class="num">${i+1}</span><div><b>${s[0]}</b><p>${s[1]}</p></div></div>`).join('')}</div>
