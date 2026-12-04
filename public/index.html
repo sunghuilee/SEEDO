@@ -1123,6 +1123,16 @@ const I={
   sun:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.5" stroke-dasharray="0.1 3.3"/></svg>'
 };
 const A=n=>`assets/${n}${n.startsWith('th-')?'.svg':'.png'}`;
+/* 이미지 미리 불러오기: 캐릭터·문제 사진이 글자보다 늦게 뜨지 않도록 시작할 때 받아 두고 디코딩까지 끝내 둔다 */
+const PRELOAD=[];
+(function(){
+  const chars=['home','wave','think','yay','praise','oops','meh','peek','side','spoon','flower','grumpy','angry','yellow'].map(n=>`assets/char-${n}.png`);
+  const pics=['cafe-menu','ship','inquiry','remote','payment','car','ad','music'].flatMap(n=>[`assets/${n}-bad.${n==='remote'?'png':'webp'}`,`assets/${n}-fix.${n==='remote'?'png':'webp'}`]).concat(['gphotos.png','macx.png','remote.webp','seat.png'].map(f=>`assets/warm-${f}`));
+  const load=u=>{const im=new Image();im.decoding='async';im.src=u;PRELOAD.push(im);if(im.decode)im.decode().catch(()=>{})};
+  chars.forEach(load);
+  const rest=()=>pics.forEach(load);
+  if(window.requestIdleCallback)requestIdleCallback(rest);else setTimeout(rest,300);
+})();
 /* 로고: 초록 배경에 흰 글씨인 원본 PNG를 배경은 투명, 글자는 브랜드 초록으로 바꿔서 사용 */
 let LOGO='assets/logo-wordmark.png';
 (function(){const im=new Image();im.onload=()=>{try{
