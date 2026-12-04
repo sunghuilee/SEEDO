@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>SEEDO 프로토타입</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,6 +34,7 @@
   --r-card:20px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%}
 body{background:var(--stage);color:var(--ink);font-family:var(--font-ui);font-size:14px;line-height:1.45;
   display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
@@ -42,9 +43,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 img{max-width:100%;display:block}
 h1,h2,h3{text-wrap:balance}
 
-.phone{position:relative;flex:none;width:402px;height:874px;background:var(--bg);
+.phone{position:relative;flex:none;width:393px;height:var(--ph,874px);background:var(--bg);
   border-radius:36px;overflow:hidden;box-shadow:0 24px 60px rgba(20,60,35,.18),0 0 0 1px rgba(0,0,0,.05);
-  transform:scale(var(--fit,1));transform-origin:center}   /* 402×874 비율을 유지한 채 창 크기에 맞춰 축소 */
+  transform:scale(var(--fit,1));transform-origin:center}   /* 데스크톱 미리보기: 휴대폰 폭 그대로 두고 화면에 맞게 축소 */
 body{overflow:hidden}
 @media (max-width:480px){   /* 실제 휴대폰에서는 기기 화면을 그대로 채움 */
   .phone{width:100%;height:100%;border-radius:0;box-shadow:none;transform:none}
@@ -86,22 +87,23 @@ body{overflow:hidden}
 .sec-title{font-size:16px;font-weight:700}
 
 /* 홈 */
-.home-top{position:relative;height:206px}
-.home-top .logo{position:absolute;left:17px;top:22px;width:80px;height:auto}
-.home-top h1{position:absolute;z-index:1;left:20px;top:58px;font-size:24px;line-height:1.38;font-weight:400;letter-spacing:-.02em}
-.home-top h1 b{display:block;font-weight:800}
-.home-top .bubble{position:absolute;right:185px;top:136px;font-size:13px;z-index:1;white-space:nowrap}
-.home-top .char{position:absolute;right:38px;top:76px;width:168px}
-.today-card{position:relative;margin:0 20px;background:var(--card);border-radius:var(--r-card);padding:18px 19px 19px;box-shadow:var(--shadow);color:var(--ink)}
+.home-top{position:relative;height:190px}
+.home-top .logo{position:absolute;left:17px;top:22px;width:86px;height:auto}
+.home-top h1{position:absolute;z-index:1;left:20px;top:58px;font-size:21px;line-height:1.38;font-weight:400;letter-spacing:-.02em}
+.home-top h1 b{display:block;font-size:24px;font-weight:800}
+.home-top .bubble{position:absolute;right:193px;top:138px;font-size:13px;z-index:1;white-space:nowrap}
+.home-top .char{position:absolute;right:38px;top:93px;width:151px}
+.today-card{position:relative;margin:0 20px;background:var(--card);border-radius:var(--r-card);padding:14px 16px 16px;box-shadow:var(--shadow);color:var(--ink)}
 .today-card .eyebrow{font-size:12px;font-weight:700;color:var(--green)}
+.today-card .today-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .today-card h2{font-size:17px;font-weight:800;margin-top:3px}
-.today-card .preview{background:var(--mint);border-radius:14px;padding:14px 48px;margin-top:12px;min-height:150px;display:flex;align-items:center}
-.today-card .start{margin-top:12px;height:44px;border-radius:22px;background:var(--green);color:#fff;font-weight:800;font-size:15px;
+.today-card .preview{background:var(--mint);border-radius:14px;padding:10px 48px;margin-top:10px;min-height:104px;display:flex;align-items:center}
+.today-card .start{margin-top:10px;height:42px;border-radius:22px;background:var(--green);color:#fff;font-weight:800;font-size:15px;
   display:flex;align-items:center;justify-content:center;width:100%}
-.home-sec{margin:24px 25px 10px;font-size:15px;font-weight:700;color:var(--mute)}
+.home-sec{margin:18px 25px 8px;font-size:15px;font-weight:700;color:var(--mute)}
 .resume{margin:0 20px;width:calc(100% - 40px);text-align:left}
-.resume .body h3{padding-right:34px}
-.resume .play{position:absolute;right:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.resume .body h3{position:relative;padding-right:34px}
+.resume .play{position:absolute;right:-5px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:var(--green);display:grid;place-items:center}
 .resume .play svg{width:12px;height:12px;margin-left:2px}
 .empty-note{margin:0 20px;padding:22px;text-align:center;color:var(--mute);font-weight:500}
 
@@ -124,32 +126,37 @@ body{overflow:hidden}
 .shot{padding:16px 22px 18px}
 .shot>b{display:block;font-size:12px;color:var(--mute);margin-bottom:10px}
 .shot.after .form-real{animation:pop .45s both}
+.fxtog{display:flex;background:#E9ECEA;border-radius:999px;padding:3px;margin-bottom:10px}
+.fxtog button{flex:1;height:34px;display:flex;align-items:center;justify-content:center;padding:0;width:auto;border-radius:999px;font-size:13px;font-weight:700;color:var(--mute)}
+.fxtog button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.fxtog button:last-child.on{background:var(--green);color:#fff}
+.shot.was{opacity:.92}
 .form-real .bt b{flex:1;height:32px;border-radius:5px;background:#9E9E9E;color:#fff;font-size:12px;display:grid;place-items:center}
 
 /* 학습 탭 */
-.page-top{position:relative;height:126px;overflow:hidden}
-.page-top h1{position:absolute;left:22px;top:68px;font-size:22px;font-weight:800}
-.page-top .peek{position:absolute;right:38px;top:40px;width:118px}
+.page-top{position:relative;height:92px;overflow:hidden}
+.page-top h1{position:absolute;left:22px;top:44px;font-size:22px;font-weight:800}
+.page-top .peek{position:absolute;right:38px;top:14px;width:118px}
 .search{position:relative;margin:0 20px;height:48px;border-radius:19px;background:var(--card);box-shadow:var(--shadow);display:flex;align-items:center;gap:11px;padding:0 20px;z-index:1;border:1.5px solid transparent}
 .search:focus-within{border-color:var(--green)}
 .search svg{width:21px;height:21px;color:var(--mute);flex:none}
-.search input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:15px;font-weight:500;background:none;color:var(--ink)}
+.search input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;font-weight:500;background:none;color:var(--ink)}
 .search input::placeholder{color:var(--mute)}
-.chips{display:flex;gap:6px;margin:19px 20px 0;flex-wrap:wrap}
+.chips{display:flex;gap:6px;margin:14px 20px 0;flex-wrap:wrap}
 .chip{height:27px;padding:0 13px;border-radius:13.5px;border:1px solid #D5D5D5;background:#fff;font-size:12px;font-weight:500;color:#6D6868;white-space:nowrap}
 .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
-.unit{display:flex;align-items:center;gap:11px;margin:24px 20px 0 24px;font-size:12px;font-weight:700;color:var(--green)}
+.unit{display:flex;align-items:center;gap:11px;margin:18px 20px 0 24px;font-size:12px;font-weight:700;color:var(--green)}
 .unit::after{content:"";flex:1;height:1px;background:var(--line)}
 .result-head{display:flex;align-items:center;gap:8px;margin:20px 24px 0}
-.lessons{display:flex;flex-direction:column;gap:13px;margin:16px 20px 0}
-.lesson{position:relative;display:flex;gap:11px;align-items:center;padding:17px 19px;min-height:104px}
+.lessons{display:flex;flex-direction:column;gap:11px;margin:12px 20px 0}
+.lesson{position:relative;display:flex;gap:11px;align-items:center;padding:15px 17px;min-height:92px}
 .lesson .open{position:absolute;inset:0;border-radius:var(--r-card)}
-.lesson img{width:64px;height:66px;object-fit:cover;border-radius:11px;flex:none}
+.lesson img{width:58px;height:60px;object-fit:cover;border-radius:11px;flex:none}
 .lesson .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.lesson h3{font-size:15px;font-weight:800;padding-right:26px}
+.lesson h3{font-size:17px;font-weight:800;padding-right:26px}
 .lesson p{font-size:12px;font-weight:500;color:var(--mute)}
-.lesson .bar{margin-top:9px;margin-bottom:3px}
-.lesson .done{margin-top:9px;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--green)}
+.lesson .bar{margin-top:8px;margin-bottom:2px}
+.lesson .done{margin-top:6px;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--green)}
 .lesson .done svg{width:16px;height:16px}
 .lesson .star{position:absolute;right:14px;top:9px;width:28px;height:28px;display:grid;place-items:center;z-index:1}
 .lesson .star svg{width:18px;height:17px}
@@ -159,7 +166,7 @@ body{overflow:hidden}
 .nores p{font-size:12px;color:var(--mute);font-weight:500}
 
 /* MY */
-.my-top{position:relative;height:210px}
+.my-top{position:relative;height:210px;margin-top:-24px}
 .my-top h1{position:absolute;left:20px;top:68px;font-size:22px;font-weight:800}
 .my-top .gear{position:absolute;right:12px;top:68px;width:36px;height:36px;display:grid;place-items:center;color:#3A4A5A;z-index:8}
 .my-top .gear svg{width:22px;height:22px}
@@ -249,7 +256,7 @@ body{overflow:hidden}
 .step:not(:last-child)::before{content:"";position:absolute;left:15px;top:31px;bottom:-22px;width:1px;background:var(--line)}
 .step b{font-size:15px;display:block}
 .step p{font-size:13px;color:var(--mute);font-weight:500}
-textarea{width:100%;min-height:106px;border-radius:14px;border:1.5px solid var(--green);background:#fff;padding:14px 16px;font:inherit;font-size:14px;resize:none;color:var(--ink)}
+textarea{width:100%;min-height:106px;border-radius:14px;border:1.5px solid var(--green);background:#fff;padding:14px 16px;font:inherit;font-size:16px;resize:none;color:var(--ink)}
 textarea::placeholder{color:var(--mute-2)}
 .terms{display:flex;gap:10px;flex-wrap:wrap}
 .terms button{height:32px;padding:0 13px;border-radius:16px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);font-size:12px;font-weight:500}
@@ -322,7 +329,7 @@ textarea::placeholder{color:var(--mute-2)}
 .shop .hit{outline:2px solid var(--warn);outline-offset:1px}
 .shop .hit.right{outline-color:var(--green);background:var(--mint)}
 .oneline{display:flex;gap:8px}
-.oneline input{flex:1;min-width:0;height:48px;border-radius:14px;border:1.5px solid var(--green);padding:0 14px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.oneline input{flex:1;min-width:0;height:48px;border-radius:14px;border:1.5px solid var(--green);padding:0 14px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
 .oneline button{width:76px;height:48px;border-radius:14px;flex:none}
 .stats{display:flex;justify-content:center;font-size:13px;padding:14px 4px;white-space:nowrap}
 .stats i{font-style:normal}
@@ -369,6 +376,9 @@ textarea::placeholder{color:var(--mute-2)}
 .sheet .opt.line{border:1px solid var(--line)} .sheet .opt.line span{color:var(--mute)}
 .sheet .close{display:block;margin:4px auto 0;padding:8px 20px;font-size:13px;font-weight:500;color:var(--ink-2)}
 .sheet.fbk{background:var(--mint)}
+.busy{position:absolute;inset:0;z-index:11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;animation:fade .2s}
+.busy img{width:115px;animation:bob 1.6s ease-in-out infinite}
+.busy span{color:#fff;font-size:14px;font-weight:700}
 .sheet.fbk.no{background:#FFF1E4}
 .sheet.fbk .voice .bubble{background:#fff;margin-bottom:18px}
 .sheet.fbk p.ex{font-size:14px;margin:10px 2px 16px}
@@ -554,15 +564,15 @@ textarea::placeholder{color:var(--mute-2)}
 
 /* 개념 카드 위계 · 채점 결과 */
 .concept .ctag{display:inline-block;font-size:11px;font-weight:700;color:var(--green);background:var(--mint);border-radius:11px;padding:3px 10px}
-.concept h2{margin-top:10px}
-.concept .key{background:var(--mint);border-radius:12px;padding:12px 14px;font-size:16px;font-weight:800;line-height:1.4;margin-top:12px}
+.concept h2{margin-top:10px;font-size:20px}
+.concept .key{background:var(--mint);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;line-height:1.45;margin-top:10px;color:#1E5C3A}
 .concept .fig{height:92px}
 .concept .box{border-radius:14px;padding:14px 14px 12px;margin-top:12px}
 .concept .box h3{display:flex;align-items:center;gap:8px;font-size:13px;margin:0 0 8px}
 .concept .box h3 i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#fff}
 .concept .box h3 svg{width:10px;height:10px}
 .concept .box ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
-.concept .box li{font-size:13.5px;line-height:1.5;padding-left:13px;position:relative;color:var(--ink)}
+.concept .box li{font-size:13px;line-height:1.5;padding-left:13px;position:relative;color:var(--ink)}
 .concept .box li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45}
 .concept .do{background:#EEF8F2}.concept .do h3{color:#14733F}.concept .do h3 i{background:var(--green)}
 .concept .dont{background:#FFF3E8}.concept .dont h3{color:#B05A00}.concept .dont h3 i{background:var(--warn)}
@@ -585,6 +595,7 @@ mark{border-radius:4px;padding:0 2px;color:inherit}
 mark.mf{background:#D7ECFF}mark.mp{background:#FFE9A8}mark.mc{background:#E6DAFF}mark.mi{background:#CDEFD9}
 .lgd{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .lgd i{font-style:normal;font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 7px;color:#444}
+.lgd i.miss{background:transparent!important;border:1.5px dashed #C4C4C4;padding:0 6px;color:#9A9A9A}
 .lgd i.mf{background:#D7ECFF}.lgd i.mp{background:#FFE9A8}.lgd i.mc{background:#E6DAFF}.lgd i.mi{background:#CDEFD9}
 .res{list-style:none;padding:0;margin:12px 2px 0;display:flex;flex-direction:column;gap:7px}
 .res li{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:9px 12px;font-size:13px}
@@ -634,17 +645,22 @@ mark.mf{background:#D7ECFF}mark.mp{background:#FFE9A8}mark.mc{background:#E6DAFF
 .rl.sm .rl-body{padding:10px}.rl.sm .rl-form{gap:9px}.rl.sm .rl-form.fix{gap:13px}.rl.sm .rl-form.fix .g{gap:3px}
 .rl.sm .rl-lb{font-size:10px}.rl.sm .rl-in{height:24px;font-size:9px;padding:0 7px;border-radius:6px}
 .panel.shotm{padding:0;background:none;box-shadow:none}
-.v2c .cap{font-size:14px;margin-top:12px;color:var(--ink-2)}
+.v2c .cap{font-size:13px;line-height:1.55;margin-top:12px;color:var(--mute)}
 .v2c .rule{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.v2c .rule span{background:var(--bg);border-radius:10px;padding:10px;font-size:13px;text-align:center}
+.v2c .rule span{background:var(--bg);border-radius:10px;padding:9px 8px;font-size:12.5px;text-align:center}
 .v2c .rule b{color:var(--green)}
 .cmp2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .cmp2 .t{font-size:12px;font-weight:800;margin-bottom:6px}.cmp2 .t.no{color:var(--warn)}.cmp2 .t.ok{color:var(--green)}
-.tmpl{background:var(--mint);border-radius:12px;padding:14px;font-weight:800;font-size:16px;line-height:1.6;margin-top:14px}
-.tmpl b{color:var(--green)}
-.exm{margin-top:12px;font-size:14px;line-height:1.5}.exm small{display:block;font-size:11px;font-weight:700;color:var(--mute)}
-.tip{margin-top:12px;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px}
-.tip b{display:block;font-size:12px;color:var(--green);margin-bottom:2px}
+.concept .key.soft{display:none}
+.tmpl{background:var(--mint);border-radius:14px;padding:16px 18px;margin-top:12px;display:flex;flex-direction:column;gap:14px}
+.tmpl .tl{display:block}
+.tmpl .tl>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tmpl .tl i{font-style:normal;font-size:11px;font-weight:700;color:#7C8A80}
+.tmpl .tl span{font-size:15px;line-height:1.4;font-weight:800;color:var(--ink)}
+.tmpl b{color:var(--green);font-weight:800}
+.exm{margin-top:14px;padding-left:12px;border-left:3px solid var(--mint);font-size:13.5px;line-height:1.55;color:var(--mute)}.exm small{display:block;font-size:11px;font-weight:700;color:var(--mute);margin-bottom:2px}
+.tip{margin-top:14px;display:flex;gap:8px;align-items:baseline;font-size:13px;line-height:1.5;color:var(--ink)}
+.tip b{flex:none;font-size:12px;color:var(--green)}
 
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cmp2.col{grid-template-columns:1fr}
@@ -685,7 +701,16 @@ mark.mf{background:#D7ECFF}mark.mp{background:#FFE9A8}mark.mc{background:#E6DAFF
 .voice img{width:60px}
 .voice .bubble{margin-bottom:0}
 .sheet.fbk .voice .bubble{background:#fff;border-color:transparent}
-
+.stgi{display:none}
+.flow-head{padding-bottom:4px}
+.named.talk .bubble,.flow-body .named .bubble{background:#DDF1E4;border:0;box-shadow:none;color:#12402A;font-weight:600;font-size:15px;line-height:1.5;padding:13px 16px;border-radius:20px 20px 20px 6px}
+.named.talk{gap:8px;align-items:flex-end}
+.named.talk img,.named img{width:68px}
+.named .bubble em{color:var(--green);font-weight:800}
+.flow-body .named{position:relative;gap:12px;align-items:center}
+.flow-body .named img,.flow-body .named.talk img{width:62px;flex:none}
+.flow-body .named .bubble{padding:11px 14px;font-size:14.5px}
+.flow-body .named .bubble{border-radius:18px 18px 18px 6px}
 .ftw{display:flex;flex-direction:column}
 .ftabs{display:flex;gap:3px;position:relative;z-index:1}
 .ft{flex:1;text-align:center;font-size:13px;font-weight:600;color:var(--mute);background:#E6E9E6;padding:10px 4px 9px;border-radius:14px 14px 0 0;white-space:nowrap}
@@ -703,6 +728,7 @@ mark.mf{background:#D7ECFF}mark.mp{background:#FFE9A8}mark.mc{background:#E6DAFF
 .rl .rl-q{font-size:14px;font-weight:700;margin:0;text-align:left}
 .rl .rl-note{font-size:11.5px;color:#8E8A8A;text-align:center}
 .rl .rl-btn{margin-top:0}
+.rl .rl-form+.rl-btn{margin-top:30px}
 .concept .fig.digs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:auto;padding:14px 10px}
 .digs .dg{font-size:19px;font-weight:700;letter-spacing:1px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .digs .dg.g{color:var(--green)}.digs .ar{color:var(--mute-2);font-size:14px}
@@ -956,6 +982,59 @@ details.card.tg{padding:0}
 details.card.tg summary{padding:14px 18px}
 details.card.tg summary b{font-size:14px;font-weight:700}
 details.card.tg .tgb{padding:0 14px 16px}
+/* 실제 휴대폰: 주소창·툴바에 가려지지 않게 보이는 높이에 맞추고, 위쪽 여백을 줄임 */
+@media (max-width:480px){
+  html,body{height:100%;height:100svh}
+  .phone{height:100%;height:100svh}
+}
+@media all{
+  .flow-head{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+  .intro-top{padding-top:calc(env(safe-area-inset-top,0px) + 24px)}
+  .my-top{margin-top:-36px}
+  .page-top{height:80px}.page-top h1{top:32px}.page-top .peek{top:2px}
+  .home-top{height:184px}.home-top .logo{top:26px}.home-top h1{top:58px}.home-top .bubble{top:130px}.home-top .char{top:88px}
+  .screen.flow{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
+}
+/* 폰 높이에 맞춰 화면 목업을 비율 그대로 줄여서 입력칸이 바로 보이게 */
+@media all{.flow-body .card.shot{padding:10px 12px 12px}}
+/* ===== 타입 스케일: 11 캡션 · 12 보조 · 13 라벨/설명 · 14 본문 · 16 카드 제목 · 18 섹션 제목 · 22 화면 제목 ===== */
+.page-top h1,.my-top h1{font-size:22px}
+.search input{font-size:16px}
+.chip{height:32px;padding:0 14px;font-size:13px;border-radius:16px}
+.chips{gap:7px}
+.unit,.home-sec{font-size:13px;font-weight:700}
+/* 학습 시작 화면: 제목·단계·시작하기를 아래쪽으로 모아 엄지가 닿게 한다 */
+.flow-body.introb{min-height:calc(100% - 78px);justify-content:center;padding-bottom:40px}
+.flow-body.introb .intro-top{margin-top:0;padding-top:0}
+/* 홈 상단: 작은 로고 위에, 토스·듀오링고처럼 큼직한 굵은 인사 한 덩어리. 이름만 초록 포인트 */
+.home-top .logo{left:20px;top:22px;width:90px}
+.home-top h1{top:62px;font-size:24px;font-weight:500;color:var(--ink);line-height:1.3;letter-spacing:-.03em}
+.home-top h1 b{font-size:24px;font-weight:700;color:var(--ink)}
+.home-top .bubble{top:148px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.home-top .bubble::after{content:"";position:absolute;right:-5px;top:50%;margin-top:-5px;border:5px solid transparent;border-right:0;border-left-color:var(--mint)}
+/* 학습 탭 위쪽 여백: 제목 · 검색 · 필터 · 단원 사이를 살짝 띄움 */
+.page-top{height:92px}.page-top .peek{top:14px}
+#learn-list>.chips{margin-top:20px}
+#learn-list .unit{margin-top:30px}
+#learn-list .lessons{margin-top:14px}
+.sec-title{font-size:16px}
+.lesson h3,.resume .body h3{font-size:16px;font-weight:800}
+.lesson p,.resume .body p{font-size:13px;font-weight:400}
+.meta{font-size:12px}
+.lesson .done{font-size:13px}
+.today-card .eyebrow{font-size:13px}
+.today-card h2{font-size:18px}
+.today-card .start{font-size:15px}
+.rec-head button{font-size:13px}
+.record .date{font-size:12px}
+.streak .t{font-size:16px}
+.streak .w{font-size:13px}
+/* 전체 크기 90%: 실제로 쓰기 편한 앱 크기 */
+.phone>*{zoom:.9}
+.rl .rl-in.num{font-size:16px;letter-spacing:.8px;font-weight:600}
+.shipimg{position:relative;margin:0 auto}.shipimg img{display:block;width:100%;height:auto}.shipimg .hs{position:absolute;background:transparent;border:0;padding:0;border-radius:10px;cursor:pointer}.shipimg .hs.hit{outline:2px solid var(--warn);outline-offset:-2px}.shipimg .hs.hit.right{outline-color:var(--green);background:rgba(0,161,77,.12)}
+.menuimg,.shipimg{max-width:320px;margin-left:auto;margin-right:auto}.menuimg.remote{max-width:230px}.menuimg.tall{max-width:250px}.shipimg.ad{max-width:290px}.menuimg.wide{max-width:none}
+.menuimg{margin:0 auto;border-radius:12px;overflow:hidden;background:#EEE}.menuimg img{display:block;width:100%;height:auto}
 </style>
 </head>
 <body>
@@ -976,7 +1055,18 @@ const I={
   checkC:'<svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="m4.6 8.2 2.3 2.3 4.5-4.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   sun:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6.5" stroke-dasharray="0.1 3.3"/></svg>'
 };
-const A=n=>`assets/${n}${n.startsWith('th-')||n==='logo'?'.svg':'.png'}`;
+const A=n=>`assets/${n}${n.startsWith('th-')?'.svg':'.png'}`;
+/* 로고: 초록 배경에 흰 글씨인 원본 PNG를 배경은 투명, 글자는 브랜드 초록으로 바꿔서 사용 */
+let LOGO='assets/logo-wordmark.png';
+(function(){const im=new Image();im.onload=()=>{try{
+  const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0);
+  const d=x.getImageData(0,0,w,h),q=d.data,B=[q[0],q[1],q[2]];let x0=w,x1=0,y0=h,y1=0;
+  for(let k=0;k<q.length;k+=4){const t=Math.max(0,Math.min(1,((q[k]-B[0])/(255-B[0]||1)+(q[k+2]-B[2])/(255-B[2]||1))/2));
+    q[k]=0;q[k+1]=161;q[k+2]=77;q[k+3]=Math.round(t*255);
+    if(t>.05){const p=k/4,px=p%w,py=(p/w)|0;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py}}
+  x.putImageData(d,0,0);const pd=4,sx=Math.max(0,x0-pd),sy=Math.max(0,y0-pd),sw=Math.min(w,x1+pd)-sx,sh=Math.min(h,y1+pd)-sy;
+  const c2=document.createElement('canvas');c2.width=sw;c2.height=sh;c2.getContext('2d').drawImage(c,sx,sy,sw,sh,0,0,sw,sh);
+  LOGO=c2.toDataURL('image/png');document.querySelectorAll('img.logo').forEach(e=>e.src=LOGO)}catch(e){}};im.src='assets/logo-wordmark.png'})();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- 데이터 ---------- */
@@ -1024,6 +1114,8 @@ const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${St
 const dayOf=k=>{const a=k.split('-');return new Date(+a[0],a[1]-1,+a[2])};
 const plus=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x};
 function streakInfo(){
+  const DM=new URLSearchParams(location.search).get('rest');   /* 미리보기용: ?rest=3 처럼 붙이면 3일 쉰 상태로 보여 줌 */
+  if(DM!==null&&!isNaN(+DM))return {never:false,doneToday:false,rest:+DM,streak:0,week:null,wk:1,demo:true};
   const t=dayOf(dkey(new Date())),tk=dkey(t),doneToday=S.days.includes(tk),dow=(t.getDay()+6)%7;
   const sorted=S.days.slice().sort(),first=sorted[0],last=sorted[sorted.length-1];
   let rest=0,streak=0;
@@ -1071,10 +1163,10 @@ async function ask(prompt){
 }
 const str=(v,max)=>typeof v==='string'&&v.trim()?v.trim().slice(0,max):null;
 function p1rule(){const a=AN(),pn=LS[V.L.id].pname,g=gradeWarm(a.re),q=quoteOf(a.re);
-  const say=!g.f?`‘${q}’, 느낌은 맞아. 근데 화면의 어디가 그래? 한 군데만 짚어 줘.`
-    :!g.p?`‘${q}’, 잘 짚었어. 그걸 방금 배운 이름으로 부르면 ${pn}이야. 이름을 넣어서 말해 봐.`
-    :!g.c?'이름까지 붙였네. 그래서 사용자한테 무슨 일이 생기는지만 더 쓰면 돼.'
-    :'오, 아까랑 다른데? 어디가, 왜 문제인지 이름까지 붙여서 말했어.';
+  const say=!g.f?`‘${q}’, 느낌은 맞아. 근데 아직 화면의 어디가 그런지는 안 나왔어.`
+    :!g.p?`어디가 문제인지는 잘 짚었어. 근데 ${pn}이라는 이름은 아직 안 나왔어.`
+    :!g.c?`어디가, 왜 그런지까지 이름을 붙여 잘 썼어. 사용자한테 생기는 일만 빠졌어.`
+    :'어디가, 왜, 그래서 어떻게 되는지까지 한 줄에 다 담았어. 아까보다 확 좋아졌어.';
   return {f:g.f,p:g.p,c:g.c,say,ai:false}}
 function p1get(){const a=AN();return a.p1&&a.p1.for===a.re?a.p1:p1rule()}
 function p5get(){const a=AN();if(a.p5&&a.p5.for===a.final)return a.p5;return Object.assign(gradeP5(a.final),{say:null,ai:false})}
@@ -1102,13 +1194,13 @@ function home(){
   const cont=ALL.find(l=>began(l.id)), si=streakInfo(), where=cont&&whereOf(cont.id);
   return `<section class="screen">
     <header class="home-top">
-      <img class="logo" src="${A('logo')}" alt="SEEDO">
-      <h1>${S.name?`<b>${esc(S.name)}님,</b> 안녕하세요!`:'<b>안녕하세요!</b>'}</h1>
+      <img class="logo" src="${LOGO}" alt="SEEDO">
+      <h1>${S.name?`안녕하세요,<b>${esc(S.name)}님</b>`:'<b>안녕하세요!</b>'}</h1>
       <span class="bubble" id="hb">${si.doneToday?'오늘 치 했네? 인정.':si.never?'처음이지? 하나만 해 보자':si.rest?'어디 갔다 왔어? ;;':'오~ 열심인데? 싹수가 보인다 보여'}</span>
       <button class="char" data-act="poke" aria-label="싹수 누르기"><img src="${A('char-home')}" alt=""></button>
     </header>
     <section class="today-card">
-      <p class="eyebrow">오늘의 학습</p>
+      <div class="today-head"><p class="eyebrow">오늘의 학습</p><span class="tag">${ALL.find(l=>l.id==='near').title}</span></div>
       <h2>아래 디자인의 문제점은?</h2>
       <div class="preview" role="img" aria-label="회원가입 폼 화면">${formMock}</div>
       <button class="start" data-act="today" data-id="near">${S.done.near?'다시 학습하기':'시작하기'}</button>
@@ -1116,10 +1208,10 @@ function home(){
     <h2 class="home-sec">이어서 하기</h2>
     ${cont?`<button class="card lesson resume" data-act="resume" data-id="${cont.id}">
       <img src="${A(cont.thumb)}" alt="">
-      <div class="body"><h3>${cont.title}</h3><p>${cont.sub}</p>
+      <div class="body"><h3>${cont.title}<span class="play">${I.play}</span></h3><p>${cont.sub}</p>
         <div class="bar"><i style="width:${pct(cont.id)}%"></i></div>
         <div class="meta"><span>${where}</span><span>약 10분</span></div>
-      </div><span class="play">${I.play}</span>
+      </div>
     </button>`:`<div class="card empty-note">${S.done.near?'멈춰 둔 학습이 없어요.':'아직 시작한 학습이 없어요.'}</div>`}
   </section>${tabbar()}`;
 }
@@ -1162,7 +1254,7 @@ function my(){
   const si=streakInfo(), names=['월','화','수','목','금','토','일'];
   let st,days,n,t,week,cls,say,mc;
   {
-    const r=si.rest;days=si.week;week=si.wk;mc=r>=4?'red':'amber';
+    const r=si.rest;days=si.demo?MY_STATES[Math.min(Math.max(r,1),4)].days:si.week;week=si.wk;mc=r>=4?'red':'amber';
     if(r){st=MY_STATES[Math.min(r,4)];n=r+'일';t='쉬었어요';cls=r>=4?'red':r>=2?'amber':'';say=r>4?`${r}일??! 너 진짜<br>흙수저 되고싶어?!!`:st.say}
     else if(si.streak>=3){st=MY_STATES[0];n=si.streak+'일';t='연속 학습 중';cls='';say=`${si.streak}일 연속?<br>오, 싹수가 좀 보이는데~`}
     else{st={img:'char-home',pos:'width:150px',bub:'right:162px;top:110px'};n=si.streak+'일';t=si.never?'아직 시작 전':'연속 학습 중';cls='';
@@ -1261,7 +1353,7 @@ g1:{
     ai:'쇼핑 앱 2열 상품 목록. 각 상품의 이름과 가격이 자기 사진보다 아래 상품 사진에 더 가까이 붙어 있어서 아래 상품 것으로 읽힌다.',
     crit:'이름·가격이 어느 사진에 더 가까운지 같은 거리(간격) 언급이 있으면 ok는 true. say는 한 문장(60자 이내). 통과면 "눈은 가까운 쪽에 묶는다"는 점을 짚어 주고, 아니면 거리를 보라고 힌트를 줘.',
     okSay:'딱 거기야!',okEx:'가격이 아래 사진에 더 붙어 있으니까 아래 상품 가격으로 읽히는 거야. 눈은 가까운 쪽에 묶어.',moreEx:'이름과 가격이 위 사진, 아래 사진 중 어느 쪽에 더 가까운지 써 줘.',rec:'쇼핑 목록에서 짝이 잘못 읽히는 곳과 이유'},
-  p3:{title:'프로필 통계 줄',say:'숫자가 무엇의 숫자인지 더 빨리 읽히는 쪽을 고르고, 이유도 골라 줘.',
+  p3:{title:'프로필 통계 줄',say:'숫자가 무엇의 숫자인지 더 빨리 읽히는 쪽을 골라 봐. 이유도 같이 골라 줘!',
     A:'<div class="stats a"><span>12</span><span>게시물</span><span>340</span><span>팔로워</span><span>180</span><span>팔로잉</span></div>',
     B:'<div class="stats b"><span><i>12</i><i>게시물</i></span><span><i>340</i><i>팔로워</i></span><span><i>180</i><i>팔로잉</i></span></div>',
     aA:'A안',aB:'B안',reasons:['숫자와 라벨은 가깝고, 쌍과 쌍 사이는 멀어서','숫자가 더 굵어서','항목 수가 더 적어서'],right:'B',ri:0,
@@ -1326,7 +1418,7 @@ sim:{
     ai:'지도 앱 검색 결과. 음식점, 카페, 주유소, 내가 저장한 곳이 전부 같은 빨간 핀으로 표시된다.',
     crit:'종류가 다른데 핀의 모양이나 색이 같다는 취지가 있으면 ok는 true. say는 한 문장(60자 이내). 통과면 닮으면 같은 종류로 읽힌다는 점을 짚어 주고, 아니면 핀들이 서로 어떻게 생겼는지 보라고 힌트를 줘.',
     okSay:'딱 거기야!',okEx:'닮으면 같은 종류로 읽혀. 종류가 다르면 다르게 생겨야 해. 지금은 카페를 찾으려면 핀을 하나씩 눌러 봐야 하잖아.',moreEx:'핀들이 서로 어떻게 생겼는지, 그래서 뭐가 어려운지 써 줘.',rec:'지도에서 원하는 곳을 고르기 어렵게 만드는 것과 이유'},
-  p3:{title:'요금제 카드',say:'이 서비스가 밀고 있는 요금제가 한눈에 보이는 쪽을 고르고, 이유도 골라 줘.',
+  p3:{title:'요금제 카드',say:'이 서비스가 밀고 있는 요금제가 한눈에 보이는 쪽을 골라 봐. 이유도 같이 골라 줘!',
     A:'<div class="mk tri"><i>베이직</i><i>스탠다드<br><small>가장 인기</small></i><i>프로</i></div>',
     B:'<div class="mk tri b"><i>베이직</i><i>스탠다드<br><small>가장 인기</small></i><i>프로</i></div>',
     aA:'A안. 세 카드가 똑같고 가운데에 작은 글씨만 있음',aB:'B안. 가운데 카드만 크고 색이 다름',reasons:['가운데 카드만 크기와 색이 달라서 나머지와 다른 것으로 읽혀서','카드가 서로 더 가까이 붙어 있어서','글자 수가 더 적어서'],right:'B',ri:0,
@@ -1368,7 +1460,7 @@ clos:{
     ai:'긴 상세 페이지의 첫 화면. 큰 이미지와 버튼이 화면 높이에 딱 맞게 끝나고 그 아래는 빈 여백이다. 실제로는 아래에 내용이 더 있다.',
     crit:'잘린 요소가 없어서 화면이 끝난 것처럼 보인다, 아래 내용이 걸쳐 보이지 않는다는 취지가 있으면 ok는 true. say는 한 문장(60자 이내). 통과면 다음 내용이 살짝 걸쳐 보이면 눈이 나머지를 채운다는 점을 짚어 주고, 아니면 화면 맨 아래가 어떻게 끝나는지 보라고 힌트를 줘.',
     okSay:'딱 거기야!',okEx:'딱 맞게 끝나면 채워 볼 게 없어. 다음 내용의 윗부분이 살짝 걸쳐 보이면 눈이 나머지를 상상해서 스크롤하게 돼.',moreEx:'화면 맨 아래가 어떻게 끝나서 더 있는 줄 모르게 되는지 써 줘.',rec:'상세 화면에서 더 있다는 걸 놓치게 만드는 곳과 이유'},
-  p3:{title:'장바구니 아이콘',say:'무엇을 뜻하는 아이콘인지 바로 읽히는 쪽을 고르고, 이유도 골라 줘.',
+  p3:{title:'장바구니 아이콘',say:'무엇을 뜻하는 아이콘인지 바로 읽히는 쪽을 골라 봐. 이유도 같이 골라 줘!',
     A:'<svg width="80" height="60" viewBox="0 0 80 60" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin:0 auto;display:block"><path d="M10 12h8l6 28h28l6-20H22" stroke-dasharray="26 5 30 5 40"/><circle cx="30" cy="50" r="3"/><circle cx="48" cy="50" r="3"/></svg>',
     B:'<svg width="80" height="60" viewBox="0 0 80 60" fill="#333" style="margin:0 auto;display:block"><circle cx="24" cy="40" r="2.5"/><circle cx="46" cy="40" r="2.5"/><circle cx="58" cy="22" r="2.5"/><path d="M12 12q4 1 5 6" stroke="#333" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
     aA:'A안. 선이 두 군데 끊긴 장바구니',aB:'B안. 점 몇 개와 짧은 곡선만 남은 아이콘',reasons:['빠진 부분을 채울 수 있을 만큼 윤곽이 남아 있어서','선이 적을수록 단순해서','아이콘이 더 커서'],right:'A',ri:0,
@@ -1410,7 +1502,7 @@ conn:{
     ai:'댓글 화면. 답글이 들여쓰기도 연결선도 없이 원댓글과 같은 위치에 나열된다.',
     crit:'원댓글과 답글을 잇는 선이나 들여쓰기, 묶는 영역이 없다는 취지가 있으면 ok는 true. say는 한 문장(60자 이내). 통과면 선으로 이어 주면 한 대화로 읽힌다는 점을 짚어 주고, 아니면 답글이 어디에 놓여 있는지 보라고 힌트를 줘.',
     okSay:'딱 거기야!',okEx:'답글을 원댓글에 선으로 이어 주면 한 대화로 읽혀. 지금은 전부 따로 달린 댓글처럼 보이잖아.',moreEx:'원댓글과 답글이 어떻게 놓여 있어서 따라가기 어려운지 써 줘.',rec:'댓글 화면에서 따라가기 어렵게 만드는 곳과 이유'},
-  p3:{title:'탭과 내용',say:'지금 보는 내용이 어느 탭의 것인지 더 분명한 쪽을 고르고, 이유도 골라 줘.',
+  p3:{title:'탭과 내용',say:'지금 보는 내용이 어느 탭의 것인지 더 분명한 쪽을 골라 봐. 이유도 같이 골라 줘!',
     A:'<div class="mk tabs"><div class="tr"><i class="on">정보</i><i>후기</i></div><div class="tp">상품 정보</div></div>',
     B:'<div class="mk tabs b"><div class="tr"><i class="on">정보</i><i>후기</i></div><div class="tp">상품 정보</div></div>',
     aA:'A안. 탭 아래에 패널이 간격을 두고 떠 있음',aB:'B안. 선택된 탭과 패널이 테두리를 공유함',reasons:['선택된 탭과 패널이 경계를 공유해 한 덩어리로 보여서','탭 글자가 더 커서','탭이 패널과 같은 색이어서'],right:'B',ri:0,
@@ -1453,7 +1545,7 @@ fate:{
     ai:'상품 카드를 옆으로 밀어 삭제하는 영상. 카드는 밀려 나가는데 카드 위의 가격 배지만 제자리에 남는다.',
     crit:'카드와 같이 움직이지 않는다, 제자리에 남는다는 취지가 있으면 ok는 true. say는 한 문장(60자 이내). 통과면 한 묶음이면 한 몸처럼 움직여야 한다는 점을 짚어 주고, 아니면 카드가 움직일 때 배지는 어떻게 되는지 보라고 힌트를 줘.',
     okSay:'딱 거기야!',okEx:'같이 안 움직이니까 카드의 일부가 아닌 것처럼 보이는 거야. 한 묶음이면 한 몸처럼 움직여야 해.',moreEx:'카드가 움직일 때 배지는 어떻게 되는지 써 줘.',rec:'밀어서 삭제할 때 어색하게 떨어져 보이는 것과 이유'},
-  p3:{title:'자주 묻는 질문',say:'질문을 펼치면 아래 질문들이 밀려 내려가는 화면이야. 나머지 질문이 어디로 갔는지 더 잘 따라가지는 쪽을 고르고, 이유도 골라 줘.',
+  p3:{title:'자주 묻는 질문',say:'질문을 펼치면 아래 질문들이 밀려 내려가. 나머지 질문이 어디로 갔는지 더 잘 따라가지는 쪽을 골라 봐. 이유도 같이!',
     A:'<div class="mk acc a"><i class="q">질문 1</i><i class="ans">답변이 펼쳐져요</i><i class="q q2">질문 2</i><i class="q q3">질문 3</i><small>아래 질문이 같은 때 함께 밀려요</small></div>',
     B:'<div class="mk acc b"><i class="q">질문 1</i><i class="ans">답변이 펼쳐져요</i><i class="q q2">질문 2</i><i class="q q3">질문 3</i><small>아래 질문이 하나씩 따로 튀어요</small></div>',
     aA:'A안. 아래 질문이 같은 속도로 동시에 밀림',aB:'B안. 답변이 먼저 나오고 아래 질문이 0.5초 뒤 하나씩 따로 점프함',reasons:['아래 질문들이 같은 때 같은 속도와 방향으로 움직여 한 묶음으로 유지돼서','애니메이션이 더 길어서','답변 글자가 더 커서'],right:'A',ri:0,
@@ -1495,7 +1587,7 @@ chunk:{
     ai:'배송 정보 입력 화면. 전화번호가 01012345678처럼 하이픈이나 띄어쓰기 없이 열한 자리가 붙어 있다.',
     crit:'숫자가 구분 없이 붙어 있어 읽거나 확인하기 어렵다는 취지가 있으면 ok는 true. say는 한 문장(60자 이내). 통과면 3-4-4처럼 끊어 주면 확인하기 쉽다는 점을 짚어 주고, 아니면 숫자가 어떻게 놓여 있는지 보라고 힌트를 줘.',
     okSay:'딱 거기야!',okEx:'열한 자리가 붙어 있으면 맞게 쳤는지 하나씩 세야 해. 3-4-4로 끊으면 묶음 단위로 확인할 수 있어.',moreEx:'숫자가 어떻게 놓여 있어서 확인하기 어려운지 써 줘.',rec:'배송 정보에서 확인하기 어려운 곳과 이유'},
-  p3:{title:'계좌번호 표시',say:'번호를 보고 입력창에 옮겨 적기 더 쉬운 쪽을 고르고, 이유도 골라 줘.',
+  p3:{title:'계좌번호 표시',say:'번호를 보고 입력창에 옮겨 적기 더 쉬운 쪽을 골라 봐. 이유도 같이 골라 줘!',
     A:'<div class="mk m3" style="font-variant-numeric:tabular-nums"><span>계좌</span><b>110123456789</b></div>',
     B:'<div class="mk m3" style="font-variant-numeric:tabular-nums"><span>계좌</span><b>110-123-456789</b></div>',
     aA:'A안. 숫자가 붙어 있음',aB:'B안. 하이픈으로 끊김',reasons:['숫자가 묶음으로 나뉘어 한 번에 보는 양이 줄어서','숫자가 더 커서','자릿수가 더 적어서'],right:'B',ri:0,
@@ -1537,7 +1629,7 @@ hick:{
     ai:'설정 화면. 프로필과 로그아웃은 항목이 하나씩인데, 가운데 영역에 같은 크기의 항목 열두 개가 한꺼번에 나열되어 있다.',
     crit:'선택지가 너무 많아서 고르기 어렵다는 취지가 있으면 ok는 true. say는 한 문장(60자 이내). 통과면 선택지가 많을수록 결정이 느려진다는 점을 짚어 주고, 아니면 어느 영역에 항목이 몰려 있는지 보라고 힌트를 줘.',
     okSay:'딱 거기야!',okEx:'열두 개가 똑같은 비중으로 놓여 있으면 하나하나 훑어봐야 해. 자주 쓰는 것만 앞에 두면 훨씬 빨라져.',moreEx:'항목이 몇 개나 몰려 있어서 뭐가 어려운지 써 줘.',rec:'설정 화면에서 고르는 데 오래 걸리는 곳과 이유'},
-  p3:{title:'요금제 고르기',say:'처음 온 사람이 더 빨리 고를 수 있는 쪽을 고르고, 이유도 골라 줘.',
+  p3:{title:'요금제 고르기',say:'처음 온 사람이 더 빨리 고를 수 있는 쪽을 골라 봐. 이유도 같이 골라 줘!',
     A:'<div class="mk chipsmini"><div class="chips">'+['A','B','C','D','E','F','G','H'].map(t=>`<i>${t}플랜</i>`).join('')+'</div></div>',
     B:'<div class="mk chipsmini"><div class="chips"><i>베이직</i><i class="rec">스탠다드 · 추천</i><i>프로</i></div></div>',
     aA:'A안. 같은 모양의 요금제 여덟 개',aB:'B안. 요금제 세 개와 추천 표시',reasons:['선택지가 적고 추천이 있어 결정이 빨라져서','글자가 더 커서','색이 더 많아서'],right:'B',ri:0,
@@ -1579,7 +1671,7 @@ fitts:{
     ai:'광고 팝업. 큰 신청 버튼과 글자 링크는 누르기 쉬운데, 닫기(×) 버튼만 팝업 오른쪽 위 구석에 아주 작게 놓여 있다.',
     crit:'닫기 버튼이 작다, 구석에 있다, 누르기 어렵다는 취지가 있으면 ok는 true. say는 한 문장(60자 이내). 통과면 작고 멀수록 누르기 어렵다는 점을 짚어 주고, 아니면 버튼들의 크기를 비교해 보라고 힌트를 줘.',
     okSay:'딱 거기야!',okEx:'손가락보다 훨씬 작은 닫기 버튼이 구석에 있으면 자꾸 빗나가. 크기를 키우거나 누르는 영역을 넓혀야 해.',moreEx:'닫기 버튼의 크기와 위치가 왜 문제인지 써 줘.',rec:'광고 팝업에서 누르기 가장 어려운 곳과 이유'},
-  p3:{title:'결제 버튼',say:'엄지로 한 손에 들고 눌러야 해. 더 빨리, 실수 없이 누를 수 있는 쪽을 고르고, 이유도 골라 줘.',
+  p3:{title:'결제 버튼',say:'엄지로 한 손에 들고 눌러야 해. 더 빨리, 실수 없이 누를 수 있는 쪽을 골라 봐. 이유도 같이 골라 줘!',
     A:'<div class="mk" style="height:92px;padding:0;overflow:hidden"><span class="btnf" style="position:absolute;left:8px;right:8px;bottom:8px">결제하기</span></div>',
     B:'<div class="mk" style="height:92px;padding:0;overflow:hidden"><span class="btnf sm" style="position:absolute;right:8px;top:8px">결제</span></div>',
     aA:'A안. 화면 아래에 넓은 결제하기 버튼',aB:'B안. 오른쪽 위에 작은 결제 버튼',reasons:['더 크고 엄지가 닿는 거리에 있어서','색이 더 진해서','글자가 더 짧아서'],right:'A',ri:0,
@@ -1649,7 +1741,7 @@ LS.near={
      body:()=>`<div class="cmp2 col"><div><div class="t no">헷갈려요</div>${statsRL(false)}</div><div><div class="t ok">한눈에 보여요</div>${statsRL(true)}</div></div>
        <p class="cap">숫자와 이름 사이, 그리고 항목과 항목 사이가 같은 간격이면 340이 무엇의 숫자인지 헷갈려요. 숫자 바로 밑에 이름을 붙이고 항목 사이를 띄우면 짝이 바로 보여요.</p>`},
     {tag:'이렇게 말해요',t:'이름을 넣어서 말해 봐요',soft:true,one:'이 틀에 넣으면 누구나 같은 말로 설명할 수 있어요',
-     body:()=>`<div class="tmpl"><b>어디</b>가 <b>가까이 · 멀리</b> 있어서,<br><b>근접성</b> 때문에,<br>사용자는 <b>~해요</b>.</div>
+     body:()=>`${tmplHtml('어디가 가까이 · 멀리 있어서,\n근접성 때문에,\n사용자는 ~해요.',['어디','가까이 · 멀리','근접성','~해요'])}
        <div class="exm"><small>예시</small>숫자가 이름에서 멀고 옆 숫자와 같은 간격이라서, 근접성 때문에 사용자는 340이 무엇의 숫자인지 헷갈려요.</div>
        <div class="tip"><b>팁</b>관련 있는 것 사이는 좁게, 관련 없는 것 사이는 넓게 두면 돼요.</div>`}],
   rx:{warmF:/라벨|입력|칸|이름|이메일|비밀번호|간격|사이|글자|중간|버튼|위|아래/,warmC:/헷갈|모르|멈칫|잘못|실수|어렵|찾|확인|혼란|틀리|어느/,P:/근접/,
@@ -1659,8 +1751,8 @@ LS.near={
     ai:'회원가입 화면. "이메일", "비밀번호" 라벨이 자기 입력칸보다 바로 위 입력칸에 더 바짝 붙어 있어서 어느 칸의 라벨인지 헷갈린다.',
     base:[['Fact','이메일·비밀번호 라벨이 자기 칸보다 위 칸에 더 가깝다.'],['Principle','근접성. 가까운 것끼리 관련 있다고 본다.'],['Consequence','라벨을 엉뚱한 칸과 짝지어 잘못 입력하거나, 확인하느라 멈칫한다.'],['개선안','라벨을 자기 칸에 바싹 붙이고, 항목 사이를 넓힌다.']],
     rec:'회원가입 화면에서 멈칫하게 되는 곳을 느낀 대로 적기',rec1:'회원가입 화면, 근접성으로 다시 쓰기'},
-  guided:{title:'쇼핑 앱 장바구니',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',
-    s1:{say:'장바구니 한번 봐 봐. 상품 글자가 누구 건지 헷갈리는 데가 있어. 어디야? 눌러 봐!',ok:k=>k==='txa',
+  guided:{title:'쇼핑 앱 장바구니',fixSay:'이렇게 고쳤어. 이름과 가격을 사진 바로 밑에 붙이고, 상품 사이는 띄웠어. 이제 짝이 바로 보이지?',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',
+    s1:{say:'장바구니 보는데 이 글씨가 어느 상품 건지 자꾸 헷갈려. 어디가 그런 것 같아? 눌러 봐!',ok:k=>k==='txa',
       names:{pha:'첫 번째 상품 사진',txa:'첫 번째 상품 글자',phb:'두 번째 상품 사진',txb:'두 번째 상품 글자'},
       no:{pha:{say:'사진은 멀쩡해',ex:'사진은 어느 상품인지 한눈에 보여. 헷갈리는 건 사진 옆 글자가 누구 건지야.'},
           phb:{say:'사진은 멀쩡해',ex:'사진은 어느 상품인지 한눈에 보여. 헷갈리는 건 사진 옆 글자가 누구 건지야.'},
@@ -1690,7 +1782,7 @@ function v2Guided(){
   } else {
     const Q=si===1?G.s2:G.s3;
     const opts=`<div class="reasons">${Q.opts.map((o,i)=>`<button data-act="v2opt" data-k="${i}" class="${L.pick===i?'sel'+(i===Q.right?' right':''):''}">${o}</button>`).join('')}</div>`;
-    if(L.solved){say=talk(G.done,'char-praise');body=`<section class="card shot after"><b>${G.fixedTitle||'이렇게 고치면 좋아져요'}</b>${G.mock('fix')}</section><div class="stack"><button class="btn primary" data-act="pnext">다음 실습</button></div>`}
+    if(L.solved){say=talk(G.fixSay||G.done,'char-praise');body=`<div class="fxtog" role="tablist" aria-label="화면 비교"><button role="tab" aria-selected="${!!L.orig}" class="${L.orig?'on':''}" data-act="fxtog" data-k="1">처음 화면</button><button role="tab" aria-selected="${!L.orig}" class="${L.orig?'':'on'}" data-act="fxtog" data-k="0">고친 화면</button></div><section class="card shot after ${L.orig?'was':'now'}">${L.orig?G.mock('static'):G.mock('fix')}</section><div class="stack"><button class="btn primary" data-act="pnext">다음 실습</button></div>`}
     else{say=talk(Q.say);body=`<div class="ftw">${ftabs(si)}${G.mock('static')}</div>`+opts}
   }
   return flowHead(3,'1/3')+`<div class="flow-body"><h1 class="vh">${G.title}</h1>${say}${body}</div>`;
@@ -1705,83 +1797,73 @@ const tp=(mode,L,k,cls,inner,label,sty)=>mode==='tap'
 const NAMES4=(me)=>['청킹','힉의 법칙','피츠의 법칙','근접성'].filter(x=>x!==me);
 const hiB=(s,words)=>words.reduce((a,w)=>a.replace(w,`<b>${w}</b>`),s.replace(/\n/g,'<br>'));
 const cardRule=(a,b)=>`<div class="rule"><span>${a}</span><span>${b}</span></div>`;
-const cardTail=(tm,words,ex,tip)=>()=>`<div class="tmpl">${hiB(tm,words)}</div><div class="exm"><small>예시</small>${ex}</div><div class="tip"><b>팁</b>${tip}</div>`;
+const tmplHtml=(tm,words)=>`<div class="tmpl">${tm.split('\n').map((ln,k)=>`<div class="tl ${['f','p','c'][k]||'f'}"><div><i>${['Fact','Principle','Consequence'][k]||''}</i><span>${hiB(ln,words)}</span></div></div>`).join('')}</div>`;
+const cardTail=(tm,words,ex,tip)=>()=>`${tmplHtml(tm,words)}<div class="exm"><small>예시</small>${ex}</div><div class="tip"><b>팁</b>${tip}</div>`;
 const optsOf=(me,right)=>{const o=NAMES4(me);o.splice(right,0,me);return o};
 
 /* --- 청킹 --- */
-const cardFormRL=fix=>RL(fix?'카드번호가 네 자리씩 띄어 쓰인 카드 등록 화면':'카드 등록 화면. 카드번호 열여섯 자리가 띄어쓰기 없이 한 줄로 붙어 있다','카드 등록',
-  `<div class="rl-body" style="gap:16px"><div class="fld"><span class="rl-lb">카드번호</span><div class="rl-in num">${fix?'1234  5678  9012  3456':'1234567890123456'}</div></div><div class="r2"><div class="fld"><span class="rl-lb">유효기간</span><div class="rl-in num">${fix?'12 / 28':'1228'}</div></div><div class="fld"><span class="rl-lb">CVC</span><div class="rl-in num">123</div></div></div><div class="rl-btn">등록하기</div></div>`);
-const transferRL=(mode,L)=>{const fix=mode==='fix';return RL(fix?'계좌번호가 네 자리씩 끊겨 보이는 송금 화면':'송금 화면. 계좌번호 열일곱 자리가 끊김 없이 한 줄로 이어져 있다','송금하기',
-  `<div class="rl-body" style="gap:16px">`
-  +tp(mode,L,'bank','fld','<span class="rl-lb">받는 은행</span><span class="rl-in">국민은행</span>','받는 은행')
-  +tp(mode,L,'acct','fld','<span class="rl-lb">계좌번호</span><span class="rl-in num">'+(fix?'1101  2345  6789  0123  4':'11012345678901234')+'</span>','계좌번호')
-  +tp(mode,L,'amt','fld','<span class="rl-lb">보낼 금액</span><span class="rl-in num">50,000원</span>','보낼 금액')
-  +tp(mode,L,'send','rl-btn','송금하기','송금하기 버튼','margin-top:2px')+`</div>`,mode==='tap'?'group':'img')};
-const longFormRL=()=>RL('회원가입 화면. 이름부터 추천인 코드까지 입력칸 열 개가 한 화면에 끝없이 이어져 있다','회원가입',
-  `<div class="rl-body" style="gap:12px">${['이름','생년월일','성별','휴대폰 번호','이메일','비밀번호','비밀번호 확인','주소','상세 주소','추천인 코드'].map(x=>`<div class="fld"><span class="rl-lb">${x}</span><div class="rl-in sm">${x} 입력</div></div>`).join('')}<div class="rl-btn">가입하기</div></div>`);
+const menuBoardRL=fix=>`<figure class="menuimg"><img src="assets/cafe-menu-${fix?'fix':'bad'}.webp" alt="${fix?'커피, 디카페인, 라떼, 스무디와 에이드, 티로 나뉘어 묶인 카페 메뉴판':'카페 메뉴판. 음료 스물두 개와 가격이 분류 없이 한 줄씩 길게 나열되어 있다'}" loading="lazy"></figure>`;
+const shipRL=(mode,L)=>{const fix=mode==='fix',HS=[['item','상품 정보','left:6%;top:15.5%;width:88%;height:15%'],['track','운송장 번호','left:6.5%;top:35.5%;width:87%;height:16%'],['steps','배송 단계','left:6%;top:55%;width:88%;height:37%']];
+  return RL(fix?'운송장 번호가 네 자리씩 띄어 쓰인 배송 조회 화면':'배송 조회 화면. 운송장 번호 열여섯 자리가 띄어쓰기 없이 한 줄로 이어져 있다','',
+  `<figure class="shipimg"><img src="assets/ship-${fix?'fix':'bad'}.webp" alt="" loading="lazy">${mode==='tap'?HS.map(h=>tp(mode,L,h[0],'hs','',h[1],h[2])).join(''):''}</figure>`,mode==='tap'?'group':'img')};
 const phoneNumRL=fix=>RL(fix?'전화번호가 세 덩어리로 끊겨 보이는 화면':'전화번호 열한 자리가 끊김 없이 이어진 화면','',`<div class="rl-body" style="gap:4px;padding:14px 16px"><span class="rl-lb">전화번호</span><span class="rl-num">${fix?'010 1234 5678':'01012345678'}</span></div>`);
 LS.chunk={v2:true,desc:'긴 정보는 작게 묶어야 읽기 쉬워요.',cnames:'청킹을 카드 3장으로',introP:'따라가기 → 내 말로 쓰기 → 고쳐 말하기',pname:'청킹',
   cards:[
     {tag:'이름과 뜻',t:'청킹',one:'긴 정보는 3~4개씩 덩어리로 묶으면 기억하기 쉬워요',body:()=>`<div class="fig digs"><span class="dg">0 1 0 1 2 3 4 5 6 7 8</span><span class="ar">↓</span><span class="dg g">010 · 1234 · 5678</span></div><p class="cap">같은 열한 자리 숫자인데, 묶으면 훨씬 쉽게 읽혀요.</p>${cardRule('<b>3~4개씩</b> 묶어요','길면 <b>단계</b>로 나눠요')}`},
     {tag:'실제 사례',t:'전화번호 표시',one:'숫자를 끊어 주면 읽고 옮겨 적기 쉬워요',body:()=>`<div class="cmp2 col"><div><div class="t no">헷갈려요</div>${phoneNumRL(false)}</div><div><div class="t ok">한눈에 보여요</div>${phoneNumRL(true)}</div></div><p class="cap">끊김 없이 이어진 숫자는 어디까지 읽었는지 놓치기 쉬워요. 세 덩어리로 끊어 주면 한 번에 눈에 들어와요.</p>`},
     {tag:'이렇게 말해요',t:'이름을 넣어서 말해 봐요',soft:true,one:'이 틀에 넣으면 누구나 같은 말로 설명할 수 있어요',body:cardTail('어디가 너무 길게 이어져 있어서,\n청킹이 안 돼서,\n사용자는 ~해요.',['어디','청킹','~해요'],'전화번호 열한 자리가 끊김 없이 이어져 있어서, 청킹이 안 돼서 사용자는 어디까지 읽었는지 놓쳐요.','3~4개씩 묶고, 정보가 많으면 단계로 나눠요.')}],
-  rx:{warmF:/카드|번호|숫자|자리|칸|입력|한 줄|붙|길/,warmC:/헷갈|틀리|놓치|놓쳐|놓친|어렵|오래|확인|길을|모르/,P:/청킹|청크/,p5F:/가입|항목|입력|칸|한 화면|양식|폼|필드|열 개|열개/,p5C:/포기|지치|부담|어디까지|오래|끝까지|막막|이탈|나가|안 해/,p5I:/나누|단계|묶|쪼개|줄이|구분|스텝|3~4|세 개|네 개/},
-  warm:{title:'카드 등록',say:'카드 등록하는데 번호 칸에서 자꾸 눈이 길을 잃어. 너도 그래? 어디서, 왜 그런 것 같아?',mock:fix=>cardFormRL(!!fix),fixedTitle:'이렇게 고치면 읽혀요',
-    ai:'카드 등록 화면. 카드번호 열여섯 자리가 띄어쓰기 없이 한 줄로 붙어 있어서 읽거나 확인하기 어렵다.',
-    base:[['Fact','카드번호 열여섯 자리가 끊김 없이 한 줄로 이어져 있다.'],['Principle','청킹. 긴 정보는 덩어리로 묶어야 읽기 쉽다.'],['Consequence','어디까지 입력했는지 놓치고 숫자를 틀리거나 다시 확인하느라 오래 걸린다.'],['개선안','네 자리씩 띄어서 보여 준다.']],
-    rec:'카드 등록 화면에서 눈이 길을 잃는 곳을 느낀 대로 적기',rec1:'카드 등록 화면, 청킹으로 다시 쓰기'},
-  guided:{title:'송금 화면',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:transferRL,
-    s1:{say:'송금 화면이야. 숫자를 보다가 어디까지 봤는지 놓치기 쉬운 데가 있어. 어디야? 눌러 봐!',ok:k=>k==='acct',names:{bank:'받는 은행',acct:'계좌번호',amt:'보낼 금액',send:'송금하기 버튼'},
-      no:{bank:{say:'거긴 괜찮아',ex:'은행 이름은 짧아서 한눈에 읽혀. 긴 숫자가 어디 있는지 봐.'},amt:{say:'거긴 괜찮아',ex:'금액은 숫자가 다섯 개뿐이야. 훨씬 더 길게 이어진 숫자를 찾아봐.'},send:{say:'거긴 괜찮아',ex:'버튼은 글자라서 읽기 쉬워. 숫자가 길게 이어진 곳을 찾아봐.'}},
-      okSay:'딱 거기야!',okEx:'계좌번호 열일곱 자리가 한 줄로 쭉 이어져 있어서 눈이 길을 잃어.'},
-    s2:{say:'방금 그 느낌, 이름이 뭐였더라? 골라 봐.',opts:optsOf('청킹',0),right:0,no:[null,'힉의 법칙은 고를 게 많을 때 오래 걸리는 거야. 여기선 고르는 게 아니라 긴 숫자를 읽는 게 문제야.','피츠의 법칙은 버튼이 작고 멀 때 누르기 어려운 거야. 여기선 누르기가 아니라 읽기가 문제야.','근접성은 가까운 것끼리 묶어 보는 거야. 여기선 긴 정보를 끊어 주지 않은 게 문제야.'],okSay:'맞아, 청킹!',okEx:'긴 정보를 3~4개씩 덩어리로 묶어 주는 게 청킹이야. 계좌번호는 덩어리가 없어서 읽기 어려운 거지.'},
-    s3:{say:'그래서 이 화면 쓰는 사람은 어떻게 될까?',opts:['어디까지 읽었는지 놓쳐서 숫자를 잘못 옮겨 적어요','송금하기 버튼을 못 눌러요','은행을 고르는 데 오래 걸려요'],right:0,no:[null,'버튼은 크고 잘 보여. 문제는 숫자를 읽는 쪽이야.','은행은 하나만 고르면 돼서 오래 안 걸려. 문제는 긴 숫자야.'],okSay:'그치!',okEx:'긴 숫자를 놓치면 한 자리만 틀려도 엉뚱한 계좌로 보내요. 어디가, 청킹이 안 돼서, 이런 결과. 이렇게 말하면 되는 거야.'}},
-  p5:{title:'회원가입 화면',say:'팀원이 이 화면에 이렇게 남겼어. 어디가, 왜 그런지 드러나게 고쳐서 말해 줄래?',mock:'<div class="card panel shotm">'+longFormRL()+'</div>',quote:'가입이 너무 길어요',
-    ai:'회원가입 화면. 이름부터 추천인 코드까지 입력칸 열 개가 한 화면에 이어져 있다.',
-    base:'입력칸 열 개가 한 화면에 끝없이 이어져 있어서(F) 청킹이 안 돼 어디까지 했는지 가늠이 안 돼요(P). 그래서 끝까지 쓰기 전에 포기하고 나가요(C). 이름·연락처, 계정, 주소처럼 3~4개씩 묶어 단계로 나눠요(개선안).',rec:'회원가입 화면에 남은 막연한 피드백을 구체적으로 고쳐 쓰기'}};
+  rx:{warmF:/메뉴|음료|커피|목록|줄|나열|빽빽|한 줄|많|길|분류|구분|종류|가격/,warmC:/헷갈|찾|고르|못 |놓치|놓쳐|놓친|어렵|오래|훑|한참|길을|모르|막막/,P:/청킹|청크/,p5F:/문의|항목|유형|선택|보기|나열|열 개|열개|한 줄|분류|목록|리스트/,p5C:/오래|헷갈|엉뚱|못 찾|찾|훑|부담|포기|막막|지치|고르|어렵|한참/,p5I:/묶|나누|분류|그룹|제목|구분|카테고리|섹션|덩어리/},
+  warm:{title:'카페 메뉴판',say:'카페 메뉴판 보는데 내가 마시고 싶은 걸 못 찾겠어. 너도 그래? 어디서, 왜 그런 것 같아?',mock:fix=>menuBoardRL(!!fix),fixedTitle:'이렇게 고치면 골라져요',
+    ai:'카페 메뉴판. 음료 스물두 개와 가격이 분류 없이 한 줄씩 길게 나열되어 있어서 원하는 음료를 찾기 어렵다.',
+    base:[['Fact','음료 스물두 개가 분류 없이 한 줄씩 길게 나열되어 있다.'],['Principle','청킹. 많은 정보는 덩어리로 묶어야 읽기 쉽다.'],['Consequence','원하는 음료를 찾으려고 처음부터 끝까지 훑어야 하고, 가격을 다른 줄과 헷갈린다.'],['개선안','커피, 디카페인, 라떼, 스무디와 에이드, 티로 묶어서 보여 준다.']],
+    rec:'카페 메뉴판에서 눈이 길을 잃는 곳을 느낀 대로 적기',rec1:'카페 메뉴판, 청킹으로 다시 쓰기'},
+  guided:{title:'배송 조회 화면',fixSay:'이렇게 고쳤어. 운송장 번호를 네 자리씩 띄어 놨어. 이제 어디까지 옮겨 적었는지 놓치지 않아.',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:shipRL,
+    s1:{say:'택배가 어디쯤 왔나 보려고 운송장 번호를 택배사 앱에 옮겨 적어야 해. 근데 눈이 자꾸 길을 잃어. 읽다가 길을 잃는 데가 어디야? 눌러 봐!',ok:k=>k==='track',names:{item:'상품 정보',track:'운송장 번호',steps:'배송 단계'},
+      no:{item:{say:'거긴 괜찮아',ex:'상품 이름과 옵션은 짧게 끊겨 있어서 한눈에 읽혀. 긴 숫자가 어디 있는지 봐.'},steps:{say:'거긴 괜찮아',ex:'배송 단계는 한 줄씩 나뉘어 있어서 읽기 편해. 숫자가 길게 이어진 곳을 찾아봐.'}},
+      okSay:'딱 거기야!',okEx:'운송장 번호 열여섯 자리가 한 줄로 쭉 이어져 있어서 눈이 길을 잃어.'},
+    s2:{say:'방금 그 느낌, 이름이 뭐였더라? 골라 봐.',opts:optsOf('청킹',0),right:0,no:[null,'힉의 법칙은 고를 게 많을 때 오래 걸리는 거야. 여기선 고르는 게 아니라 긴 숫자를 읽는 게 문제야.','피츠의 법칙은 버튼이 작고 멀 때 누르기 어려운 거야. 여기선 누르기가 아니라 읽기가 문제야.','근접성은 가까운 것끼리 묶어 보는 거야. 여기선 긴 정보를 끊어 주지 않은 게 문제야.'],okSay:'맞아, 청킹!',okEx:'긴 정보를 3~4개씩 덩어리로 묶어 주는 게 청킹이야. 운송장 번호는 덩어리가 없어서 읽기 어려운 거지.'},
+    s3:{say:'그래서 이 화면 쓰는 사람은 어떻게 될까?',opts:['어디까지 읽었는지 놓쳐서 번호를 잘못 옮겨 적어요','배송이 어디까지 왔는지 못 알아봐요','상품 이름을 못 읽어요'],right:0,no:[null,'배송 단계는 한 줄씩 나뉘어 있어서 잘 보여. 문제는 번호를 읽는 쪽이야.','상품 이름은 크고 또렷해. 문제는 긴 숫자야.'],okSay:'그치!',okEx:'긴 숫자를 놓치면 한 자리만 틀려도 조회가 안 되거나 엉뚱한 택배가 나와요. 어디가, 청킹이 안 돼서, 이런 결과. 이렇게 말하면 되는 거야.'}},
+  p5:{title:'문의하기 화면',say:'팀원이 이 화면에 이렇게 남겼어. 어디가, 왜 그런지 드러나게 고쳐서 말해 줄래?',mock:'<div class="card panel shotm"><figure class="menuimg"><img src="assets/inquiry-bad.webp" alt="문의하기 화면. 문의 유형 열 개가 분류 없이 한 줄로 길게 나열되어 있다" loading="lazy"></figure></div>',quote:'문의 종류를 고르려는데 한눈에 안 들어와서 하나씩 다 읽어야 해요',
+    fixMock:'<figure class="menuimg"><img src="assets/inquiry-fix.webp" alt="주문·결제, 배송·상품, 반품·환불, 계정·서비스 네 묶음으로 나뉜 문의하기 화면" loading="lazy"></figure>',
+    ai:'문의하기 화면. 문의 유형 열 개가 분류 없이 한 줄로 길게 나열되어 있다.',
+    base:'문의 유형 열 개가 분류 없이 한 줄로 길게 나열되어 있어서(F) 청킹이 안 돼 내 문제가 어디에 속하는지 한눈에 안 들어와요(P). 그래서 처음부터 끝까지 읽느라 오래 걸리고 엉뚱한 항목을 고르기도 해요(C). 주문·결제, 배송·상품, 반품·환불, 계정·서비스처럼 비슷한 것끼리 묶고 제목을 붙여요(개선안).',rec:'문의하기 화면에 남은 막연한 피드백을 구체적으로 고쳐 쓰기'}};
 LS.chunk.concepts=LS.chunk.cards;
 
 /* --- 힉의 법칙 --- */
-const helpMenuRL=fix=>RL(fix?'자주 찾는 문의 다섯 개와 더 보기만 있는 고객센터 화면':'고객센터 화면. 문의 메뉴 열네 개가 같은 크기로 빽빽하게 나열되어 있다','고객센터',
-  `<div class="rl-body"><p class="rl-q">어떤 도움이 필요하세요?</p><div class="mg">${(fix?['배송 조회','주문 취소','반품·교환','환불 문의','결제 오류']:['배송 조회','주문 취소','반품 신청','교환 신청','환불 문의','결제 오류','쿠폰 문의','적립금 안내','회원정보 변경','비밀번호 찾기','탈퇴 안내','상품 문의','이벤트 문의','기타 문의']).map(x=>`<span>${x}</span>`).join('')}${fix?'<span class="more">다른 문의 더 보기</span>':''}</div></div>`);
+const remoteRL=fix=>`<figure class="menuimg remote"><img src="assets/remote-${fix?'fix':'bad'}.png" alt="${fix?'전원, 방향 패드, 뒤로가기, 홈, 재생, 음소거, 볼륨 버튼만 남은 단순한 리모컨':'버튼 수십 개가 같은 크기로 빽빽하게 나열된 옛날 리모컨'}" loading="lazy"></figure>`;
 const planRL=(mode,L)=>{const fix=mode==='fix';const P=[['라이트','월 4,900원','광고 포함 · 1명'],['베이직','월 7,900원','광고 없음 · 1명'],['스탠다드','월 12,900원','광고 없음 · 2명'],['플러스','월 15,900원','고화질 · 2명'],['프리미엄','월 17,900원','고화질 · 4명'],['패밀리','월 21,900원','고화질 · 6명']];
   const card=p=>`<span class="pc"><b>${p[0]}</b><i>${p[2]}</i><em>${p[1]}</em></span>`;
   const list=fix?`<div class="pc rec"><span class="bd">추천</span><b>스탠다드</b><i>광고 없음 · 2명</i><em>월 12,900원</em></div><span class="lnk2">다른 요금제 보기</span>`:P.map(card).join('');
   return RL(fix?'추천 요금제 하나가 먼저 크게 보이고 나머지는 접힌 요금제 선택 화면':'요금제 선택 화면. 비슷한 요금제 카드 여섯 개가 같은 크기로 나열되어 있다','요금제 선택',
     `<div class="rl-body" style="gap:12px">`+tp(mode,L,'head','rl-q','원하는 요금제를 골라 주세요','안내 문장')+(mode==='tap'?tp(mode,L,'list','plans',list,'요금제 카드 여섯 개'):`<div class="plans">${list}</div>`)+tp(mode,L,'note','rl-note','언제든 바꿀 수 있어요','작은 안내 글자')+tp(mode,L,'cta','rl-btn','선택하기','선택하기 버튼')+`</div>`,mode==='tap'?'group':'img')};
-const interestRL=()=>RL('앱 처음 실행 화면. 관심 분야 칩 스물네 개가 한 화면에 모두 나열되어 있다','',`<div class="rl-body" style="gap:12px;padding:18px 16px"><p class="rl-q" style="font-size:16px">관심 있는 분야를 모두 골라 주세요</p><div class="chp">${['음악','영화','독서','운동','요리','여행','사진','게임','패션','뷰티','재테크','반려동물','식물','카페','맛집','드라마','웹툰','공부','코딩','디자인','캠핑','등산','전시','봉사'].map(x=>`<span>${x}</span>`).join('')}</div><div class="rl-btn">시작하기</div></div>`);
 const menuChipsRL=fix=>RL(fix?'추천 세 개와 더 보기만 있는 카테고리':'카테고리 열두 개가 한 줄 가득 나열된 화면','',`<div class="rl-body" style="padding:12px 14px;gap:8px"><span class="rl-lb">카테고리</span><div class="chp">${(fix?['전체','인기','신상','더 보기']:['전체','인기','신상','여성','남성','아동','가방','신발','주얼리','홈','뷰티','세일']).map(x=>`<span>${x}</span>`).join('')}</div></div>`);
 LS.hick={v2:true,desc:'고를 게 많으면 정하는 데 오래 걸려요.',cnames:'힉의 법칙을 카드 3장으로',introP:'따라가기 → 내 말로 쓰기 → 고쳐 말하기',pname:'힉의 법칙',
   cards:[
     {tag:'이름과 뜻',t:'힉의 법칙',one:'고를 수 있는 게 많을수록 정하는 데 오래 걸려요',body:()=>`<div class="fig"><svg width="230" height="60" viewBox="0 0 230 60" aria-hidden="true"><g fill="#00A14D"><rect x="14" y="20" width="18" height="18" rx="4"/><rect x="40" y="20" width="18" height="18" rx="4"/><rect x="66" y="20" width="18" height="18" rx="4"/></g><g fill="#9BD3B3">${[0,1,2,3,4,5].map(i=>`<rect x="${112+i*18}" y="12" width="14" height="14" rx="3"/><rect x="${112+i*18}" y="34" width="14" height="14" rx="3"/>`).join('')}</g></svg></div><p class="cap">고를 게 3개일 때보다 12개일 때 훨씬 오래 고민해요.</p>${cardRule('선택지가 <b>적으면</b> 빠르게','선택지가 <b>많으면</b> 오래 걸려요')}`},
     {tag:'실제 사례',t:'카테고리 메뉴',one:'보여 주는 개수에 따라 고르는 속도가 달라져요',body:()=>`<div class="cmp2 col"><div><div class="t no">헷갈려요</div>${menuChipsRL(false)}</div><div><div class="t ok">한눈에 보여요</div>${menuChipsRL(true)}</div></div><p class="cap">열두 개가 한꺼번에 나오면 어디서부터 봐야 할지 몰라요. 자주 쓰는 몇 개만 먼저 보여 주고 나머지는 접으면 빨리 골라요.</p>`},
     {tag:'이렇게 말해요',t:'이름을 넣어서 말해 봐요',soft:true,one:'이 틀에 넣으면 누구나 같은 말로 설명할 수 있어요',body:cardTail('어디에 선택지가 너무 많아서,\n힉의 법칙 때문에,\n사용자는 ~해요.',['어디','힉의 법칙','~해요'],'카테고리 열두 개가 모두 같은 크기로 나열돼서, 힉의 법칙 때문에 사용자는 어디를 눌러야 할지 오래 고민해요.','추천 하나를 먼저 보여 주고 나머지는 접어요.')}],
-  rx:{warmF:/메뉴|항목|버튼|문의|목록|열네|많|나열|화면|칸/,warmC:/고르|헷갈|오래|망설|모르|어렵|고민|못 찾|나가/,P:/힉/,p5F:/칩|관심|선택|항목|스물|많|화면|분야/,p5C:/부담|오래|망설|고르다|지쳐|포기|나가|시작도|막막|고민/,p5I:/줄이|접|더 보기|추천|먼저|나누|단계|여섯|몇 개/},
-  warm:{title:'고객센터',say:'고객센터 들어왔는데 어디를 눌러야 할지 모르겠어. 너도 그래? 어디서, 왜 그런 것 같아?',mock:fix=>helpMenuRL(!!fix),fixedTitle:'이렇게 고치면 빨리 골라요',
-    ai:'고객센터 화면. 문의 메뉴 열네 개가 같은 크기로 빽빽하게 나열되어 있어서 고르는 데 오래 걸린다.',
-    base:[['Fact','문의 메뉴 열네 개가 같은 크기로 한 화면에 나열돼 있다.'],['Principle','힉의 법칙. 선택지가 많을수록 고르는 데 오래 걸린다.'],['Consequence','어떤 걸 눌러야 하는지 몰라 오래 망설이거나 그냥 나간다.'],['개선안','자주 찾는 문의 몇 개만 보여 주고 나머지는 더 보기로 접는다.']],
-    rec:'고객센터 화면에서 어디를 눌러야 할지 헷갈리는 곳을 느낀 대로 적기',rec1:'고객센터 화면, 힉의 법칙으로 다시 쓰기'},
-  guided:{title:'요금제 선택',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:planRL,
-    s1:{say:'요금제 고르는 화면이야. 사람들이 고르다가 오래 걸리게 만드는 데가 있어. 어디야? 눌러 봐!',ok:k=>k==='list',names:{head:'안내 문장',list:'요금제 카드 여섯 개',note:'작은 안내 글자',cta:'선택하기 버튼'},
+  rx:{warmF:/리모컨|버튼|메뉴|항목|목록|수십|많|나열|빽빽|개/,warmC:/고르|헷갈|오래|망설|모르|어렵|고민|못 찾|찾|엉뚱|나가/,P:/힉/,p5F:/결제|수단|항목|목록|나열|일곱|같은|똑같|비슷|카드|계좌|선택/,p5C:/오래|망설|고민|헷갈|한참|포기|나가|부담|고르|모르|막막/,p5I:/줄이|접|더 보기|최근|먼저|자주|추천|맨 위|몇 개|상단/},
+  warm:{title:'리모컨',say:'이 리모컨으로 TV를 켜려는데 어떤 버튼을 눌러야 할지 모르겠어. 너도 그래? 어디서, 왜 그런 것 같아?',mock:fix=>remoteRL(!!fix),fixedTitle:'이렇게 고치면 빨리 골라요',
+    ai:'옛날 리모컨. 수십 개의 버튼이 비슷한 크기로 빽빽하게 나열되어 있어서 원하는 버튼을 찾는 데 오래 걸린다.',
+    base:[['Fact','리모컨에 수십 개의 버튼이 비슷한 크기로 빽빽하게 나열돼 있다.'],['Principle','힉의 법칙. 선택지가 많을수록 고르는 데 오래 걸린다.'],['Consequence','원하는 버튼을 찾느라 오래 걸리고 엉뚱한 버튼을 누르기도 한다.'],['개선안','기존 리모컨처럼 수십 개의 버튼을 노출하지 않고, 자주 사용하는 기능 위주로 구성해서 사용자가 빠르게 선택할 수 있도록 설계한다.']],
+    rec:'리모컨에서 어떤 버튼을 눌러야 할지 헷갈리는 곳을 느낀 대로 적기',rec1:'리모컨, 힉의 법칙으로 다시 쓰기'},
+  guided:{title:'요금제 선택',fixSay:'이렇게 고쳤어. 추천 요금제를 먼저 크게 보여 줬어. 고를 때 덜 고민하게 돼.',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:planRL,
+    s1:{say:'요금제를 고르려는데 뭘 골라야 할지 한참 고민돼. 어디서 제일 막히는 것 같아? 눌러 봐!',ok:k=>k==='list',names:{head:'안내 문장',list:'요금제 카드 여섯 개',note:'작은 안내 글자',cta:'선택하기 버튼'},
       no:{head:{say:'거긴 괜찮아',ex:'문장은 읽기 쉬워. 오래 걸리는 건 뭘 골라야 하는지야.'},note:{say:'거긴 괜찮아',ex:'작은 안내 글자는 고르는 데 영향이 없어. 고를 게 모여 있는 곳을 찾아봐.'},cta:{say:'거긴 괜찮아',ex:'버튼은 하나뿐이야. 선택지가 여러 개인 곳을 찾아봐.'}},
       okSay:'딱 거기야!',okEx:'비슷비슷한 요금제 여섯 개가 한꺼번에 나와 있어서, 뭐가 나한테 맞는지 비교하다가 오래 걸려.'},
     s2:{say:'방금 그 느낌, 이름이 뭐였더라? 골라 봐.',opts:optsOf('힉의 법칙',0),right:0,no:[null,'청킹은 긴 정보를 묶는 거야. 여기선 정보가 긴 게 아니라 고를 게 많은 게 문제야.','피츠의 법칙은 버튼이 작고 멀 때 누르기 어려운 거야. 여기선 누르기가 아니라 고르기가 문제야.','근접성은 가까운 것끼리 묶어 보는 거야. 여기선 선택지가 너무 많은 게 문제야.'],okSay:'맞아, 힉의 법칙!',okEx:'선택지가 많을수록 정하는 데 시간이 오래 걸리는 게 힉의 법칙이야.'},
     s3:{say:'그래서 이 화면 쓰는 사람은 어떻게 될까?',opts:['뭘 골라야 할지 몰라서 오래 고민하다가 그냥 나가요','선택하기 버튼을 못 눌러요','요금제 이름을 읽지 못해요'],right:0,no:[null,'버튼은 크고 잘 보여. 문제는 고르는 쪽이야.','이름은 잘 읽혀. 문제는 개수가 많아서 비교하기 어려운 거야.'],okSay:'그치!',okEx:'고르기 어려우면 사람들은 결정을 미루거나 떠나요. 어디가, 힉의 법칙 때문에, 이런 결과. 이렇게 말하면 되는 거야.'}},
-  p5:{title:'관심사 선택 화면',say:'팀원이 이 화면에 이렇게 남겼어. 어디가, 왜 그런지 드러나게 고쳐서 말해 줄래?',mock:'<div class="card panel shotm">'+interestRL()+'</div>',quote:'시작하기가 부담스러워요',
-    ai:'앱 처음 실행 화면. 관심 분야 칩 스물네 개가 한 화면에 모두 나열돼 있다.',
-    base:'관심 분야 스물네 개를 한 화면에서 모두 고르게 해서(F) 힉의 법칙 때문에 고르는 데 오래 걸려요(P). 그래서 시작도 하기 전에 부담을 느끼고 나가요(C). 인기 여섯 개만 먼저 보여 주고 나머지는 더 보기로 접어요(개선안).',rec:'관심사 선택 화면에 남은 막연한 피드백을 구체적으로 고쳐 쓰기'}};
+  p5:{title:'결제 수단 선택 화면',say:'팀원이 이 화면에 이렇게 남겼어. 어디가, 왜 그런지 드러나게 고쳐서 말해 줄래?',mock:'<div class="card panel shotm"><figure class="menuimg"><img src="assets/payment-bad.webp" alt="결제 수단 선택 화면. 신용·체크카드, 계좌이체, 간편결제, 휴대폰 결제, 상품권, 포인트, 기타 결제 수단 일곱 개가 같은 크기와 모양으로 똑같이 나열되어 있다" loading="lazy"></figure></div>',quote:'결제 수단을 고르려는데 다 비슷해 보여서 뭘 눌러야 할지 한참 고민돼요',
+    fixMock:'<figure class="menuimg"><img src="assets/payment-fix.webp" alt="최근 사용한 신용·체크카드가 맨 위에 먼저 선택되어 있고, 계좌이체, 간편결제, 휴대폰 결제 세 개만 보이며 나머지는 더 많은 결제 수단 보기로 접힌 결제 수단 선택 화면" loading="lazy"></figure>',
+    ai:'결제 수단 선택 화면. 신용·체크카드, 계좌이체, 간편결제, 휴대폰 결제, 상품권, 포인트, 기타 결제 수단 일곱 개가 같은 크기와 모양으로 똑같이 나열되어 있고, 자주 쓰는 수단 표시가 없다.',
+    base:'결제 수단 일곱 개가 같은 크기와 모양으로 똑같이 나열돼 있어서(F) 힉의 법칙 때문에 어떤 걸 눌러야 할지 고르는 데 오래 걸려요(P). 그래서 결제하다 망설이고 헷갈려서 결제를 포기하고 나가요(C). 최근 사용한 수단을 맨 위에 먼저 보여 주고, 자주 쓰는 몇 개만 남기고 나머지는 더 보기로 접어요(개선안).',rec:'결제 수단 선택 화면에 남은 막연한 피드백을 구체적으로 고쳐 쓰기'}};
 LS.hick.concepts=LS.hick.cards;
 
 /* --- 피츠의 법칙 --- */
-const couponListRL=fix=>RL(fix?'쿠폰 받기 버튼이 크고 삭제 아이콘이 멀리 있는 쿠폰함':'쿠폰함 화면. 쿠폰 받기 버튼이 아주 작고 삭제 아이콘이 바로 옆에 붙어 있다','쿠폰함',
-  `<div class="rl-body" style="gap:12px">${[['첫 주문 3,000원 할인','5월 31일까지'],['배달비 무료','6월 15일까지']].map(c=>`<div class="cpn"><div class="ct"><b>${c[0]}</b><span>${c[1]}</span></div>${fix?`<span class="cb big">쿠폰 받기</span><span class="cx far">✕</span>`:`<span class="cb tiny">받기</span><span class="cx tiny">✕</span>`}</div>`).join('')}</div>`);
-const adRL=(mode,L)=>{const fix=mode==='fix';return RL(fix?'닫기 버튼이 크고 아래에 닫기 버튼도 있는 광고 팝업':'광고 팝업. 닫기 X 버튼이 아주 작고 팝업 모서리에 붙어 있다','',
-  tp(mode,L,'bg','adbg',`<span class="adrow"></span><span class="adrow s"></span><span class="adrow"></span>`,'바깥 배경')
-  +`<div class="adpop">`+tp(mode,L,'x',fix?'adx big':'adx','✕','닫기 버튼')+tp(mode,L,'img','adimg','<b>첫 주문 50% 할인</b><span>지금 바로 받아 가세요</span>','광고 이미지')+tp(mode,L,'later','adlater','오늘 하루 보지 않기','오늘 하루 보지 않기')+(fix?`<div class="rl-btn" style="margin-top:6px;height:38px">닫기</div>`:'')+`</div>`,mode==='tap'?'group':'img')};
-const SVG_SAVE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>';
-const SVG_TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg>';
-const memoRL=()=>RL('메모 화면. 위쪽 바 오른쪽에 저장 아이콘과 삭제 아이콘이 아주 작고 바로 붙어 있다','',
-  `<div class="memobar"><span class="mb">‹</span><b>회의 메모</b><span class="mi">${SVG_SAVE}</span><span class="mi">${SVG_TRASH}</span></div><div class="rl-body" style="gap:8px;padding:14px 16px"><span class="ln"></span><span class="ln" style="width:80%"></span><span class="ln" style="width:92%"></span><span class="ln" style="width:60%"></span></div>`);
+const carRL=fix=>`<figure class="menuimg wide"><img src="assets/car-${fix?'fix':'bad'}.webp" alt="${fix?'음량 조절이 큰 회전식 다이얼로 되어 있는 자동차 센터 디스플레이':'음량 조절이 화면 옆의 가늘고 좁은 터치 영역으로 되어 있는 자동차 센터 디스플레이'}" loading="lazy"></figure>`;
+const adRL=(mode,L)=>{const fix=mode==='fix',HS=[['x','닫기 버튼','left:86%;top:3.5%;width:8%;height:6.5%'],['head','할인 문구','left:9%;top:11.5%;width:82%;height:22%'],['img','램프 사진','left:6%;top:36%;width:88%;height:42%'],['cta','쿠폰 받기 버튼','left:11.5%;top:81.5%;width:76.5%;height:10.5%']];
+  return RL(fix?'닫기 X 버튼이 크게 키워진 첫 구매 할인 광고 팝업':'첫 구매 할인 광고 팝업. 닫기 X 버튼이 아주 작고 팝업 모서리에 붙어 있다','',
+  `<figure class="shipimg ad"><img src="assets/ad-${fix?'fix':'bad'}.webp" alt="" loading="lazy">${mode==='tap'?HS.map(h=>tp(mode,L,h[0],'hs','',h[1],h[2])).join(''):''}</figure>`,mode==='tap'?'group':'img')};
 const nextBtnRL=fix=>RL(fix?'다음 버튼이 아래에 크게 있는 화면':'다음 버튼이 위쪽 구석에 작은 글자로 있는 화면','',fix
   ?`<div class="rl-body nb"><span class="ln" style="width:70%;margin-top:6px"></span><span class="ln" style="width:50%;margin-top:8px"></span><span class="bb">다음</span></div>`:`<div class="rl-body nb"><span class="ln" style="width:70%;margin-top:6px"></span><span class="ln" style="width:50%;margin-top:8px"></span><span class="lk">다음</span></div>`);
 LS.fitts={v2:true,desc:'작고 멀수록 누르기 어려워요.',cnames:'피츠의 법칙을 카드 3장으로',introP:'따라가기 → 내 말로 쓰기 → 고쳐 말하기',pname:'피츠의 법칙',
@@ -1789,20 +1871,21 @@ LS.fitts={v2:true,desc:'작고 멀수록 누르기 어려워요.',cnames:'피츠
     {tag:'이름과 뜻',t:'피츠의 법칙',one:'누를 대상이 작고 멀수록 누르기 어려워요',body:()=>`<div class="fig"><svg width="250" height="60" viewBox="0 0 250 60" aria-hidden="true"><g fill="#00A14D"><circle cx="78" cy="30" r="17"/></g><g fill="#9BD3B3"><circle cx="212" cy="30" r="4.5"/></g><g fill="#333"><path d="M18 22l16 6-6 2-2 6z"/><path d="M142 22l16 6-6 2-2 6z"/></g></svg></div><p class="cap">크고 가까운 버튼은 쉽게, 작고 먼 버튼은 어렵게 눌려요.</p>${cardRule('<b>크게</b> 만들어요','<b>가까이</b> 둬요')}`},
     {tag:'실제 사례',t:'다음 버튼',one:'버튼의 크기와 자리에 따라 누르기 쉬운 정도가 달라져요',body:()=>`<div class="cmp2"><div><div class="t no">어려워요</div>${nextBtnRL(false)}</div><div><div class="t ok">쉬워요</div>${nextBtnRL(true)}</div></div><p class="cap">작은 글자가 위쪽 구석에 있으면 엄지로 누르기 어려워요. 아래쪽에 크게 놓으면 한 번에 눌려요.</p>`},
     {tag:'이렇게 말해요',t:'이름을 넣어서 말해 봐요',soft:true,one:'이 틀에 넣으면 누구나 같은 말로 설명할 수 있어요',body:cardTail('어디가 너무 작거나 멀어서,\n피츠의 법칙 때문에,\n사용자는 ~해요.',['어디','피츠의 법칙','~해요'],'다음 버튼이 위쪽 구석에 작게 있어서, 피츠의 법칙 때문에 사용자는 누르려다 빗나가요.','자주 누르는 버튼은 크게, 엄지가 닿는 아래쪽에, 위험한 버튼과는 떨어뜨려요.')}],
-  rx:{warmF:/버튼|받기|삭제|아이콘|작|붙|옆|쿠폰/,warmC:/잘못|실수|엉뚱|누르|어렵|잃|지워|헷갈/,P:/피츠/,p5F:/아이콘|버튼|저장|삭제|작|붙|간격|옆|구석/,p5C:/잘못|실수|엉뚱|잃|지워|날아|누르|어렵|짜증/,p5I:/키우|크게|벌리|띄우|떨어|간격|멀리|아래|넓히/},
-  warm:{title:'쿠폰함',say:'쿠폰 받으려는데 자꾸 엉뚱한 걸 눌러. 너도 그래? 어디서, 왜 그런 것 같아?',mock:fix=>couponListRL(!!fix),fixedTitle:'이렇게 고치면 잘 눌려요',
-    ai:'쿠폰함 화면. 쿠폰 받기 버튼이 아주 작고, 삭제 아이콘이 바로 옆에 붙어 있다.',
-    base:[['Fact','받기 버튼이 아주 작고 삭제 아이콘과 붙어 있다.'],['Principle','피츠의 법칙. 목표가 작고 가까이 붙으면 정확히 누르기 어렵다.'],['Consequence','받기를 누르려다 삭제를 눌러 쿠폰을 잃는다.'],['개선안','받기 버튼을 키우고 삭제 아이콘은 멀리 떨어뜨린다.']],
-    rec:'쿠폰함 화면에서 엉뚱한 걸 누르게 되는 곳을 느낀 대로 적기',rec1:'쿠폰함 화면, 피츠의 법칙으로 다시 쓰기'},
-  guided:{title:'광고 팝업',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:adRL,
-    s1:{say:'앱 켜자마자 광고 팝업이 떴어. 손가락으로 누르기 제일 어려운 데가 있어. 어디야? 눌러 봐!',ok:k=>k==='x',names:{x:'닫기(X) 버튼',img:'광고 이미지',later:'오늘 하루 보지 않기',bg:'바깥 배경'},
-      no:{img:{say:'거긴 괜찮아',ex:'이미지는 커서 누르기 쉬워. 아주 작은 걸 찾아봐.'},later:{say:'거긴 괜찮아',ex:'글자 링크는 충분히 넓게 눌려. 훨씬 작은 걸 찾아봐.'},bg:{say:'거긴 괜찮아',ex:'배경은 넓어서 누르기 쉬워. 작고 구석에 있는 걸 찾아봐.'}},
+  rx:{warmF:/음량|볼륨|터치|영역|좁|작|버튼|다이얼|슬라이더|화면|조절/,warmC:/어렵|못 맞|정확|여러 번|다시|잘못|실수|짜증|시선|위험|헷갈|엉뚱/,P:/피츠/,p5F:/재생|일시정지|정지|버튼|아이콘|작|컨트롤|이전|다음|플레이어|음악/,p5C:/잘못|실수|엉뚱|빗나|여러 번|다시|누르|어렵|짜증|놓/,p5I:/키우|크게|넓히|벌리|영역|크기|원|강조|확대/},
+  warm:{title:'자동차 화면',say:'운전 중에 차 화면으로 음량을 맞추려는데, 원하는 만큼 맞추기가 너무 어려워. 너도 그래? 어디서, 왜 그런 것 같아?',mock:fix=>carRL(!!fix),fixedTitle:'이렇게 고치면 잘 맞춰져요',
+    ai:'자동차 센터 디스플레이. 음량 조절이 화면 옆의 가늘고 좁은 터치 영역으로 되어 있어서, 손가락으로 원하는 만큼 정확히 맞추기 어렵다.',
+    base:[['Fact','음량 조절이 폭이 좁은 터치 영역으로 되어 있다.'],['Principle','피츠의 법칙. 조작할 대상이 작고 좁을수록 정확히 누르기 어렵다.'],['Consequence','원하는 음량에 한 번에 맞추지 못하고 여러 번 다시 만지게 된다. 운전 중엔 시선도 뺏긴다.'],['개선안','조작 대상의 크기를 확보해서, 큰 회전식 다이얼처럼 더 쉽고 정확하게 음량을 조절할 수 있게 한다.']],
+    rec:'자동차 화면에서 음량을 맞추기 어려운 곳을 느낀 대로 적기',rec1:'자동차 화면, 피츠의 법칙으로 다시 쓰기'},
+  guided:{title:'광고 팝업',fixSay:'이렇게 고쳤어. 닫기(X) 버튼을 동그랗고 크게 키웠어. 이제 엄지로 눌러도 안 빗나가.',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:adRL,
+    s1:{say:'앱 켜자마자 이런 광고 팝업이 떴어. 얼른 닫고 싶은데 손가락이 자꾸 빗나가. 어디가 제일 누르기 힘들어? 눌러 봐!',ok:k=>k==='x',names:{x:'닫기(X) 버튼',head:'할인 문구',img:'램프 사진',cta:'쿠폰 받기 버튼'},
+      no:{head:{say:'거긴 괜찮아',ex:'글자는 크고 또렷해서 읽기 쉬워. 아주 작은 걸 찾아봐.'},img:{say:'거긴 괜찮아',ex:'큰 사진이라 누르기 쉬워. 훨씬 작은 걸 찾아봐.'},cta:{say:'거긴 괜찮아',ex:'쿠폰 받기 버튼은 크고 넓어서 누르기 쉬워. 아주 작고 구석에 있는 걸 찾아봐.'}},
       okSay:'딱 거기야!',okEx:'X 버튼이 아주 작고 구석에 있어서, 엄지로 정확히 누르기가 어려워.'},
     s2:{say:'방금 그 느낌, 이름이 뭐였더라? 골라 봐.',opts:optsOf('피츠의 법칙',0),right:0,no:[null,'청킹은 긴 정보를 묶는 거야. 여기선 누르는 대상의 크기가 문제야.','힉의 법칙은 선택지가 많을 때 오래 걸리는 거야. 여기선 개수가 아니라 크기와 거리가 문제야.','근접성은 가까운 것끼리 묶어 보는 거야. 여기선 누르기 어려운 크기가 문제야.'],okSay:'맞아, 피츠의 법칙!',okEx:'목표가 작고 멀수록 누르기 어려운 게 피츠의 법칙이야.'},
-    s3:{say:'그래서 이 화면 쓰는 사람은 어떻게 될까?',opts:['닫으려다 빗나가서 광고를 눌러 버려요','광고 글자를 읽지 못해요','어느 버튼을 눌러야 할지 오래 고민해요'],right:0,no:[null,'글자는 잘 읽혀. 문제는 닫기 버튼 누르기야.','버튼은 하나뿐이라 고민할 건 없어. 문제는 작아서 못 누르는 거야.'],okSay:'그치!',okEx:'작은 X를 급하게 누르면 빗나가서 광고가 열려요. 어디가, 피츠의 법칙 때문에, 이런 결과. 이렇게 말하면 되는 거야.'}},
-  p5:{title:'메모 화면',say:'팀원이 이 화면에 이렇게 남겼어. 어디가, 왜 그런지 드러나게 고쳐서 말해 줄래?',mock:'<div class="card panel shotm">'+memoRL()+'</div>',quote:'버튼이 자꾸 잘못 눌려요',
-    ai:'메모 화면. 위쪽 바에 저장 아이콘과 삭제 아이콘이 아주 작고 바로 붙어 있다.',
-    base:'저장 아이콘과 삭제 아이콘이 아주 작고 바로 붙어 있어서(F) 피츠의 법칙 때문에 정확히 누르기 어려워요(P). 그래서 저장하려다 삭제를 눌러 메모를 잃어요(C). 아이콘을 키우고 간격을 벌리고 삭제는 따로 떨어뜨려요(개선안).',rec:'메모 화면에 남은 막연한 피드백을 구체적으로 고쳐 쓰기'}};
+    s3:{say:'그래서 이 화면 쓰는 사람은 어떻게 될까?',opts:['작은 X를 한 번에 못 눌러서 여러 번 다시 눌러야 해요','광고 글자를 읽지 못해요','어느 버튼을 눌러야 할지 오래 고민해요'],right:0,no:[null,'글자는 잘 읽혀. 문제는 닫기 버튼 누르기야.','닫기 버튼이 어디 있는지는 다 보여. 고민이 아니라 작아서 못 누르는 게 문제야.'],okSay:'그치!',okEx:'작은 X는 한 번에 못 누르고 자꾸 빗나가서, 닫으려고 여러 번 다시 눌러야 해요. 어디가, 피츠의 법칙 때문에, 이런 결과. 이렇게 말하면 되는 거야.'}},
+  p5:{title:'음악 재생 화면',say:'팀원이 이 화면에 이렇게 남겼어. 어디가, 왜 그런지 드러나게 고쳐서 말해 줄래?',mock:'<div class="card panel shotm"><figure class="menuimg tall"><img src="assets/music-bad.webp" alt="음악 재생 화면. 이전 곡, 일시정지, 다음 곡 버튼이 아주 작은 아이콘이고, 특히 가운데 일시정지 아이콘이 가장 작다" loading="lazy"></figure></div>',quote:'일시정지를 누르려는데 버튼이 너무 작아서 자꾸 빗나가요',
+    fixMock:'<figure class="menuimg tall"><img src="assets/music-fix.webp" alt="일시정지 버튼이 크고 하얀 원으로 커졌고, 이전 곡과 다음 곡 버튼도 커진 음악 재생 화면" loading="lazy"></figure>',
+    ai:'음악 재생 화면. 이전 곡, 일시정지, 다음 곡 같은 재생 버튼이 아주 작은 아이콘이고, 특히 가장 자주 누르는 가운데 일시정지 아이콘이 제일 작다.',
+    base:'재생 버튼이 아주 작은 아이콘이고, 가장 자주 누르는 일시정지 버튼이 제일 작아서(F) 피츠의 법칙 때문에 정확히 누르기 어려워요(P). 그래서 자꾸 빗나가서 여러 번 다시 누르거나 엉뚱한 버튼을 눌러요(C). 일시정지 버튼을 크게 키우고 이전 곡과 다음 곡 버튼도 키워서 누를 영역을 넓혀요(개선안).',rec:'음악 재생 화면에 남은 막연한 피드백을 구체적으로 고쳐 쓰기'}};
 LS.fitts.concepts=LS.fitts.cards;
 
 /* ===== 한 개념씩 쪼갠 학습: 기표 · 행위 유도성 · 멘탈 모델 · 컨셉추얼 모델 · 전경-배경 · 대칭 · 공통 운명 ===== */
@@ -1842,8 +1925,8 @@ LS.sign={v2:true,desc:'눌러도 되는지, 모양이 알려 줘야 해요.',cna
     ai:'항공권 예약 화면. "승객 추가"와 "다음"이 모두 배경과 테두리 없는 회색 글자로만 놓여 있어서 눌러도 되는 버튼인지 알 수 없다.',
     base:[['Fact','“다음”이 일반 글자처럼 생겨서 버튼인지 알 수 없다.'],['Principle','기표. 눌러도 된다는 단서(버튼 모양)가 없다.'],['Consequence','어디를 눌러야 하는지 몰라 화면을 이리저리 눌러 보거나 예약을 포기한다.'],['개선안','채운 배경과 테두리로 버튼처럼 보이게 한다.']],
     rec:'항공권 예약 화면에서 멈칫하게 되는 곳을 느낀 대로 적기',rec1:'항공권 예약 화면, 기표로 다시 쓰기'},
-  guided:{title:'로그인 화면',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:loginRL,fixedTitle:'이렇게 고치면 눌러 보여요',
-    s1:{say:'로그인 화면이야. 눌러도 되는지 한눈에 안 보이는 데가 있어. 어디야? 눌러 봐!',ok:k=>k==='forgot',names:{field:'입력칸',login:'로그인 버튼',join:'회원가입 버튼',forgot:'비밀번호 찾기 글자'},
+  guided:{title:'로그인 화면',fixSay:'이렇게 고쳤어. 비밀번호 찾기를 초록 밑줄 링크로 바꿨어. 이제 눌러 보여.',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:loginRL,fixedTitle:'이렇게 고치면 눌러 보여요',
+    s1:{say:'로그인하려는데 어디를 눌러도 되는지 잘 모르겠어. 눈에 안 띄는 데가 어디야? 눌러 봐!',ok:k=>k==='forgot',names:{field:'입력칸',login:'로그인 버튼',join:'회원가입 버튼',forgot:'비밀번호 찾기 글자'},
       no:{field:NO_OK('입력칸은 테두리가 있어서 글자를 쓰는 곳이라는 게 보여. 글자뿐인 걸 찾아봐.'),login:NO_OK('채운 버튼이라 눌러도 된다는 게 바로 보여. 모양이 없는 쪽을 찾아봐.'),join:NO_OK('테두리 버튼이라 눌러도 되는 게 보여. 모양이 없는 쪽을 찾아봐.')},
       okSay:'딱 거기야!',okEx:'비밀번호 찾기는 배경도 테두리도 없는 글자뿐이라서, 눌러도 되는지 알 수 없어.'},
     s2:mkS2('기표',1,[['행위 유도성','행위 유도성은 어떤 행동이 가능한지 그 가능성 자체야. 여기선 “눌러도 돼”를 알려 주는 모양이 없는 게 문제야.'],['멘탈 모델','멘탈 모델은 사용자가 머릿속에 그리는 예상이야. 여기선 예상이 아니라 눈에 보이는 단서가 문제야.'],['근접성','근접성은 가까운 것끼리 묶어 보는 거야. 여기선 간격이 아니라 모양이 문제야.']],'눌러도 된다고 알려 주는 눈에 보이는 단서를 기표라고 해. 글자뿐이면 단서가 없는 거지.'),
@@ -1878,8 +1961,8 @@ LS.aff={v2:true,desc:'할 수 있는 행동이 보여야 하고, 못 하는 건 
     ai:'메시지 목록. 대화를 왼쪽으로 밀면 삭제할 수 있는데 화면에 이를 알려 주는 표시가 없어서 삭제 방법을 알 수 없다.',
     base:[['Fact','왼쪽으로 밀면 삭제되는 기능이 있는데 화면에 아무 단서가 없다.'],['Principle','행위 유도성. 할 수 있는 행동이 있어도 드러나지 않으면 사용자는 그 행동을 하지 못한다.'],['Consequence','삭제 방법을 못 찾아 헤매거나 대화를 지우는 걸 포기한다.'],['개선안','대화가 살짝 밀려 삭제 버튼이 보이게 하거나 처음 한 번 안내한다.']],
     rec:'메시지 목록에서 삭제 방법을 찾기 어려운 곳을 느낀 대로 적기',rec1:'메시지 목록, 행위 유도성으로 다시 쓰기'},
-  guided:{title:'쇼핑 추천 화면',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:shopRL,fixedTitle:'이렇게 고치면 넘겨 보게 돼요',
-    s1:{say:'쇼핑 앱 추천 화면이야. 할 수 있는 행동이 있는데 사람들이 알아채기 어려운 데가 있어. 어디야? 눌러 봐!',ok:k=>k==='cards',names:{banner:'할인 배너',title:'이번 주 추천 글자',cards:'추천 카드 목록',more:'전체 보기 글자'},
+  guided:{title:'쇼핑 추천 화면',fixSay:'이렇게 고쳤어. 마지막 카드가 반쯤 걸쳐 보이게 했어. 더 있다는 게 보이니까 넘겨 보게 돼.',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:shopRL,fixedTitle:'이렇게 고치면 넘겨 보게 돼요',
+    s1:{say:'쇼핑 앱 추천 화면인데, 옆으로 넘길 수 있는 줄 전혀 몰랐어. 어디가 그렇게 느껴져? 눌러 봐!',ok:k=>k==='cards',names:{banner:'할인 배너',title:'이번 주 추천 글자',cards:'추천 카드 목록',more:'전체 보기 글자'},
       no:{banner:NO_OK('배너는 눈에 잘 띄고 누를 수 있다는 게 보여. 숨은 행동이 있는 곳을 찾아봐.'),title:NO_OK('제목 글자는 읽으면 끝이야. 옆으로 밀거나 눌러서 할 일이 있는 곳을 찾아봐.'),more:NO_OK('“전체 보기 ›”는 화살표가 있어서 누르는 거라는 게 보여.')},
       okSay:'딱 거기야!',okEx:'카드 세 장이 딱 맞게 끝나서, 옆으로 밀 수 있다는 걸 알아채기 어려워. 뒤에 더 있는지도 모르고 지나쳐.'},
     s2:mkS2('행위 유도성',0,[['기표','기표는 “눌러도 돼”를 알려 주는 모양 자체야. 여기선 옆으로 밀 수 있다는 가능성이 드러나지 않는 게 문제라서 행위 유도성으로 말해.'],['멘탈 모델','멘탈 모델은 사용자의 머릿속 예상이야. 여기선 화면이 가능한 행동을 보여 주는지가 문제야.'],['공통 운명','공통 운명은 같이 움직이는 것끼리 묶어 보는 거야. 여기선 움직임 얘기가 아니야.']],'할 수 있는 행동(옆으로 밀기)이 있는데 드러나지 않는 게 행위 유도성의 문제야.'),
@@ -1959,8 +2042,8 @@ LS.mm={v2:true,desc:'사용자가 머릿속에 그리는 예상이에요.',cname
     ai:'자동차 시트 조절 버튼 두 가지. A(왼쪽)는 비슷한 네모 버튼에 작은 의자 아이콘만 그려져 있어서, 어느 버튼이 등받이·높이·앞뒤를 움직이는지 아이콘을 읽어야 안다. B(오른쪽)는 버튼 자체가 등받이·방석 모양이라 움직이고 싶은 부분을 잡고 그 방향으로 밀면 된다. 사람은 “등받이를 뒤로 젖힌다”처럼 시트 모양 그대로 생각하므로 B가 그 예상과 맞고 A는 어긋난다. A가 불편한 쪽이다.',
     base:[['Fact','A는 비슷한 네모 버튼에 작은 의자 아이콘만 있어서, 시트의 어느 부분이 움직일지 아이콘을 읽어야 안다.'],['Principle','멘탈 모델. 사람은 “등받이를 뒤로”처럼 시트 모양 그대로 생각하는데, A의 버튼 모양은 그 예상과 다르다. B는 버튼이 시트 모양이라 예상과 맞는다.'],['Consequence','A에서는 버튼을 들여다보며 해석해야 해서 오래 걸리고, 엉뚱한 부분을 움직이기도 한다.'],['개선안','B처럼 버튼을 시트 모양으로 만들어, 움직이고 싶은 부분을 잡고 그 방향으로 밀게 한다.']],
     rec:'자동차 시트 조절 버튼에서 불편한 곳을 느낀 대로 적기',rec1:'자동차 시트 조절 버튼, 멘탈 모델로 다시 쓰기'},
-  guided:{title:'드라이브 화면',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:driveRL,fixedTitle:'이렇게 고치면 예상과 맞아요',
-    s1:{say:'드라이브 화면이야. 이름만 봐서는 하는 일을 정반대로 짐작할 수 있는 버튼이 있어. 어디야? 눌러 봐!',ok:k=>k==='tidy',names:{files:'파일 개수 글자',up:'업로드',share:'공유',tidy:'정리하기'},
+  guided:{title:'드라이브 화면',fixSay:'이렇게 고쳤어. 정리하기를 영구 삭제라는 이름으로 바꾸고 경고도 붙였어. 이제 예상과 맞아.',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:driveRL,fixedTitle:'이렇게 고치면 예상과 맞아요',
+    s1:{say:'파일을 정리하려는데 버튼 이름만 봐서는 무슨 일이 일어날지 모르겠어. 제일 불안한 데가 어디야? 눌러 봐!',ok:k=>k==='tidy',names:{files:'파일 개수 글자',up:'업로드',share:'공유',tidy:'정리하기'},
       no:{files:NO_OK('파일 개수는 정보일 뿐이야. 이름과 하는 일이 다른 버튼을 찾아봐.'),up:NO_OK('업로드는 이름대로 파일을 올려. 이름과 실제가 같아.'),share:NO_OK('공유는 이름대로 링크를 만들어. 이름과 실제가 같아.')},
       okSay:'딱 거기야!',okEx:'“정리하기”라는 이름으로는 파일이 영구 삭제된다고 예상하기 어려워. 사용자 예상과 실제가 정반대야.'},
     s2:mkS2('멘탈 모델',2,[['기표','기표는 눌러도 된다고 알려 주는 단서야. 여기선 단서가 아니라 사용자의 예상이 실제와 달라서 생기는 문제야.'],['컨셉추얼 모델','컨셉추얼 모델은 화면이 전하는 설명이야. 여기선 사용자 머릿속 예상이 실제 동작과 어긋난 게 중심이라 멘탈 모델이야.'],['근접성','근접성은 가까운 것끼리 묶어 보는 거야. 여기선 간격이 아니라 예상이 문제야.']],'사용자가 머릿속에 그리는 예상이 멘탈 모델이야. “정리하기”는 가지런히 모으는 일로 예상되는데 실제로는 지워 버려.'),
@@ -2014,8 +2097,8 @@ LS.cm={v2:true,desc:'이름·모양·안내가 모여 앱의 설명이 돼요.',
     ai:'U+tv IPTV 리모컨. 맨 위에 전원 버튼 세 개(아이콘만 있는 전원, "TV 전원", "셋톱 전원")가 나란히 있다. 리모컨이 TV와 셋톱박스 두 기기를 다룬다는 것과, 아이콘 전원 버튼이 둘을 함께 켜는 통합 전원이라는 설명이 없다. 하나만 누르면 TV는 켜졌는데 "신호 없음"이 뜨거나 셋톱만 켜진다.',
     base:[['Fact','전원 버튼이 세 개인데 어느 것이 둘을 함께 켜는지, TV와 셋톱이 따로 켜진다는 설명이 없다.'],['Principle','컨셉추얼 모델. 리모컨이 “기기 두 대를 따로 또는 함께 켠다”는 작동 구조를 버튼 이름과 배치로 전하지 못한다.'],['Consequence','아무 버튼이나 눌렀다가 “신호 없음” 화면을 보고 고장 난 줄 안다.'],['개선안','큰 버튼 하나를 “전원 (TV + 셋톱 함께)”으로 이름 붙이고, TV만·셋톱만 켜는 버튼은 따로 묶어 작게 둔다.']],
     rec:'IPTV 리모컨에서 헷갈리는 곳을 느낀 대로 적기',rec1:'IPTV 리모컨, 컨셉추얼 모델로 다시 쓰기'},
-  guided:{title:'문서 편집 화면',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:docRL,fixedTitle:'이렇게 고치면 헷갈리지 않아요',
-    s1:{say:'문서 편집 화면이야. 이름이 겹쳐서 뭘 눌러야 할지 헷갈리는 데가 있어. 어디야? 눌러 봐!',ok:k=>k==='save'||k==='done',names:{cancel:'취소 버튼',save:'저장 버튼',done:'완료 버튼',body:'문서 내용'},
+  guided:{title:'문서 편집 화면',fixSay:'이렇게 고쳤어. 저장 버튼 하나만 남기고, 누르면 저장됐다는 안내가 나오게 했어.',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:docRL,fixedTitle:'이렇게 고치면 헷갈리지 않아요',
+    s1:{say:'문서를 저장하려는데 비슷한 이름의 버튼이 있어서 뭘 눌러야 할지 헷갈려. 어디야? 눌러 봐!',ok:k=>k==='save'||k==='done',names:{cancel:'취소 버튼',save:'저장 버튼',done:'완료 버튼',body:'문서 내용'},
       no:{cancel:NO_OK('취소는 이름 그대로야. 같은 일을 하는 것처럼 보이는 이름을 찾아봐.'),body:NO_OK('문서 내용은 쓰는 곳이야. 위쪽에서 이름이 겹치는 버튼을 찾아봐.')},
       okSay:'딱 거기야!',okEx:'“저장”과 “완료”가 둘 다 있어서 어느 쪽을 눌러야 저장되는지 알 수 없어. 둘이 같은 일인지 다른 일인지 앱이 설명해 주지 않았어.'},
     s2:mkS2('컨셉추얼 모델',2,[['멘탈 모델','멘탈 모델은 사용자 머릿속의 예상이야. 여기선 화면이 전하는 이름과 설명이 흐트러진 게 중심이라, 앱 쪽 설명인 컨셉추얼 모델이야.'],['기표','기표는 눌러도 된다는 단서 하나야. 여기선 버튼 둘이 하는 일을 설명하는 이름이 흐트러진 거야.'],['행위 유도성','행위 유도성은 할 수 있는 행동의 가능성이야. 여기선 가능성이 아니라 이름과 안내가 겹치는 게 문제야.']],'앱이 이름과 안내로 전하는 설명이 컨셉추얼 모델이야. 저장과 완료가 어떻게 다른지 설명이 없어서 흐트러졌어.'),
@@ -2044,8 +2127,8 @@ LS.fg={v2:true,desc:'앞으로 나올 것과 뒤로 물러날 것을 나눠 줘�
     ai:'카페 앱 첫 화면. 밝은 사진 위에 흰색 제목 글씨가 놓여 있어서 배경과 색 차이가 작아 읽기 어렵다.',
     base:[['Fact','밝은 사진 위에 흰 글씨 제목이 놓여 있다.'],['Principle','전경-배경. 글씨(전경)와 사진(배경)의 색 차이가 작으면 글씨가 앞으로 나오지 않는다.'],['Consequence','신메뉴 제목을 못 읽고 지나친다.'],['개선안','사진 아래쪽에 어두운 막을 깔아 글씨와 차이를 키운다.']],
     rec:'카페 화면에서 눈에 안 들어오는 곳을 느낀 대로 적기',rec1:'카페 화면, 전경-배경으로 다시 쓰기'},
-  guided:{title:'채팅 화면',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:chatRL,fixedTitle:'이렇게 고치면 말풍선이 앞으로 나와요',
-    s1:{say:'채팅 화면이야. 배경에 묻혀서 잘 안 보이는 데가 있어. 어디야? 눌러 봐!',ok:k=>k==='you',names:{you:'상대 말풍선',me:'내 말풍선',time:'시간 글자'},
+  guided:{title:'채팅 화면',fixSay:'이렇게 고쳤어. 상대 말풍선을 흰색으로 바꿨어. 배경에서 떠서 앞으로 나와 보여.',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:chatRL,fixedTitle:'이렇게 고치면 말풍선이 앞으로 나와요',
+    s1:{say:'채팅을 읽는데 뭔가 배경에 묻혀서 잘 안 보여. 어디가 그래? 눌러 봐!',ok:k=>k==='you',names:{you:'상대 말풍선',me:'내 말풍선',time:'시간 글자'},
       no:{me:NO_OK('내 말풍선은 초록색이라 배경에서 또렷하게 나와. 배경과 비슷한 색을 찾아봐.'),time:NO_OK('시간 글자는 일부러 연하게 한 보조 정보야. 대화 내용이 묻힌 곳을 찾아봐.')},
       okSay:'딱 거기야!',okEx:'상대 말풍선이 뒤 배경과 거의 같은 회색이라서, 말풍선이 앞으로 나오지 않고 묻혀.'},
     s2:mkS2('전경-배경',1,[['근접성','근접성은 가까운 것끼리 묶는 거야. 여기선 거리가 아니라 앞뒤가 안 나뉘는 게 문제야.'],['대칭','대칭은 좌우가 맞는지의 문제야. 여기선 말풍선이 배경과 구분되지 않는 게 문제야.'],['공통 운명','공통 운명은 같이 움직이는 것끼리 묶는 거야. 여기엔 움직임 얘기가 없어.']],'앞으로 나와 보이는 것(전경)과 뒤로 물러난 것(배경)이 안 나뉘는 게 문제야. 말풍선과 배경이 같은 색이라 앞으로 못 나온 거지.'),
@@ -2078,8 +2161,8 @@ LS.sym={v2:true,desc:'좌우를 맞추면 정돈돼 보여요.',cnames:'대칭�
     ai:'상품 비교 화면. 두 카드의 사진 높이와 글자 정렬, 담기 버튼 위치가 서로 달라서 좌우 대칭이 깨져 있다.',
     base:[['Fact','두 카드의 사진 높이, 글자 정렬, 버튼 위치가 서로 다르다.'],['Principle','대칭. 짝으로 놓은 것은 크기와 정렬이 맞아야 한 쌍으로 보인다.'],['Consequence','같은 항목을 나란히 비교하기 어려워 어느 쪽이 나은지 판단하기 힘들다.'],['개선안','두 카드의 높이·정렬·버튼 위치를 똑같이 맞춘다.']],
     rec:'상품 비교 화면에서 어수선한 곳을 느낀 대로 적기',rec1:'상품 비교 화면, 대칭으로 다시 쓰기'},
-  guided:{title:'프로필 화면',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:profRL,fixedTitle:'이렇게 고치면 가운데 줄에 맞아요',
-    s1:{say:'프로필 화면이야. 가운데 줄에서 벗어나서 어긋나 보이는 데가 있어. 어디야? 눌러 봐!',ok:k=>k==='bio',names:{av:'프로필 사진',name:'이름',bio:'소개 글',btn:'메시지 보내기 버튼'},
+  guided:{title:'프로필 화면',fixSay:'이렇게 고쳤어. 소개 글을 가운데로 옮겨서 모두 가운데 줄에 맞췄어.',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:profRL,fixedTitle:'이렇게 고치면 가운데 줄에 맞아요',
+    s1:{say:'프로필을 보는데 뭔가 줄이 안 맞고 어긋나 보여. 어디가 그래? 눌러 봐!',ok:k=>k==='bio',names:{av:'프로필 사진',name:'이름',bio:'소개 글',btn:'메시지 보내기 버튼'},
       no:{av:NO_OK('사진은 가운데 줄에 반듯하게 놓여 있어. 줄에서 벗어난 걸 찾아봐.'),name:NO_OK('이름도 가운데에 놓여 있어. 줄에서 벗어난 걸 찾아봐.'),btn:NO_OK('버튼도 가운데에 반듯해. 줄에서 벗어난 걸 찾아봐.')},
       okSay:'딱 거기야!',okEx:'사진, 이름, 버튼은 가운데 줄에 맞는데 소개 글만 왼쪽으로 붙어 있어서 어긋나 보여.'},
     s2:mkS2('대칭',2,[['근접성','근접성은 가까운 것끼리 묶는 거야. 여기선 거리가 아니라 좌우 정렬이 문제야.'],['전경-배경','전경-배경은 앞뒤가 나뉘는지의 문제야. 여기선 좌우가 맞는지가 문제야.'],['공통 운명','공통 운명은 같이 움직이는 것끼리 묶는 거야. 여기엔 움직임 얘기가 없어.']],'가운데 줄을 기준으로 좌우가 맞는지가 대칭이야. 소개 글만 줄에서 벗어나서 대칭이 깨졌어.'),
@@ -2111,8 +2194,8 @@ LS.fate={v2:true,desc:'같이 움직이는 것은 한 묶음으로 보여요.',c
     ai:'알림 화면. 모두 지우기를 누르면 세 줄이 서로 다른 방향과 속도로 사라져서 한꺼번에 처리됐는지 알 수 없다.',
     base:[['Fact','세 줄이 서로 다른 방향과 속도로 사라진다.'],['Principle','공통 운명. 같이 처리되는 것은 같은 방향·속도로 움직여야 한 묶음으로 읽힌다.'],['Consequence','한꺼번에 지워진 건지 알 수 없어 남은 게 있는지 다시 확인한다.'],['개선안','세 줄이 모두 왼쪽으로 같은 속도로 사라지게 한다.']],
     rec:'알림 화면에서 어수선한 곳을 느낀 대로 적기',rec1:'알림 화면, 공통 운명으로 다시 쓰기'},
-  guided:{title:'사진 삭제 화면',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:photoSelRL,fixedTitle:'이렇게 고치면 한꺼번에 지워져요',
-    s1:{say:'사진 네 장을 한꺼번에 지우는 화면이야. 다 같이 움직이는데 혼자 따로 노는 데가 있어. 어디야? 눌러 봐!',ok:k=>k==='p3',names:{p1:'첫 번째 사진',p2:'두 번째 사진',p3:'세 번째 사진',p4:'네 번째 사진'},
+  guided:{title:'사진 삭제 화면',fixSay:'이렇게 고쳤어. 삭제하면 휴지통으로 이동했다는 안내와 되돌리기가 나와.',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',mock:photoSelRL,fixedTitle:'이렇게 고치면 한꺼번에 지워져요',
+    s1:{say:'사진 네 장을 지우는데 다 같이 움직이다가 하나만 따로 놀아. 어디야? 눌러 봐!',ok:k=>k==='p3',names:{p1:'첫 번째 사진',p2:'두 번째 사진',p3:'세 번째 사진',p4:'네 번째 사진'},
       no:{p1:NO_OK('이 사진은 다른 사진들과 같은 방향, 같은 속도야. 혼자 다른 걸 찾아봐.'),p2:NO_OK('이 사진도 다른 사진들과 똑같이 움직여. 혼자 다른 걸 찾아봐.'),p4:NO_OK('이 사진도 같은 방향, 같은 속도야. 혼자 다른 걸 찾아봐.')},
       okSay:'딱 거기야!',okEx:'세 장은 같이 왼쪽으로 사라지는데 이 사진만 반대로 느리게 움직여서, 따로 처리되는 것처럼 보여.'},
     s2:mkS2('공통 운명',3,[['근접성','근접성은 가까운 것끼리 묶는 거야. 여기선 거리가 아니라 움직임이 문제야.'],['전경-배경','전경-배경은 앞뒤가 나뉘는지의 문제야. 여기선 움직임이 같은지가 문제야.'],['대칭','대칭은 좌우가 맞는지의 문제야. 여기선 같이 움직이는지가 문제야.']],'같은 방향·속도로 함께 움직이면 한 묶음으로 보이는 게 공통 운명이야. 한 장만 달라서 묶음이 깨졌어.'),
@@ -2127,10 +2210,16 @@ const bullets=t=>'<ul>'+String(t).split(/(?<=\.)\s+/).filter(Boolean).map(x=>`<l
 function segsOf(base){const o={},r=/([^()]*?)\((F|P|C|개선안)\)/g;let m;while((m=r.exec(base))){o[m[2]]=m[1].replace(/^[\s.,]+/,'').trim()}return o}
 function hl(t,rx){const rs=[];for(const k of ['f','p','c','i']){if(!rx[k])continue;const g=new RegExp(rx[k].source,'g');let m;while((m=g.exec(t))){if(!m[0]){g.lastIndex++;continue}rs.push([m.index,m.index+m[0].length,k])}}
   rs.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);let out='',pos=0;for(const [a,b,k] of rs){if(a<pos)continue;out+=esc(t.slice(pos,a))+`<mark class="m${k}">${esc(t.slice(a,b))}</mark>`;pos=b}return out+esc(t.slice(pos))}
+/* AI가 돌려준 구절(spans)을 답 안에서 글자 그대로 찾아서만 칠함. 못 찾거나 너무 길면 칠하지 않음 */
+function cleanSpans(raw,t,flags){const sp={};if(!raw||typeof raw!=='object')return sp;
+  for(const k of ['f','p','c','i']){if(!flags[k])continue;let v=raw[k];if(typeof v!=='string')continue;v=v.trim();
+    if(v.length<2||v.length>40||v.length>t.length*.7&&t.length>14)continue;if(t.indexOf(v)<0)continue;sp[k]=v}
+  return sp}
+function hlSpans(t,sp){const rs=[];for(const k of ['f','p','c','i']){const v=sp&&sp[k];if(!v)continue;const i=t.indexOf(v);if(i>=0)rs.push([i,i+v.length,k])}
+  rs.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);let out='',pos=0;for(const [x,y,k] of rs){if(x<pos)continue;out+=esc(t.slice(pos,x))+`<mark class="m${k}">${esc(t.slice(x,y))}</mark>`;pos=y}return out+esc(t.slice(pos))}
 const XI='<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m2.5 2.5 5 5m0-5-5 5"/></svg>';
 const chk=(label,ok,msg,base)=>`<div class="chk ${ok?'ok':'no'}"><div class="chd"><i>${ok?I.check:XI}</i><b>${label}</b><span>${ok?'잘 썼어요':'빠졌어요'}</span></div><p>${msg}</p>${base?`<div class="bs"><small>${ok?'기준 답은 이래요':'이렇게 쓰면 돼요'}</small>“${base}”</div>`:''}</div>`;
-const LGD3='<div class="lgd"><i class="mf">Fact</i><i class="mp">Principle</i><i class="mc">Consequence</i></div>';
-const LGD4=LGD3.replace('</div>','<i class="mi">개선안</i></div>');
+const LGD=(g,withI)=>`<div class="lgd">${[['mf','Fact',g.f],['mp','Principle',g.p],['mc','Consequence',g.c]].concat(withI?[['mi','개선안',g.i]]:[]).map(([c,n,ok])=>`<i class="${c}${ok?'':' miss'}">${n}</i>`).join('')}</div>`;
 const CHV='<em class="chv"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 4.5 3 3 3-3"/></svg></em>';
 const ck=(label,ok,msg,base)=>`<details class="ck ${ok?'ok':'no'}" ${ok?'':'open'}><summary><i>${ok?I.check:XI}</i><b>${label}</b><span>${ok?'잘 썼어요':'빠졌어요'}</span>${CHV}</summary><p>${msg}</p>${base?`<div class="bs"><small>${ok?'기준 답은 이래요':'이렇게 쓰면 돼요'}</small>“${base}”</div>`:''}</details>`;
 const resCard=(n,t,rows,full)=>`<section class="card res"><div class="rh"><b>채점 결과</b><span class="cnt ${full?'full':''}">${n}/${t}</span></div>${rows}</section>`;
@@ -2144,7 +2233,7 @@ function lesson(){
     return `<${t} class="${cls} ${on?'hit'+(LC.p2.ok(k)?' right':''):''}" ${L.solved?'':`data-act="tap" data-k="${k}"`} ${sty?`style="${sty}"`:''} ${label?`aria-label="${label}"`:''}>${inner}</${t}>`};
   if(L.step==='intro'){
     h=`<header class="flow-head"><div class="nav"><button class="back" data-act="exit" aria-label="돌아가기">${I.back}</button></div></header>
-    <div class="flow-body" style="padding-top:0">
+    <div class="flow-body introb" style="padding-top:0">
       <div class="intro-top"><div><h1 style="padding:0">${title}</h1><p class="desc" style="margin-top:6px;padding:0">${LC.desc}</p></div><img src="${A('char-think')}" alt=""></div>
       <div class="card steps">${[['Warm-Up',LC.v2?'싹수랑 이야기하듯 느낀 대로 적기':'화면을 보고 느낀 대로 적기'],['개념 학습',LC.cnames],[LC.v2?'실습 3문제':'실습 5문제',LC.introP],['완료','처음 쓴 느낌과 지금 쓴 피드백 비교']].map((s,i)=>
         `<div class="step"><span class="num">${i+1}</span><div><b>${s[0]}</b><p>${s[1]}</p></div></div>`).join('')}</div>
@@ -2173,7 +2262,7 @@ function lesson(){
     else if(pi===0){
       if(!L.solved){
         h=flowHead(3,right)+`<div class="flow-body">${hh(LC.warm.title+', 다시')}
-          ${talk(LC.v2?'아까 그 화면 다시 보자. 이제 이름을 아니까 다르게 보일걸? 아까 쓴 걸 배운 말로 다시 써 봐.':'개념 봤으니까 이제 다르게 보일걸? 아까 쓴 답을 배운 이름으로 다시 써 봐.')}
+          ${talk(LC.v2?`아까 그 ${LC.warm.title} 다시 보자. 아까는 느낌대로 적었잖아. 이번엔 방금 배운 말로, 어디가 왜 문제인지 다시 써 봐.`:'개념 봤으니까 이제 다르게 보일걸? 아까 쓴 답을 배운 이름으로 다시 써 봐.')}
           <section class="card shot"><b>아까 본 화면</b>${LC.warm.mock(false)}</section>
           <section class="card mine"><b>아까 쓴 답 · Warm-Up</b>${esc(a.warm)}</section>
           <textarea id="ans" placeholder="어디가(Fact), 어떤 원칙 때문에(Principle), 그래서 사용자가(Consequence), 이렇게 고치면(개선안)" aria-label="다시 쓴 답">${esc(L.draft)}</textarea>
@@ -2183,11 +2272,11 @@ function lesson(){
         const n3=(g.f?1:0)+(g.p?1:0)+(g.c?1:0);
         h=flowHead(3,right)+`<div class="flow-body">
           <div class="named talk"><img src="${A(all?'char-praise':'char-home')}" alt=""><span class="bubble">${esc(g.say).replace(LC.pname,`<em>${LC.pname}</em>`)}</span></div>
-          ${ansCard('다시 쓴 답',g.ai?esc(a.re):hl(a.re,{f:RXC().warmF,p:RXC().P,c:RXC().warmC}),g.ai?'':LGD3,esc(a.warm),'아까 쓴 답 보기')}
+          ${ansCard('다시 쓴 답',g.ai?hlSpans(a.re,g.sp):hl(a.re,{f:RXC().warmF,p:RXC().P,c:RXC().warmC}),LGD(g),esc(a.warm),'아까 쓴 답 보기')}
           ${resCard(n3,3,ck('Fact · 화면의 어디',g.f,g.f?'화면의 어디인지 짚었어요.':'화면의 어디인지가 비어 있어요.',B1.Fact)
             +ck('Principle · 어떤 원칙',g.p,g.p?'원칙 이름으로 말했어요.':`원칙 이름이 비어 있어요. 이 화면은 ${LC.pname}이에요.`,B1.Principle)
             +ck('Consequence · 생기는 일',g.c,g.c?'사용자에게 생기는 일을 썼어요.':'사용자에게 생기는 일이 비어 있어요.',B1.Consequence),all)}
-          ${tgCard('고친 화면과 방법 보기',LC.warm.mock(true)+`<div class="bs plain"><small>고치는 방법 (참고)</small>${B1['개선안']}</div>`)}
+          ${tgCard('개선안 보기',LC.warm.mock(true)+`<div class="bs plain"><small>고치는 방법 (참고)</small>${B1['개선안']}</div>`)}
           <p class="note">${g.ai?'AI(Claude)가 내 답을 읽고 쓴 피드백이에요.':'AI에 연결되지 않아 키워드 규칙으로 판단했어요.'}</p>
           <div class="stack">${all?'<button class="btn primary" data-act="pnext">다음 실습</button><button class="btn ghost" data-act="again1">한 번 더 고쳐 쓰기</button>'
             :'<button class="btn primary" data-act="again1">빈칸 채워서 다시 쓰기</button><button class="btn ghost" data-act="pnext">다음 실습</button>'}</div></div>`;
@@ -2232,12 +2321,12 @@ function lesson(){
       const n4=(g.f?1:0)+(g.p?1:0)+(g.c?1:0)+(g.i?1:0);
       h=flowHead(3,right)+`<div class="flow-body">${ring(g.score)}
         <div class="named talk"><img src="${A(g.pass?'char-praise':'char-think')}" alt=""><span class="bubble">${say}</span></div>
-        ${ansCard('내가 고쳐 쓴 피드백',g.ai?esc(a.final):hl(a.final,{f:RXC().p5F,p:RXC().P5||RXC().P,c:RXC().p5C,i:RXC().p5I}),g.ai?'':LGD4,'','')}
+        ${ansCard('내가 고쳐 쓴 피드백',g.ai?hlSpans(a.final,g.sp):hl(a.final,{f:RXC().p5F,p:RXC().P5||RXC().P,c:RXC().p5C,i:RXC().p5I}),LGD(g,true),'','')}
         ${resCard(n4,4,ck('Fact · 25점',g.f,g.f?'화면의 특정 위치나 요소를 짚었어요.':'화면의 어디인지가 빠졌어요.',B5.F)
           +ck('Principle · 25점',g.p,g.p?'원칙 이름을 맞게 썼어요.':'원칙 이름이 빠졌어요.',B5.P)
           +ck('Consequence · 25점',g.c,g.c?'사용자에게 생기는 결과를 썼어요.':'사용자에게 생기는 일이 빠졌어요.',B5.C)
           +ck('개선안 · 25점',g.i,g.i?'고칠 방법을 구체적으로 썼어요.':'어떻게 고칠지가 빠졌어요.',B5['개선안']),g.score===100)}
-        ${tgCard('기준 답 전체 보기',`<p class="model">${LC.p5.base}</p>`)}
+        ${LC.p5.fixMock?tgCard('개선안 보기',LC.p5.fixMock+`<div class="bs plain"><small>고치는 방법 (참고)</small>${B5['개선안']}</div>`):''}
         <p class="note">통과 기준은 Fact와 Principle이 둘 다 있는가예요. ${g.ai?'AI(Claude)가 읽고 채점했어요.':'AI에 연결되지 않아 키워드 규칙으로 판단했어요.'}</p>
         <div class="stack">${g.pass?'<button class="btn primary" data-act="finish">학습 완료</button><button class="btn ghost" data-act="rewrite">더 고쳐 쓰기</button>'
           :'<button class="btn primary" data-act="rewrite">고쳐 쓰기</button><button class="btn ghost" data-act="finish">이대로 완료</button>'}</div></div>`;
@@ -2248,13 +2337,10 @@ function lesson(){
     h=flowHead(4,'완료')+`<div class="confetti" aria-hidden="true">${Array.from({length:16},(_,i)=>`<i style="left:${4+i*6}%;background:${['#00A14D','#FFB400','#FF8FB1','#9BD3B3'][i%4]};animation-delay:${(i*37%10)/14}s"></i>`).join('')}</div><div class="flow-body">
       <div class="voice" style="justify-content:center;margin-top:6px"><img src="${A('char-yay')}" alt="" style="width:118px"><span class="bubble">${b>=75?'느낌으로 쓰던 애가<br>이제 근거로 쓰네?':'끝까지 했네. 인정.<br>내일 또 와라?'}</span></div>
       <div class="center"><h1>${title} 완료</h1><p class="desc" style="margin-top:6px">마지막 피드백 문장은 ${b}점이에요.</p></div>
-      <div class="compare"><section class="card mine"><b>처음 쓴 느낌 · Warm-Up</b>${esc(a.warm)}</section>
-        ${a.re?`<section class="card mine"><b><span>개념을 배우고 다시 쓴 답 · 실습 ${LC.v2?2:1}</span></b>${esc(a.re)}</section>`:''}
-        <section class="card mine"><b><span>마지막에 쓴 피드백 · 실습 ${NP(L.id)} · ${b}점</span></b>${esc(a.final)}</section></div>
       <div class="stack"><button class="btn primary" data-act="home">홈으로</button><button class="btn ghost" data-act="tomy">틀린 문제 보기</button></div></div>`;
   }
   let fb='';
-  if(V.busy){fb=`<div class="sheet-dim" style="background:rgba(0,0,0,.18)"></div><div class="sheet fbk" role="status"><div class="voice"><img src="${A('char-think')}" alt=""><span class="bubble">음… 읽는 중<span class="dotdot"></span></span></div></div>`}
+  if(V.busy){fb=`<div class="sheet-dim" style="background:rgba(0,0,0,.55)"></div><div class="busy" role="status"><img src="${A('char-think')}" alt=""><span>읽는 중<span class="dotdot"></span></span></div>`}
   else if(L.fb){const f=L.fb;
     fb=`<div class="sheet-dim" style="background:rgba(0,0,0,.18)"></div><div class="sheet fbk ${f.ok?'':'no'}" role="dialog" aria-label="피드백">
       <div class="voice"><img src="${A(f.ok?'char-praise':f.lazy?'char-meh':'char-think')}" alt=""><span class="bubble">${f.say}</span></div>
@@ -2274,8 +2360,20 @@ function sheet(){
 
 /* ---------- 렌더·동작 ---------- */
 const app=document.getElementById('app');
-function fit(){const k=Math.min(1,(innerHeight-24)/874,(innerWidth-24)/402);document.documentElement.style.setProperty('--fit',k.toFixed(4))}
+function fit(){const st=document.documentElement.style,K=.8,wide=innerWidth>480,
+  H=wide?Math.min(874,Math.round((innerHeight-24)/K)):Math.min(innerHeight,Math.max(540,screen.height-170));   /* 폰: 브라우저마다 다른 주소창 높이에 흔들리지 않도록 기기 화면 높이로 기준을 잡음 */
+  st.setProperty('--fit',wide?K:1);st.setProperty('--ph',H+'px');st.setProperty('--mz',H<=680?.56:H<=740?.62:H<=820?.86:1)}
 fit();addEventListener('resize',fit);
+/* 브라우저(사파리·크롬)가 글씨만 키워서 보여 줄 때, 실제 글씨 폭을 재서 1:1로 되돌림. 카카오톡처럼 안 키우는 곳에서는 아무 일도 안 함 */
+function textFit(){try{
+  const sp=document.createElement('span');sp.textContent='가나다라마바사아자차카타파하ABCDEFGHIJKLMN';
+  sp.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font:400 40px sans-serif';
+  document.body.appendChild(sp);const cv=document.createElement('canvas').getContext('2d');cv.font='400 40px sans-serif';
+  const ideal=cv.measureText(sp.textContent).width;let p=100;
+  for(let i=0;i<4;i++){const r=sp.getBoundingClientRect().width/ideal;if(Math.abs(r-1)<.03)break;p=Math.max(40,Math.min(100,p/r));
+    document.documentElement.style.setProperty('-webkit-text-size-adjust',p+'%');document.documentElement.style.setProperty('text-size-adjust',p+'%')}
+  sp.remove()}catch(e){}}
+textFit();addEventListener('load',textFit);
 function render(keepScroll,anim){
   if(V.view==='lesson'&&['warm','concept','practice'].includes(V.L.step)){S.pos[V.L.id]={step:V.L.step,ci:V.L.ci,pi:V.L.pi,si:V.L.si||0};save()}
   const sc=app.querySelector('.screen'), y=keepScroll&&sc?sc.scrollTop:0;
@@ -2290,6 +2388,9 @@ function render(keepScroll,anim){
 const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const POKES=['왜 찔러? 학습이나 해','간지러워 ㅡㅡ','오늘 치 하고 가라?','오~ 열심인데? 싹수가 보인다 보여'];let pokeN=0;
 let tt; function toast(m){V.toast=m;clearTimeout(tt);tt=setTimeout(()=>{V.toast='';const t=app.querySelector('.toast');if(t)t.remove()},2200);render(true)}
+/* 실습 1의 정답 자리를 학습마다 섞는다(정답 보기와 오답 해설의 짝은 함께 옮긴다) */
+(()=>{const mv=(Q,to)=>{if(!Q||!Q.opts||!Q.no||Q.no.length!==Q.opts.length||to>=Q.opts.length)return;const f=Q.right,o=Q.opts.splice(f,1)[0],n=Q.no.splice(f,1)[0];Q.opts.splice(to,0,o);Q.no.splice(to,0,n);Q.right=to};
+  Object.keys(LS).filter(k=>LS[k].v2&&LS[k].guided).forEach((k,i)=>{const g=LS[k].guided;mv(g.s2,(i*3+1)%4);mv(g.s3,(i*2+2)%3)})})();
 function startLesson(id,step,pi,ci,si){
   const l=byId(id);V.sheet=null;
   if(!l.ready){toast('이 학습은 아직 문제를 준비하고 있어요');return}
@@ -2329,14 +2430,15 @@ const ACT={
     else if(L.step==='practice'){
       const rewritePi=1, finalPi=LC.v2?2:4, rewrite0=LC.v2?1:0;
       if(LC.v2&&L.pi===0){ if((L.si||0)>0){L.si--;L.solved=false;reset()} else {L.step='concept';L.ci=last;reset()} }
-      else if(L.pi===rewrite0){ if(L.solved){L.solved=false;reset();L.draft=a.re||''} else if(LC.v2){L.pi=0;L.si=2;L.solved=true;reset()} else {L.step='concept';L.ci=last;reset()} }
-      else if(L.pi===finalPi){ if(L.graded){L.graded=false;reset();L.draft=a.final||''} else {L.pi=finalPi-1;L.solved=true;reset()} }
-      else {L.pi--;L.solved=true;reset()}
+      else if(L.pi===rewrite0){ if(L.solved){L.solved=false;reset();L.draft=a.re||''} else if(LC.v2){L.pi=0;L.si=2;L.solved=true;L.orig=false;reset()} else {L.step='concept';L.ci=last;reset()} }
+      else if(L.pi===finalPi){ if(L.graded){L.graded=false;reset();L.draft=a.final||''} else {L.pi=finalPi-1;L.solved=true;L.orig=false;reset()} }
+      else {L.pi--;L.solved=true;L.orig=false;reset()}
     }
     else if(L.step==='finish'){L.step='practice';L.pi=N-1;L.graded=true;reset()}
     render(false,'back')},
   cprev(){V.L.ci--;render(false,'back')},
-  pnext(){const L=V.L;S.prog[L.id]=Math.max(S.prog[L.id]||0,Math.min(L.pi+1,NP(L.id)-1));save();L.pi++;L.si=0;L.tries=0;L.pick=null;L.pick2=null;L.solved=false;L.draft='';render()},
+  fxtog(e){V.L.orig=e.dataset.k==="1";render(true)},
+  pnext(){const L=V.L;L.orig=false;S.prog[L.id]=Math.max(S.prog[L.id]||0,Math.min(L.pi+1,NP(L.id)-1));save();L.pi++;L.si=0;L.tries=0;L.pick=null;L.pick2=null;L.solved=false;L.draft='';render()},
   async rewrite1(){const L=V.L,LC=LS[L.id],a=AN(),t=L.draft.trim();if(t.length<6){L.fb=lazy;render(true);return}
     a.re=t;a.p1=null;save();
     const r=await ask(`화면: ${LC.warm.ai}
@@ -2345,10 +2447,11 @@ const ACT={
 <답>${t}</답>
 기준 답: ${LC.warm.base.map(b=>`${b[1]}(${b[0]})`).join(' ')}
 할 일 1: 다시 쓴 답에 Fact(화면의 특정 위치나 요소를 짚음), Principle(원칙 이름 "${LC.pname}"을 맞게 씀), Consequence(사용자에게 생기는 일을 씀)가 각각 있는지 판단해. 막연한 느낌만 있으면 Fact도 Consequence도 아니야.
-할 일 2: say에 두 문장(100자 이내)으로 반응해. 다시 쓴 답의 표현을 짧게 인용하고, 처음 답보다 나아진 점을 짚어 줘. 빠진 칸이 있으면 그중 하나만 골라 무엇을 더 쓰면 되는지 말해 줘. 원칙 이름이 빠졌으면 그 느낌의 이름이 ${LC.pname}이라고 알려 줘. 다 있으면 칭찬해.
-출력: {"say":string,"fact":boolean,"principle":boolean,"consequence":boolean}`);
-    if(r){a.p1={for:t,f:!!r.fact,p:!!r.principle,c:!!r.consequence,say:str(r.say,180)||p1rule().say,ai:true};save()}
-    L.solved=true;render()},
+할 일 2: say에는 다시 쓴 답 전체에 대한 한두 문장(80자 이내)의 총평을 써. 앞으로 뭘 하라는 지시가 아니라 지금 답이 어떤지를 평가하는 말이야. 잘한 점 한 가지와 빠진 점 한 가지(있을 때만)를 짚어. 처음 답보다 나아졌으면 그것도 말해. 예: "어디가 문제인지는 잘 짚었어. 근데 이름은 아직 안 나왔어." 다 있으면 칭찬만 해.
+할 일 3: factText, principleText, consequenceText에는 학습자 답에서 그 항목에 해당하는 구절을 한 글자도 바꾸지 말고 답에 있는 그대로 복사해서 넣어. 한 구절만, 2~25자로 짧게 잡고, 답 전체나 문장 하나 통째로 넣지 마. 해당 항목이 없거나 확실하지 않으면 빈 문자열("")로 둬. 답에 없는 글자를 만들어 내면 안 돼.
+출력: {"say":string,"fact":boolean,"principle":boolean,"consequence":boolean,"factText":string,"principleText":string,"consequenceText":string}`);
+    if(r){const fl={f:!!r.fact,p:!!r.principle,c:!!r.consequence};a.p1={for:t,f:fl.f,p:fl.p,c:fl.c,sp:cleanSpans({f:r.factText,p:r.principleText,c:r.consequenceText},t,fl),say:str(r.say,180)||p1rule().say,ai:true};save()}
+    L.solved=true;L.orig=false;render()},
   again1(){const L=V.L;L.solved=false;L.draft=AN().re;render()},
   tap(e){const L=V.L,k=e.dataset.k,P=LS[L.id].p2;L.pick=k;
     if(!P.ok(k)){miss('p2',{ans:'다른 곳을 찍었어요'})}
@@ -2362,17 +2465,17 @@ const ACT={
 ${P.crit}
 출력: {"ok":boolean,"say":string}`);
     const ok=r?!!r.ok:P.line.test(t), sayAI=r&&str(r.say,100);
-    if(ok){L.solved=true;L.fb={ok:true,say:P.okSay,ex:sayAI||P.okEx,btn:'확인',items:[{l:'찍은 곳',v:'맞아요',ok:true},{l:'이유 한 줄',v:'잘 썼어요',ok:true}]}}
+    if(ok){L.solved=true;L.orig=false;L.fb={ok:true,say:P.okSay,ex:sayAI||P.okEx,btn:'확인',items:[{l:'찍은 곳',v:'맞아요',ok:true},{l:'이유 한 줄',v:'잘 썼어요',ok:true}]}}
     else{miss('p2',{ans:t});L.fb={ok:false,say:'위치는 맞았어. 이유만 더',ex:sayAI||P.moreEx,btn:'다시 쓰기',keep:true,items:[{l:'찍은 곳',v:'맞아요',ok:true},{l:'이유 한 줄',v:'더 써야 해요',ok:false}]}}render(true)},
   ab(e){V.L.pick=e.dataset.k;render(true)},
   why(e){V.L.pick2=+e.dataset.k;render(true)},
   check3(){const L=V.L,P=LS[L.id].p3;
     const it=[{l:'고른 화면',v:L.pick+'안',ok:L.pick===P.right},{l:'고른 이유',v:P.reasons[L.pick2],ok:L.pick2===P.ri}];
-    if(L.pick===P.right&&L.pick2===P.ri){L.solved=true;L.fb={ok:true,say:P.okSay,ex:P.okEx,btn:'확인',items:it}}
+    if(L.pick===P.right&&L.pick2===P.ri){L.solved=true;L.orig=false;L.fb={ok:true,say:P.okSay,ex:P.okEx,btn:'확인',items:it}}
     else{miss('p3',{ans:L.pick+'안 · '+P.reasons[L.pick2],right:P.right+'안 · '+P.reasons[P.ri]});L.fb={ok:false,say:'아깝다, 다시 볼까?',ex:L.pick!==P.right?P.no1:P.no2,btn:'다시 풀기',keep:true,items:it}}render(true)},
   opt4(e){const L=V.L,P=LS[L.id].p4,k=+e.dataset.k;L.pick=k;
     const it=[{l:'내가 고른 답',v:P.opts[k],ok:k===P.right}];
-    if(k===P.right){L.solved=true;L.fb={ok:true,say:P.okSay,ex:P.okEx,btn:'확인',items:it}}
+    if(k===P.right){L.solved=true;L.orig=false;L.fb={ok:true,say:P.okSay,ex:P.okEx,btn:'확인',items:it}}
     else{miss('p4',{ans:P.opts[k],right:P.opts[P.right]});L.fb={ok:false,say:'음, 다시 볼까? 할 수 있어',ex:P.no[k],btn:'다시 풀기',items:it}}render(true)},
   async final(){const L=V.L,LC=LS[L.id],a=AN(),t=L.draft.trim();if(t.length<6){L.fb=lazy;render(true);return}
     a.final=t;S.prog[L.id]=NP(L.id);save();
@@ -2382,8 +2485,9 @@ ${P.crit}
 기준 답: ${LC.p5.base}
 채점: fact=화면의 특정 위치나 요소를 짚었는가, principle=원칙 이름(${LC.p5name||LC.pname})을 맞게 썼는가, consequence=사용자에게 생기는 결과를 썼는가, improvement=고칠 방법이 구체적인가. 엄격하게 봐.
 say는 한두 문장(80자 이내)의 반응이야. 느낌만 있으면 "화면의 어디가 그래? 한 군데만 짚어 줘", 어디인지는 있는데 이유가 없으면 "사용자한테 무슨 일이 생겨?", 어디와 이유가 다 있는데 원칙 이름이 없으면 "방금 배운 이름으로 한 번만 다시 말해 볼래?" 쪽으로, 다 있으면 칭찬해 줘. 학습자가 쓴 표현을 짧게 인용하면 좋아.
-출력: {"fact":boolean,"principle":boolean,"consequence":boolean,"improvement":boolean,"say":string}`);
-    if(r){const f=!!r.fact,p=!!r.principle,c=!!r.consequence,i2=!!r.improvement;a.p5={for:t,f,p,c,i:i2,score:(f+p+c+i2)*25,pass:f&&p,say:str(r.say,140),ai:true}}
+factText, principleText, consequenceText, improvementText에는 학습자 답에서 그 항목에 해당하는 구절을 한 글자도 바꾸지 말고 답에 있는 그대로 복사해서 넣어. 한 구절만, 2~25자로 짧게 잡고, 답 전체나 문장 하나 통째로 넣지 마. 해당 항목이 없거나 확실하지 않으면 빈 문자열("")로 둬. 답에 없는 글자를 만들어 내면 안 돼.
+출력: {"fact":boolean,"principle":boolean,"consequence":boolean,"improvement":boolean,"say":string,"factText":string,"principleText":string,"consequenceText":string,"improvementText":string}`);
+    if(r){const f=!!r.fact,p=!!r.principle,c=!!r.consequence,i2=!!r.improvement;a.p5={for:t,f,p,c,i:i2,sp:cleanSpans({f:r.factText,p:r.principleText,c:r.consequenceText,i:r.improvementText},t,{f,p,c,i:i2}),score:(f+p+c+i2)*25,pass:f&&p,say:str(r.say,140),ai:true}}
     else a.p5=null;
     S.best[L.id]=Math.max(S.best[L.id]||0,p5get().score);save();L.graded=true;render()},
   rewrite(){V.L.graded=false;V.L.draft=AN().final;render()},
@@ -2405,7 +2509,7 @@ say는 한두 문장(80자 이내)의 반응이야. 느낌만 있으면 "화면�
     L.fb={ok:false,say:G.no[k].say,ex:G.no[k].ex,btn:'다시 찍기',items:[{l:'내가 찍은 곳',v:G.names[k],ok:false}]}}
     render(true)},
   v2opt(e){const L=V.L,si=L.si,Q=LS[L.id].guided[si===1?'s2':'s3'],k=+e.dataset.k;L.pick=k;
-    const it=[{l:'내가 고른 답',v:Q.opts[k],ok:k===Q.right}],go=()=>{if(si===1){L.si=2;L.pick=null;L.tries=0}else L.solved=true};
+    const it=[{l:'내가 고른 답',v:Q.opts[k],ok:k===Q.right}],go=()=>{if(si===1){L.si=2;L.pick=null;L.tries=0}else L.solved=true;L.orig=false};
     if(k===Q.right)L.fb={ok:true,say:Q.okSay,ex:Q.okEx,btn:si===1?'다음':'확인',items:it,next:go};
     else{L.tries=(L.tries||0)+1;miss('g',{q:LS[L.id].guided.title+' · '+(si===1?'이름 붙이기':'결과 고르기'),ans:Q.opts[k],right:Q.opts[Q.right]});
       if(L.tries>=2)L.fb={ok:false,say:'괜찮아, 같이 보자',ex:Q.no[k]+' 정답은 이거야: “'+Q.opts[Q.right]+'”',btn:'정답 보고 넘어가기',items:it,next:go};
