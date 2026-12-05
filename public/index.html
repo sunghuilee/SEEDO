@@ -1102,6 +1102,16 @@ details.old.top{margin:0 0 12px;border-top:0;padding:0 0 12px;border-bottom:1px 
 .rl button.sx-pr{font-size:19px;font-weight:800}
 .rl button.bk-p{font-size:11.5px;color:#6B7280;line-height:1.5}
 .flow-body .card.base>b{color:var(--ink);font-size:16px;margin:0}
+.el-mock{background:#8E9399;border:1px solid #7A7F85;border-radius:8px;width:100%;padding:12px 10px;box-sizing:border-box;display:flex;flex-direction:column;gap:9px}
+.el-mock .r{display:flex;align-items:center;gap:5px}
+.el-mock .lb{display:block;flex:1;height:14px;border-radius:3px;background:#F2F3F5}
+.el-mock b{flex:none;width:16px;height:16px;border-radius:3px;background:#5F646A;box-shadow:inset 0 0 0 1px #B7BCC2}
+.today-card .preview.ph{padding:10px;justify-content:center;overflow:hidden;height:170px;box-sizing:border-box}
+.tp-img{display:flex;gap:6px;justify-content:center;align-items:center;width:100%}
+.tp-img img{display:block;max-width:100%;max-height:150px;border-radius:10px;object-fit:contain}
+.tp-img.n2 img{max-width:calc(50% - 3px)}
+.tp-html{width:100%;max-height:150px;overflow:hidden;zoom:.6;pointer-events:none}
+.tp-html *{pointer-events:none}
 </style>
 </head>
 <body>
@@ -1127,7 +1137,7 @@ const A=n=>`assets/${n}${n.startsWith('th-')?'.svg':'.png'}`;
 const PRELOAD=[];
 (function(){
   const chars=['home','wave','think','yay','praise','oops','meh','peek','side','spoon','flower','grumpy','angry','yellow'].map(n=>`assets/char-${n}.png`);
-  const pics=['cafe-menu','ship','inquiry','remote','payment','car','ad','music'].flatMap(n=>[`assets/${n}-bad.${n==='remote'?'png':'webp'}`,`assets/${n}-fix.${n==='remote'?'png':'webp'}`]).concat(['gphotos.png','macx.png','remote.webp','seat.png'].map(f=>`assets/warm-${f}`));
+  const pics=['cafe-menu','ship','inquiry','remote','payment','car','ad','music','elev'].flatMap(n=>[`assets/${n}-bad.${n==='remote'?'png':'webp'}`,`assets/${n}-fix.${n==='remote'?'png':'webp'}`]).concat(['gphotos.png','macx.png','remote.webp','seat.png'].map(f=>`assets/warm-${f}`));
   const load=u=>{const im=new Image();im.decoding='async';im.src=u;PRELOAD.push(im);if(im.decode)im.decode().catch(()=>{})};
   chars.forEach(load);
   const rest=()=>pics.forEach(load);
@@ -1245,6 +1255,20 @@ function p1rule(){const a=AN(),pn=LS[V.L.id].pname,g=gradeWarm(a.re),q=quoteOf(a
     :!g.c?`어디가, 왜 그런지까지 이름을 붙여 잘 썼어. 사용자한테 생기는 일만 빠졌어.`
     :'어디가, 왜, 그래서 어떻게 되는지까지 한 줄에 다 담았어. 아까보다 확 좋아졌어.';
   return {f:g.f,p:g.p,c:g.c,say,ai:false}}
+/* 틀린 문제 기록: 실습 한 문제마다 한 줄. pi는 그 문제의 실습 번호(0부터) */
+const recPi=r=>r.pi!=null?r.pi:Math.max(0,(+((/실습문제 (\d+)/.exec(r.tag||'')||[])[1])||1)-1);
+function recsFor(id){const LC=LS[id],a=AN(),d=new Date(),date=`${d.getMonth()+1}월 ${d.getDate()}일`,L1=byId(id).title+' · ',v2=LC.v2,m=a.miss||{},N=NP(id);
+  const g1=a.re?p1get():null,s1=g1?Math.round(((g1.f?1:0)+(g1.p?1:0)+(g1.c?1:0))/3*100):null,s5=p5get().score;
+  return [s5<=50&&{pi:N-1,tag:L1+'실습문제 '+N,q:LC.p5.rec,ans:a.final,score:s5,sub:true,date,id},
+    ...(v2?[]:[m.p4&&{pi:3,tag:L1+'실습문제 4',q:LC.p4.title,ans:m.p4.ans,right:m.p4.right,date,id},
+      m.p3&&{pi:2,tag:L1+'실습문제 3',q:LC.p3.title,ans:m.p3.ans,right:m.p3.right,date,id},
+      m.p2&&{pi:1,tag:L1+'실습문제 2',q:LC.p2.title,ans:m.p2.ans,date,id}]),
+    s1!==null&&s1<=50&&{pi:v2?1:0,tag:L1+'실습문제 '+(v2?2:1),q:LC.warm.rec1,ans:a.re,score:s1,sub:true,date,id},
+    v2&&m.g&&{pi:0,tag:L1+'실습문제 1',q:m.g.q,ans:m.g.ans,right:m.g.right,date,id}].filter(Boolean).map(r=>(r.miss=true,r))}
+/* MY에서 한 문제만 다시 풀었을 때: 그 문제의 예전 기록은 지우고 이번 결과만 남긴다(맞히면 목록에서 빠진다) */
+function retryDone(){const L=V.L,id=L.id,pi=L.only,nr=recsFor(id).filter(r=>r.pi===pi);
+  S.records=nr.concat(S.records.filter(r=>!(r.id===id&&recPi(r)===pi)));save();
+  setTab('my');toast(nr.length?'다시 푼 결과로 기록을 바꿨어요':'이번엔 맞혔어요! 틀린 문제에서 뺐어요')}
 function p1get(){const a=AN();return a.p1&&a.p1.for===a.re?a.p1:p1rule()}
 function p5get(){const a=AN();if(a.p5&&a.p5.for===a.final)return a.p5;return Object.assign(gradeP5(a.final),{say:null,ai:false})}
 const quoteOf=t=>{let q=t.split(/[.,!?\n]/)[0].trim();return q.length>22?q.slice(0,22)+'…':q};
@@ -1258,6 +1282,16 @@ function ring(score){
 const tabbar=()=>`<nav class="tabbar" aria-label="주요 메뉴">${[['home','홈',I.home],['learn','학습',I.grid],['my','MY',I.user]].map(t=>
   `<button data-act="tab" data-tab="${t[0]}" ${V.tab===t[0]?'aria-current="page"':''}>${t[2]}<span>${t[1]}</span></button>`).join('')}</nav>`;
 /* 홈 미리보기: Warm-Up 회원가입 화면(formRL)과 같은 구조. 라벨이 자기 칸보다 위 칸에 붙어 있는 틀린 UI */
+/* 오늘의 학습: 이 학습의 웜업 사진(고치기 전)을 그대로 보여 준다. 사진이 없는 학습은 웜업 화면을 줄여서 보여 준다 */
+const TODAY='near';
+const todayPrev=id=>{
+  const w=LS[id]&&LS[id].warm;if(!w)return `<div class="preview" role="img" aria-label="회원가입 폼 화면">${formMock}</div>`;
+  let h='';try{h=typeof w.mock==='function'?w.mock(false):w.mock}catch(e){}
+  const src=[...h.matchAll(/<img[^>]*?src="([^"]+)"/g)].map(m=>m[1]).slice(0,2);
+  return src.length?`<div class="preview ph" role="img" aria-label="${w.title} 사진"><div class="tp-img n${src.length}">${src.map(u=>`<img src="${u}" alt="">`).join('')}</div></div>`
+    :`<div class="preview ph" role="img" aria-label="${w.title} 화면"><div class="tp-html" aria-hidden="true">${h}</div></div>`;
+};
+const elMock='<div class="el-mock">'+[0,1].map(()=>'<div class="r">'+[0,1,2].map(()=>'<i class="lb"></i><b></b>').join('')+'</div>').join('')+'</div>';
 const formMock='<div class="form-mock"><div class="hd"><i></i></div><div class="bd"><i class="lb" style="width:30px"></i><i class="in"></i><i class="lb" style="width:40px"></i><i class="in"></i><i class="lb" style="width:50px"></i><i class="in"></i><i class="bt"></i></div></div>';
 const formReal='<div class="form-real" role="img" aria-label="이름, 이메일, 비밀번호 라벨과 입력칸이 모두 같은 간격으로 놓이고, 취소와 가입 버튼이 똑같이 생긴 회원가입 화면"><span>이름</span><i class="in"></i><span>이메일</span><i class="in"></i><span>비밀번호</span><i class="in"></i><div class="bt"><b>취소</b><b>가입</b></div></div>';
 const formFixed='<div class="form-real fixed" role="img" aria-label="라벨이 자기 입력칸에 바싹 붙고 항목 사이가 넓어진 회원가입 화면"><span>이름</span><i class="in"></i><span>이메일</span><i class="in"></i><span>비밀번호</span><i class="in"></i><div class="bt"><b>취소</b><b>가입</b></div></div>';
@@ -1277,10 +1311,10 @@ function home(){
       <button class="char" data-act="poke" aria-label="싹수 누르기"><img src="${A('char-home')}" alt=""></button>
     </header>
     <section class="today-card">
-      <div class="today-head"><p class="eyebrow">오늘의 학습</p><span class="tag">${ALL.find(l=>l.id==='near').title}</span></div>
+      <div class="today-head"><p class="eyebrow">오늘의 학습</p><span class="tag">${ALL.find(l=>l.id===TODAY).title}</span></div>
       <h2>아래 디자인의 문제점은?</h2>
-      <div class="preview" role="img" aria-label="회원가입 폼 화면">${formMock}</div>
-      <button class="start" data-act="today" data-id="near">${S.done.near?'다시 학습하기':'시작하기'}</button>
+      ${todayPrev(TODAY)}
+      <button class="start" data-act="today" data-id="${TODAY}">${S.done[TODAY]?'다시 학습하기':'시작하기'}</button>
     </section>
     <h2 class="home-sec">이어서 하기</h2>
     ${cont?`<button class="card lesson resume" data-act="resume" data-id="${cont.id}">
@@ -1354,7 +1388,7 @@ function my(){
       <div class="top"><span class="tag">${esc(r.tag)}</span>${r.sub?'<span class="tag outline">주관식</span>':''}<span class="date">${esc(r.date)}</span></div>
       <h3>${esc(r.q)}</h3><p class="ans">${r.sub?`<b style="color:var(--warn)">${r.score}점</b> · `:'내 답 · '}${esc(r.ans)}</p>
       ${r.right?`<p class="ans" style="background:none;padding:0 2px;color:var(--green);font-weight:700">정답 · ${esc(r.right)}</p>`:''}
-      <button class="again" data-act="start" data-id="${r.id}" style="margin-top:6px">다시 풀기</button>
+      <button class="again" data-act="redo" data-id="${r.id}" data-pi="${recPi(r)}" style="margin-top:6px">다시 풀기</button>
     </article>`).join(''):`<div class="card empty-note" style="margin:0">아직 틀린 문제가 없어요.<br>틀린 문제와 50점 이하 주관식 답이 여기에 모여요.</div>`}</div>
   </section>${tabbar()}
   ${V.settings?`<div class="dim" data-act="settings"></div>
@@ -1784,6 +1818,7 @@ const formRL=fix=>{
   const inner=f.map(x=>fix?`<div class="g"><span class="rl-lb">${x[0]}</span><div class="rl-in">${x[1]}</div></div>`:`<span class="rl-lb">${x[0]}</span><div class="rl-in">${x[1]}</div>`).join('');
   return `<div class="rl" role="img" aria-label="${fix?'라벨이 자기 입력칸에 바싹 붙고 항목 사이가 넓어진 회원가입 화면':'회원가입 화면. 이메일과 비밀번호 라벨이 자기 입력칸보다 바로 위 입력칸에 더 바짝 붙어 있어서 어느 칸의 라벨인지 헷갈린다'}"><div class="rl-bar">회원가입</div><div class="rl-body"><div class="rl-form ${fix?'fix':'bad'}">${inner}</div><div class="rl-btn">가입하기</div></div></div>`;
 };
+const elevRL=fix=>`<figure class="menuimg wide"><img src="assets/elev-${fix?'fix':'bad'}.webp" alt="${fix?'병원 엘리베이터 버튼 패널. 진료과 이름표가 자기 층 버튼 바로 왼쪽에 바싹 붙어 있고, 이름표와 버튼 한 쌍 사이가 넓게 떨어져 있다':'병원 엘리베이터 버튼 패널. 진료과 이름표가 자기 층 버튼 왼쪽에 있지만, 앞 버튼과의 거리도 비슷해서 이름표가 어느 층 버튼 것인지 헷갈린다'}" loading="lazy"></figure>`;
 const cartRL=(mode,L)=>{
   const items=[['a','#EDE3CF',SVG_TEE,'베이직 티셔츠','19,900원'],['b','#D3DEEA',SVG_MUG,'머그컵','12,000원']];
   const part=(k,cls,inner,label,sty)=>mode==='tap'
@@ -1821,13 +1856,13 @@ LS.near={
      body:()=>`${tmplHtml('어디가 가까이 · 멀리 있어서,\n근접성 때문에,\n사용자는 ~해요.',['어디','가까이 · 멀리','근접성','~해요'])}
        <div class="exm"><small>예시</small>숫자가 이름에서 멀고 옆 숫자와 같은 간격이라서, 근접성 때문에 사용자는 340이 무엇의 숫자인지 헷갈려요.</div>
        <div class="tip"><b>팁</b>관련 있는 것 사이는 좁게, 관련 없는 것 사이는 넓게 두면 돼요.</div>`}],
-  rx:{warmF:/라벨|입력|칸|이름|이메일|비밀번호|간격|사이|글자|중간|버튼|위|아래/,warmC:/헷갈|모르|멈칫|잘못|실수|어렵|찾|확인|혼란|틀리|어느/,P:/근접/,
+  rx:{warmF:/이름표|라벨|글자|이름|버튼|숫자|층|간격|사이|옆|앞|뒤|붙|가까|멀|중간|왼|오른/,warmC:/헷갈|모르|멈칫|잘못|실수|어렵|찾|확인|혼란|틀리|어느|엉뚱|다른 층|착각/,P:/근접/,
       p5F:/간격|줄|사이|항목|묶음|알림|계정|설정|여백|구분|스위치|토글|메뉴/,p5C:/헷갈|모르|구분|안 보|어렵|혼란|읽|찾|뭉|덩어리|한참/,p5I:/줄이|넓히|좁히|띄우|붙이|나누|구분선|묶|벌리|제목|그룹|여백/},
-  warm:{title:'회원가입 화면',say:'회원가입 하려는데 자꾸 멈칫하게 돼. 너도 그래? 어디서, 왜 그런 것 같아?',
-    mock:fix=>formRL(!!fix),fixedTitle:'이렇게 고치면 묶여 보여요',
-    ai:'회원가입 화면. "이메일", "비밀번호" 라벨이 자기 입력칸보다 바로 위 입력칸에 더 바짝 붙어 있어서 어느 칸의 라벨인지 헷갈린다.',
-    base:[['Fact','이메일·비밀번호 라벨이 자기 칸보다 위 칸에 더 가깝다.'],['Principle','근접성. 가까운 것끼리 관련 있다고 본다.'],['Consequence','라벨을 엉뚱한 칸과 짝지어 잘못 입력하거나, 확인하느라 멈칫한다.'],['개선안','라벨을 자기 칸에 바싹 붙이고, 항목 사이를 넓힌다.']],
-    rec:'회원가입 화면에서 멈칫하게 되는 곳을 느낀 대로 적기',rec1:'회원가입 화면, 근접성으로 다시 쓰기'},
+  warm:{title:'병원 엘리베이터',say:'병원 엘리베이터를 탔는데, 이름표가 어느 층 버튼 건지 헷갈려. 너도 그래? 어디서, 왜 그런 것 같아?',
+    mock:fix=>elevRL(!!fix),fixedTitle:'이렇게 고치면 묶여 보여요',
+    ai:'병원 엘리베이터 버튼 패널 사진. 층마다 진료과 이름표가 버튼 왼쪽에 붙어 있는데, 이름표와 자기 버튼 사이 간격이 앞 버튼과의 간격과 비슷하다. 예를 들어 9 버튼 바로 오른쪽에 8층 이름표가 붙어 있어서, 이름표가 9층 것인지 8층 것인지 헷갈린다. 이름표 글자는 독일어라 읽지 않아도 된다.',
+    base:[['Fact','이름표가 자기 버튼만큼이나 앞 버튼에도 가깝게 붙어 있다.'],['Principle','근접성. 가까운 것끼리 관련 있다고 본다.'],['Consequence','이름표를 엉뚱한 버튼과 짝지어 다른 층을 누르거나, 확인하느라 멈칫한다.'],['개선안','이름표를 자기 버튼에 바싹 붙이고, 이름표와 버튼 한 쌍 사이를 넓힌다.']],
+    rec:'병원 엘리베이터에서 헷갈리는 곳을 느낀 대로 적기',rec1:'병원 엘리베이터, 근접성으로 다시 쓰기'},
   guided:{title:'쇼핑 앱 장바구니',fixSay:'이렇게 고쳤어. 이름과 가격을 사진 바로 밑에 붙이고, 상품 사이는 띄웠어. 이제 짝이 바로 보이지?',done:'좋아, 여기까지 따라왔네. 이제 네가 직접 말해 볼 차례야.',
     s1:{say:'장바구니 보는데 이 글씨가 어느 상품 건지 자꾸 헷갈려. 어디가 그런 것 같아? 눌러 봐!',ok:k=>k==='txa',
       names:{pha:'첫 번째 상품 사진',txa:'첫 번째 상품 글자',phb:'두 번째 상품 사진',txb:'두 번째 상품 글자'},
@@ -2463,6 +2498,7 @@ function lesson(){
       <div class="center"><h1>${title} 완료</h1><p class="desc" style="margin-top:6px">마지막 피드백 문장은 ${b}점이에요.</p></div>
       <div class="stack"><button class="btn primary" data-act="home">홈으로</button><button class="btn ghost" data-act="tomy">틀린 문제 보기</button></div></div>`;
   }
+  if(L.only!=null)h=h.replace(/>(다음 실습|학습 완료|이대로 완료)</g,'>다시 풀기 끝내기<');
   let fb='';
   if(V.busy){fb=`<div class="sheet-dim" style="background:rgba(0,0,0,.55)"></div><div class="busy" role="status"><img src="${A('char-think')}" alt=""><span>읽는 중<span class="dotdot"></span></span></div>`}
   else if(L.fb){const f=L.fb;
@@ -2499,7 +2535,7 @@ function textFit(){try{
   sp.remove()}catch(e){}}
 textFit();addEventListener('load',textFit);
 function render(keepScroll,anim){
-  if(V.view==='lesson'&&['warm','concept','practice'].includes(V.L.step)){S.pos[V.L.id]={step:V.L.step,ci:V.L.ci,pi:V.L.pi,si:V.L.si||0};save()}
+  if(V.view==='lesson'&&V.L.only==null&&['warm','concept','practice'].includes(V.L.step)){S.pos[V.L.id]={step:V.L.step,ci:V.L.ci,pi:V.L.pi,si:V.L.si||0};save()}
   const sc=app.querySelector('.screen'), y=keepScroll&&sc?sc.scrollTop:0;
   app.dataset.anim=keepScroll?'':(anim||(V.view==='lesson'?'flow':'tab'));
   app.innerHTML=(V.view==='onb'?onb():V.view==='lesson'?lesson():V.tab==='home'?home():V.tab==='learn'?learn():my())+sheet()+(V.toast?`<div class="toast" role="status">${V.toast}</div>`:'');
@@ -2528,6 +2564,11 @@ const ACT={
   obnext(){if(V.ob<OB.length-1){V.ob++;render()}else{const el=document.getElementById('nm');S.name=el?el.value.trim().slice(0,8):'';ACT.obskip()}},
   obskip(){S.onboarded=true;save();V.view='tabs';V.tab='home';render()},
   start:e=>startLesson(e.dataset.id),
+  /* MY '다시 풀기': 그 문제 하나만 바로 연다 */
+  redo(e){const id=e.dataset.id,pi=+e.dataset.pi||0,had=S.pos[id];startLesson(id,'practice',pi);if(V.view!=='lesson')return;
+    const LC=LS[id],a=AN(),N=NP(id);
+    if(pi===N-1){a.final='';a.p5=null}else if(pi===(LC.v2?1:0)){a.re='';a.p1=null}else delete a.miss[LC.v2?'g':'p'+(pi+1)];
+    V.L.only=pi;if(had)S.pos[id]=had;else delete S.pos[id];save();render()},
   /* 홈 '오늘의 학습'은 소개 페이지 없이 Warm-Up부터 */
   today(e){const id=e.dataset.id;startLesson(id,'warm');if(V.view==='lesson'){V.L.noIntro=true;if(!S.done[id])S.prog[id]=0}},
   resume(e){const id=e.dataset.id,q=S.pos[id];if(q)startLesson(id,q.step,q.pi,q.ci,q.si);else startLesson(id)},
@@ -2551,6 +2592,7 @@ const ACT={
     if(L.step==='intro'){ACT.exit();return}
     if(L.step==='warm'){if(L.noIntro){ACT.exit();return}L.step='intro';reset()}
     else if(L.step==='concept'){if(L.ci>0){L.ci--;reset()}else{L.step='warm';reset();L.draft=a.warm||''}}
+    else if(L.step==='practice'&&L.only!=null&&(LC.v2&&L.pi===0?!(L.si>0):L.pi===N-1?!L.graded:!L.solved)){setTab('my');return}
     else if(L.step==='practice'){
       const rewritePi=1, finalPi=LC.v2?2:4, rewrite0=LC.v2?1:0;
       if(LC.v2&&L.pi===0){ if((L.si||0)>0){L.si--;L.solved=false;reset()} else {L.step='concept';L.ci=last;reset()} }
@@ -2562,7 +2604,7 @@ const ACT={
     render(false,'back')},
   cprev(){V.L.ci--;render(false,'back')},
   fxtog(e){V.L.orig=e.dataset.k==="1";render(true)},
-  pnext(){const L=V.L;L.orig=false;S.prog[L.id]=Math.max(S.prog[L.id]||0,Math.min(L.pi+1,NP(L.id)-1));save();L.pi++;L.si=0;L.tries=0;L.pick=null;L.pick2=null;L.solved=false;L.draft='';render()},
+  pnext(){const L=V.L;if(L.only!=null){retryDone();return}L.orig=false;S.prog[L.id]=Math.max(S.prog[L.id]||0,Math.min(L.pi+1,NP(L.id)-1));save();L.pi++;L.si=0;L.tries=0;L.pick=null;L.pick2=null;L.solved=false;L.draft='';render()},
   async rewrite1(){const L=V.L,LC=LS[L.id],a=AN(),t=L.draft.trim();if(t.length<6){L.fb=lazy;render(true);return}
     a.re=t;a.p1=null;save();
     const r=await ask(`화면: ${LC.warm.ai}
@@ -2615,15 +2657,9 @@ factText, principleText, consequenceText, improvementText에는 학습자 답에
     else a.p5=null;
     S.best[L.id]=Math.max(S.best[L.id]||0,p5get().score);save();L.graded=true;render()},
   rewrite(){V.L.graded=false;V.L.draft=AN().final;render()},
-  finish(){const id=V.L.id,LC=LS[id],a=AN(),d=new Date(),k=dkey(d),date=`${d.getMonth()+1}월 ${d.getDate()}일`,L1=byId(id).title+' · ';
+  finish(){if(V.L.only!=null){retryDone();return}const id=V.L.id,d=new Date(),k=dkey(d);
     S.done[id]=true;S.prog[id]=NP(id);delete S.pos[id];if(!S.days.includes(k))S.days.push(k);S.tries[id]=(S.tries[id]||0)+1;
-    const v2=LC.v2,m=a.miss||{},g1=a.re?p1get():null,s1=g1?Math.round(((g1.f?1:0)+(g1.p?1:0)+(g1.c?1:0))/3*100):null,s5=p5get().score;
-    const mine=[s5<=50&&{tag:L1+'실습문제 '+NP(id),q:LC.p5.rec,ans:a.final,score:s5,sub:true,date,id},
-      ...(v2?[]:[m.p4&&{tag:L1+'실습문제 4',q:LC.p4.title,ans:m.p4.ans,right:m.p4.right,date,id},
-        m.p3&&{tag:L1+'실습문제 3',q:LC.p3.title,ans:m.p3.ans,right:m.p3.right,date,id},
-        m.p2&&{tag:L1+'실습문제 2',q:LC.p2.title,ans:m.p2.ans,date,id}]),
-      s1!==null&&s1<=50&&{tag:L1+'실습문제 '+(v2?2:1),q:LC.warm.rec1,ans:a.re,score:s1,sub:true,date,id},
-      v2&&m.g&&{tag:L1+'실습문제 1',q:m.g.q,ans:m.g.ans,right:m.g.right,date,id}].filter(Boolean).map(r=>(r.miss=true,r));
+    const mine=recsFor(id);
     S.records=mine.concat(S.records.filter(r=>r.id!==id));
     save();V.L.step='finish';render()},
   fbok(){const f=V.L.fb;V.L.fb=null;if(f.next)f.next();else if(!f.ok&&!f.lazy&&!f.keep)V.L.pick=null;render(!f.next)},
