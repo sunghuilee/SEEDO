@@ -1055,6 +1055,13 @@ details.card.tg .tgb{padding:0 14px 16px}
 .chips{gap:7px}
 .unit,.home-sec{font-size:13px;font-weight:700}
 /* 학습 시작 화면: 제목·단계·시작하기를 아래쪽으로 모아 엄지가 닿게 한다 */
+.flow-body.fin{min-height:calc(100% - 118px);gap:22px;padding-bottom:32px}
+.flow-body.fin>.voice{margin-top:auto;flex-direction:column-reverse;align-items:center;gap:22px;margin-bottom:20px}
+.flow-body.fin>.voice .bubble{position:relative;margin:0;text-align:center;border-radius:18px;padding:12px 18px}
+.flow-body.fin>.voice .bubble::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#fff;border-right:1px solid #E6EAE7;border-bottom:1px solid #E6EAE7;transform:translateX(-50%) rotate(45deg)}
+.flow-body.fin>.center{margin-bottom:auto;margin-top:-14px}
+.flow-body.fin>.stack{margin-top:auto;gap:10px}
+.flow-body.fin>.center h1{font-size:24px}.flow-body.fin>.center .desc{font-size:14px;margin-top:10px}
 .flow-body.introb{min-height:calc(100% - 78px);justify-content:center;padding-bottom:40px}
 .flow-body.introb .intro-top{margin-top:0;padding-top:0}
 /* 홈 상단: 작은 로고 위에, 토스·듀오링고처럼 큼직한 굵은 인사 한 덩어리. 이름만 초록 포인트 */
@@ -2734,10 +2741,10 @@ function lesson(){
   }
   else if(L.step==='finish'){
     const b=p5get().score;
-    h=flowHead(4,'완료')+`<div class="confetti" aria-hidden="true">${Array.from({length:16},(_,i)=>`<i style="left:${4+i*6}%;background:${['#00A14D','#FFB400','#FF8FB1','#9BD3B3'][i%4]};animation-delay:${(i*37%10)/14}s"></i>`).join('')}</div><div class="flow-body">
-      <div class="voice" style="justify-content:center;margin-top:6px"><img src="${A('char-yay')}" alt="" style="width:118px"><span class="bubble">${b>=75?'느낌으로 쓰던 애가<br>이제 근거로 쓰네?':'끝까지 했네. 인정.<br>내일 또 와라?'}</span></div>
+    h=flowHead(4,'완료')+`<div class="confetti" aria-hidden="true">${Array.from({length:16},(_,i)=>`<i style="left:${4+i*6}%;background:${['#00A14D','#FFB400','#FF8FB1','#9BD3B3'][i%4]};animation-delay:${(i*37%10)/14}s"></i>`).join('')}</div><div class="flow-body fin">
+      <div class="voice" style="justify-content:center"><img src="${A('char-yay')}" alt="" style="width:140px"><span class="bubble">${b>=75?'느낌으로 쓰던 애가<br>이제 근거로 쓰네?':'끝까지 했네. 인정.<br>내일 또 와라?'}</span></div>
       <div class="center"><h1>${title} 완료</h1><p class="desc" style="margin-top:6px">${b>0?`마지막 피드백 문장은 ${b}점이에요.`:'끝까지 마쳤어요. 수고했어요!'}</p></div>
-      <div class="stack"><button class="btn primary" data-act="home">홈으로</button><button class="btn ghost" data-act="tomy">틀린 문제 보기</button></div></div>`;
+      <div class="stack"><button class="btn primary" data-act="home">홈으로</button><button class="btn ghost" data-act="tab" data-tab="learn">다른 학습 보기</button></div></div>`;
   }
   if(L.only!=null)h=h.replace(/>(다음 실습|학습 완료|이대로 완료)</g,'>다시 풀기 끝내기<');
   let fb='';
