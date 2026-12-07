@@ -1140,6 +1140,39 @@ details.old.top{margin:0 0 12px;border-top:0;padding:0 0 12px;border-bottom:1px 
   .screen{padding-bottom:calc(122px + env(safe-area-inset-bottom,0px))}
   .screen.flow{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
 }
+/* 서술형 답 칸(어디가·왜·그래서) — 초록 하나 + 회색 */
+.qrow{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-bottom:-4px}
+.qrow>h1{flex:1;min-width:0}
+.cbk{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px 0 11px;border-radius:17px;background:#fff;color:var(--green);font-size:13px;font-weight:800;border:1.5px solid #BFE6CF}
+.cbk svg{width:17px;height:17px}
+.cbk.on{background:var(--green);color:#fff;border-color:var(--green)}
+.fpc{position:relative;display:flex;flex-direction:column;gap:10px;padding-left:32px}
+.fpc::before{content:"";position:absolute;left:11px;top:16px;bottom:40px;width:2px;background:#E3E5E8}
+.fr{position:relative}
+.fd{position:absolute;left:-32px;top:13px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:#fff;border:2px solid #C9CDD2;color:#9AA0A6;box-sizing:border-box}
+.fr.done .fd{background:var(--green);border-color:var(--green);color:#fff}
+.fb{display:block;background:#fff;border-radius:16px;padding:12px 14px;border:1.5px solid transparent;cursor:text}
+.fr:focus-within .fb{border-color:var(--green);box-shadow:0 4px 14px rgba(0,161,77,.12)}
+.fr:focus-within .fd{border-color:var(--green);color:var(--green)}
+.fr.done:focus-within .fd{color:#fff}
+.fq{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.fq b{font-size:13px;font-weight:800}.fq small{font-size:11px;color:var(--mute);font-weight:500}
+.fpc-in{display:block;width:100%;border:0;outline:0;resize:none;background:none;padding:0;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);min-height:24px;overflow:hidden;border-radius:0}
+.fb .fpc-in:focus-visible{outline:none}
+.csheet .cmp2 .t.no{color:var(--mute)}
+.fpc-in::placeholder{color:#B5B8BC}
+.fcnt{text-align:center;font-size:12px;color:var(--mute);margin:2px 0 0 -32px}
+.csheet{max-height:82%;display:flex;flex-direction:column}
+.csheet .ch{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.csheet .ci{width:34px;height:34px;border-radius:11px;background:#F1F3F5;color:#333;display:grid;place-items:center;flex:none}.csheet .ci svg{width:19px;height:19px}
+.csheet .ch h2{font-size:19px;font-weight:800;flex:1}
+.csheet .cx{width:34px;height:34px;display:grid;place-items:center;color:var(--mute)}.csheet .cx svg{width:20px;height:20px}
+.csheet .cbody{overflow:auto;flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.csheet .cdef{font-size:15px;line-height:1.6;color:#222;font-weight:500}
+.csheet .ccmp .cmpcol,.csheet .ccmp>*{max-width:100%}
+.csheet .cs-card{box-shadow:none;border:1px solid var(--line);margin:0}
+.csheet .cft{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:14px}
+.csheet .cft span{color:var(--mute)}.csheet .cft button{color:var(--green);font-weight:800;font-size:13px}
 </style>
 </head>
 <body>
@@ -1844,6 +1877,32 @@ Object.assign(LS.g1,{
 });
 
 /* ================= 근접성 (새 학습 틀: 웜업 → 개념 카드 3장 → 실습 3) ================= */
+const BOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10.3 5.3 7.9 4.8 4 5v13c3.9-.2 6.3.3 8 1.5 1.7-1.2 4.1-1.7 8-1.5V5c-3.9-.2-6.3.3-8 1.5z"/><path d="M12 6.5v13"/></svg>';
+/* 서술형 답 칸: 어디가(F)·왜(P)·그래서(C)(+개선안)를 한 칸씩 나눠 쓰고, 제출할 때 한 문장으로 이어 붙인다 */
+const FPC_ROWS=[['f','F','어디가 문제야?','보이는 그대로','예: 어느 부분이 어떻게 생겼어'],['p','P','어떤 원칙 때문이야?','원칙 이름 + 이유','예: ○○가 부족해서, ~가 안 돼'],['c','C','그래서 사용자는?','행동으로','예: ~해서 헤매요'],['i','+','어떻게 고치면 돼?','한 가지만','예: ~를 ~로 바꿔요']];
+const fpcKeys=withFix=>withFix?['f','p','c','i']:['f','p','c'];
+const fpcJoin=(P,keys)=>{const t=keys.map(k=>(P[k]||'').trim()).filter(Boolean);return t.join(', ').replace(/[,.]\s*,/g,',')};
+const fpcFilled=(P,keys)=>keys.filter(k=>(P[k]||'').trim().length>=2).length;
+function fpcBox(act,withFix,label){
+  const L=V.L;if(!L.parts)L.parts={f:L.draft||''};const P=L.parts,keys=fpcKeys(withFix),n=fpcFilled(P,keys);
+  return `<div class="fpc" id="fpc" data-keys="${keys.join('')}" role="group" aria-label="${label}">${FPC_ROWS.filter(r=>keys.includes(r[0])).map(([k,ab,q,sm,ph])=>`
+    <div class="fr ${(P[k]||'').trim().length>=2?'done':''}" data-k="${k}"><span class="fd" aria-hidden="true">${ab}</span>
+      <label class="fb"><span class="fq"><b>${q}</b><small>${sm}</small></span><textarea id="fpc-${k}" class="fpc-in" rows="1" placeholder="${ph}" aria-label="${q}">${esc(P[k]||'')}</textarea></label></div>`).join('')}
+    <p class="fcnt" id="fcnt">${keys.length}칸 중 ${n}칸 썼어요</p></div>
+    <button class="btn primary" data-act="${act}" id="submit" ${n<keys.length?'disabled':''}>제출하고 AI 피드백 받기</button>`;
+}
+const partsOf=(txt,saved)=>saved?{...saved}:{f:txt||''};
+/* 문제 화면 오른쪽 위 '개념 보기' 버튼과, 눌렀을 때 올라오는 개념 시트 */
+const qHead=(t,hh)=>`<div class="qrow">${hh(t)}<button class="cbk ${V.csheet?'on':''}" data-act="csheet" aria-haspopup="dialog">${BOOK}개념 보기</button></div>`;
+function conceptSheet(){
+  if(V.view!=='lesson'||!V.csheet)return '';
+  const LC=LS[V.L.id],cs=LC.cards||LC.concepts||[],c0=cs[0],c1=cs[1],all=V.csheet==='all';
+  const card=c=>`<article class="card panel concept v2c cs-card">${c.tag?`<span class="ctag">${c.tag}</span>`:''}<h2>${c.t}</h2><p class="key ${c.soft?'soft':''}">${c.one}</p>${typeof c.body==='function'?c.body():''}</article>`;
+  return `<div class="sheet-dim" data-act="csheetx"></div><div class="sheet csheet" role="dialog" aria-label="${LC.pname} 다시 보기">
+    <div class="ch"><span class="ci">${BOOK}</span><h2>${LC.pname} 다시 보기</h2><button class="cx" data-act="csheetx" aria-label="닫기">${XI}</button></div>
+    <div class="cbody">${all?cs.map(card).join(''):`<p class="cdef">${c0?c0.one:''}</p>${c1&&typeof c1.body==='function'?`<div class="ccmp">${c1.body()}</div>`:''}`}</div>
+    <div class="cft"><span>✓ 쓰던 답은 그대로 있어요</span>${all?'<button data-act="csheet1">간단히 보기</button>':'<button data-act="csheetall">개념 카드 전체 보기 ›</button>'}</div></div>`;
+}
 const talk=(t,img)=>`<div class="named talk"><img src="${A(img||'char-think')}" alt=""><span class="bubble">${t}</span></div>`;
 const SVG_TEE='<svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><path d="M42 10 28 16 14 30l10 9 6-5v40h60V34l6 5 10-9-14-14-14-6c-4 8-32 8-36 0z" fill="#fff" stroke="#B6A27C" stroke-width="2.5" stroke-linejoin="round"/></svg>';
 const SVG_MUG='<svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><rect x="38" y="14" width="38" height="50" rx="7" fill="#fff" stroke="#7F98B3" stroke-width="2.5"/><path d="M76 28h8a9 9 0 0 1 0 18h-8" fill="none" stroke="#7F98B3" stroke-width="2.5"/></svg>';
@@ -2465,12 +2524,12 @@ function lesson(){
     if(pi===-1){ h=v2Guided(); }
     else if(pi===0){
       if(!L.solved){
-        h=flowHead(3,right)+`<div class="flow-body">${hh(LC.warm.title+', 다시')}
+        h=flowHead(3,right)+`<div class="flow-body">${qHead(LC.warm.title+', 다시',hh)}
           ${talk(LC.warm.reSay?LC.warm.reSay:LC.v2?`아까 그 ${LC.warm.title} 다시 보자. 아까는 느낌대로 적었잖아. 이번엔 방금 배운 말로, 어디가 왜 문제인지 다시 써 봐.`:'개념 봤으니까 이제 다르게 보일걸? 아까 쓴 답을 배운 이름으로 다시 써 봐.')}
           <section class="card shot"><b>아까 본 화면</b>${LC.warm.mock(false)}</section>
           <section class="card mine"><b>아까 쓴 답 · Warm-Up</b>${esc(a.warm)}</section>
-          <textarea id="ans" placeholder="어디가(Fact), 어떤 원칙 때문에(Principle), 그래서 사용자가(Consequence), 이렇게 고치면(개선안)" aria-label="다시 쓴 답">${esc(L.draft)}</textarea>
-          <button class="btn primary" data-act="rewrite1" id="submit" ${L.draft.trim().length<2?'disabled':''}>제출하고 AI 피드백 받기</button></div>`;
+          ${LC.v2?fpcBox('rewrite1',false,'다시 쓴 답'):`<textarea id="ans" placeholder="어디가(Fact), 어떤 원칙 때문에(Principle), 그래서 사용자가(Consequence), 이렇게 고치면(개선안)" aria-label="다시 쓴 답">${esc(L.draft)}</textarea>
+          <button class="btn primary" data-act="rewrite1" id="submit" ${L.draft.trim().length<2?'disabled':''}>제출하고 AI 피드백 받기</button>`}</div>`;
       } else {
         const g=p1get(), all=g.f&&g.p&&g.c, B1=Object.fromEntries(LC.warm.base.map(x=>[x[0],x[1]]));
         const gotP=g.p&&!RXC().P.test(a.warm);
@@ -2509,12 +2568,12 @@ function lesson(){
         ${L.solved?'<button class="btn primary" data-act="pnext">다음 실습</button>':''}</div>`;
     } else if(pi===4 && !L.graded){
       const P=LC.p5;
-      h=flowHead(3,right)+`<div class="flow-body">${hh(P.title)}
+      h=flowHead(3,right)+`<div class="flow-body">${LC.v2?qHead(P.title,hh):hh(P.title)}
         ${talk(P.say)}
         ${P.mock.includes('class="mk')?`<div class="card panel" style="padding:16px">${P.mock}</div>`:P.mock}
         <div class="quote"><small>팀원의 피드백</small>“${P.quote}”</div>
-        <textarea id="ans" placeholder="어디가(Fact), 어떤 원칙 때문에(Principle), 그래서 사용자가(Consequence), 이렇게 고치면(개선안)" aria-label="고쳐 쓴 피드백">${esc(L.draft)}</textarea>
-        <button class="btn primary" data-act="final" id="submit" ${L.draft.trim().length<2?'disabled':''}>제출하고 AI 피드백 받기</button></div>`;
+        ${LC.v2?fpcBox('final',true,'고쳐 쓴 피드백'):`<textarea id="ans" placeholder="어디가(Fact), 어떤 원칙 때문에(Principle), 그래서 사용자가(Consequence), 이렇게 고치면(개선안)" aria-label="고쳐 쓴 피드백">${esc(L.draft)}</textarea>
+        <button class="btn primary" data-act="final" id="submit" ${L.draft.trim().length<2?'disabled':''}>제출하고 AI 피드백 받기</button>`}</div>`;
     } else {
       const g=p5get(), B5=segsOf(LC.p5.base);
       const say=g.say?esc(g.say):g.pass?(g.score===100?'이제 이유로 말하네! 싹수가 보인다 보여':'좋아, 어디가 왜 문제인지 드러났어.')
@@ -2579,7 +2638,8 @@ function render(keepScroll,anim){
   if(V.view==='lesson'&&V.L.only==null&&['warm','concept','practice'].includes(V.L.step)){S.pos[V.L.id]={step:V.L.step,ci:V.L.ci,pi:V.L.pi,si:V.L.si||0};save()}
   const sc=app.querySelector('.screen'), y=keepScroll&&sc?sc.scrollTop:0;
   app.dataset.anim=keepScroll?'':(anim||(V.view==='lesson'?'flow':'tab'));
-  app.innerHTML=(V.view==='onb'?onb():V.view==='lesson'?lesson():V.tab==='home'?home():V.tab==='learn'?learn():my())+sheet()+(V.toast?`<div class="toast" role="status">${V.toast}</div>`:'');
+  app.innerHTML=(V.view==='onb'?onb():V.view==='lesson'?lesson():V.tab==='home'?home():V.tab==='learn'?learn():my())+sheet()+conceptSheet()+(V.toast?`<div class="toast" role="status">${V.toast}</div>`:'');
+  app.querySelectorAll('.fpc-in').forEach(t=>{if(t.value){t.style.height='auto';t.style.height=t.scrollHeight+'px'}});
   const ns=app.querySelector('.screen'); if(ns&&y) ns.scrollTop=y;
   if(!keepScroll&&!REDUCED) app.querySelectorAll('[data-count]').forEach(el=>{
     const to=+el.dataset.count,t0=performance.now();
@@ -2597,7 +2657,7 @@ function startLesson(id,step,pi,ci,si){
   if(!l.ready){toast('이 학습은 아직 문제를 준비하고 있어요');return}
   V.view='lesson';V.segN=0;V.L={id,step:step||'intro',ci:ci||0,pi:pi||0,si:si||0,tries:0,pick:null,pick2:null,solved:false,fb:null,draft:'',graded:false};render();
 }
-function setTab(t){V.view='tabs';V.tab=t;V.settings=false;V.sheet=null;try{history.replaceState(null,'','#'+t)}catch(e){location.hash=t}render()}
+function setTab(t){V.view='tabs';V.tab=t;V.settings=false;V.sheet=null;V.csheet=null;try{history.replaceState(null,'','#'+t)}catch(e){location.hash=t}render()}
 const lazy={ok:false,lazy:true,say:'ㅡㅡ 그게 다야?',ex:'눈에 걸린 데 딱 한 곳만 말해 봐.',btn:'다시 쓰기'};
 
 const ACT={
@@ -2616,6 +2676,10 @@ const ACT={
   review:e=>startLesson(e.dataset.id,'concept'),
   open(e){const id=e.dataset.id;if(S.done[id]){V.sheet=id;render(true)}else if(S.pos[id])ACT.resume(e);else startLesson(id)},
   sheetx(){V.sheet=null;render(true)},
+  csheet(){V.csheet=V.csheet?null:'one';render(true)},
+  csheetx(){V.csheet=null;render(true)},
+  csheetall(){V.csheet='all';render(true)},
+  csheet1(){V.csheet='one';render(true)},
   fav(e){const id=e.dataset.id;S.fav[id]=!S.fav[id];save();document.getElementById('learn-list').innerHTML=learnList();const st=app.querySelector(`.star[data-id="${id}"]`);if(st)st.classList.add('pop')},
   filter(e){V.filter=e.dataset.f;document.getElementById('learn-list').innerHTML=learnList()},
   settings(){V.settings=!V.settings;V.confirmOut=false;render(true)},
@@ -2627,9 +2691,9 @@ const ACT={
   poke(e){const b=document.getElementById('hb');e.classList.remove('jump');b.classList.remove('swap');void e.offsetWidth;e.classList.add('jump');b.textContent=POKES[pokeN++%POKES.length];b.classList.add('swap')},
   go(e){const id=V.L.id;V.L.step=e.dataset.step;V.L.draft='';if(!S.done[id])S.prog[id]=0;render()},
   warm(){const t=V.L.draft.trim();if(t.length<2)return;const a=AN();a.warm=t;a.re='';a.p1=null;a.miss={};save();V.L.step='concept';V.L.ci=0;V.L.draft='';render()},
-  cnext(){const n=LS[V.L.id].concepts.length;if(V.L.ci<n-1){V.L.ci++;render()}else{V.L.step='practice';V.L.pi=0;V.L.draft='';V.L.solved=false;render()}},
+  cnext(){const n=LS[V.L.id].concepts.length;if(V.L.ci<n-1){V.L.ci++;render()}else{V.L.step='practice';V.L.pi=0;V.L.draft='';V.L.parts=null;V.L.solved=false;render()}},
   back(){const L=V.L,LC=LS[L.id],a=AN(),N=NP(L.id),last=LC.concepts.length-1;
-    const reset=()=>{L.pick=null;L.pick2=null;L.fb=null;L.draft='';L.tries=0};
+    const reset=()=>{L.pick=null;L.pick2=null;L.fb=null;L.draft='';L.parts=null;L.tries=0};
     if(L.step==='intro'){ACT.exit();return}
     if(L.step==='warm'){if(L.noIntro){ACT.exit();return}L.step='intro';reset()}
     else if(L.step==='concept'){if(L.ci>0){L.ci--;reset()}else{L.step='warm';reset();L.draft=a.warm||''}}
@@ -2637,16 +2701,16 @@ const ACT={
     else if(L.step==='practice'){
       const rewritePi=1, finalPi=LC.v2?2:4, rewrite0=LC.v2?1:0;
       if(LC.v2&&L.pi===0){ if((L.si||0)>0){L.si--;L.solved=false;reset()} else {L.step='concept';L.ci=last;reset()} }
-      else if(L.pi===rewrite0){ if(L.solved){L.solved=false;reset();L.draft=a.re||''} else if(LC.v2){L.pi=0;L.si=2;L.solved=true;L.orig=false;reset()} else {L.step='concept';L.ci=last;reset()} }
-      else if(L.pi===finalPi){ if(L.graded){L.graded=false;reset();L.draft=a.final||''} else {L.pi=finalPi-1;L.solved=true;L.orig=false;reset()} }
+      else if(L.pi===rewrite0){ if(L.solved){L.solved=false;reset();L.draft=a.re||'';L.parts=partsOf(a.re,a.reParts)} else if(LC.v2){L.pi=0;L.si=2;L.solved=true;L.orig=false;reset()} else {L.step='concept';L.ci=last;reset()} }
+      else if(L.pi===finalPi){ if(L.graded){L.graded=false;reset();L.draft=a.final||'';L.parts=partsOf(a.final,a.finalParts)} else {L.pi=finalPi-1;L.solved=true;L.orig=false;reset()} }
       else {L.pi--;L.solved=true;L.orig=false;reset()}
     }
     else if(L.step==='finish'){L.step='practice';L.pi=N-1;L.graded=true;reset()}
     render(false,'back')},
   cprev(){V.L.ci--;render(false,'back')},
   fxtog(e){V.L.orig=e.dataset.k==="1";render(true)},
-  pnext(){const L=V.L;if(L.only!=null){retryDone();return}L.orig=false;S.prog[L.id]=Math.max(S.prog[L.id]||0,Math.min(L.pi+1,NP(L.id)-1));save();L.pi++;L.si=0;L.tries=0;L.pick=null;L.pick2=null;L.solved=false;L.draft='';render()},
-  async rewrite1(){const L=V.L,LC=LS[L.id],a=AN(),t=L.draft.trim();if(t.length<6){L.fb=lazy;render(true);return}
+  pnext(){const L=V.L;if(L.only!=null){retryDone();return}L.orig=false;S.prog[L.id]=Math.max(S.prog[L.id]||0,Math.min(L.pi+1,NP(L.id)-1));save();L.pi++;L.si=0;L.tries=0;L.parts=null;V.csheet=null;L.pick=null;L.pick2=null;L.solved=false;L.draft='';render()},
+  async rewrite1(){V.csheet=null;const L=V.L,LC=LS[L.id],a=AN(),t=L.draft.trim();if(L.parts)a.reParts={...L.parts};if(t.length<6){L.fb=lazy;render(true);return}
     a.re=t;a.p1=null;save();
     const r=await ask(`화면: ${LC.warm.ai}
 학습자는 개념을 배우기 전에 이 화면을 보고 느낀 점을 이렇게 적었어: "${a.warm}"
@@ -2659,7 +2723,7 @@ const ACT={
 출력: {"say":string,"fact":boolean,"principle":boolean,"consequence":boolean,"factText":string,"principleText":string,"consequenceText":string}`);
     if(r){const fl={f:!!r.fact,p:!!r.principle,c:!!r.consequence};a.p1={for:t,f:fl.f,p:fl.p,c:fl.c,sp:cleanSpans({f:r.factText,p:r.principleText,c:r.consequenceText},t,fl),say:str(r.say,180)||p1rule().say,ai:true};save()}
     L.solved=true;L.orig=false;render()},
-  again1(){const L=V.L;L.solved=false;L.draft=AN().re;render()},
+  again1(){const L=V.L,a=AN();L.solved=false;L.draft=a.re;L.parts=partsOf(a.re,a.reParts);render()},
   tap(e){const L=V.L,k=e.dataset.k,P=LS[L.id].p2;L.pick=k;
     if(!P.ok(k)){miss('p2',{ans:'다른 곳을 찍었어요'})}
     if(!P.ok(k))L.fb={ok:false,say:P.no.say,ex:P.no.ex,btn:P.no.btn,items:[{l:'내가 찍은 곳',v:'여기가 아니에요',ok:false}]};
@@ -2684,7 +2748,7 @@ ${P.crit}
     const it=[{l:'내가 고른 답',v:P.opts[k],ok:k===P.right}];
     if(k===P.right){L.solved=true;L.orig=false;L.fb={ok:true,say:P.okSay,ex:P.okEx,btn:'확인',items:it}}
     else{miss('p4',{ans:P.opts[k],right:P.opts[P.right]});L.fb={ok:false,say:'음, 다시 볼까? 할 수 있어',ex:P.no[k],btn:'다시 풀기',items:it}}render(true)},
-  async final(){const L=V.L,LC=LS[L.id],a=AN(),t=L.draft.trim();if(t.length<6){L.fb=lazy;render(true);return}
+  async final(){V.csheet=null;const L=V.L,LC=LS[L.id],a=AN(),t=L.draft.trim();if(L.parts)a.finalParts={...L.parts};if(t.length<6){L.fb=lazy;render(true);return}
     a.final=t;S.prog[L.id]=NP(L.id);save();
     const r=await ask(`화면: ${LC.p5.ai}
 팀원이 남긴 두루뭉실한 피드백 "${LC.p5.quote}"를, 학습자가 어디가 왜 문제인지 드러나게 고쳐 썼어.
@@ -2697,7 +2761,7 @@ factText, principleText, consequenceText, improvementText에는 학습자 답에
     if(r){const f=!!r.fact,p=!!r.principle,c=!!r.consequence,i2=!!r.improvement;a.p5={for:t,f,p,c,i:i2,sp:cleanSpans({f:r.factText,p:r.principleText,c:r.consequenceText,i:r.improvementText},t,{f,p,c,i:i2}),score:(f+p+c+i2)*25,pass:f&&p,say:str(r.say,140),ai:true}}
     else a.p5=null;
     S.best[L.id]=Math.max(S.best[L.id]||0,p5get().score);save();L.graded=true;render()},
-  rewrite(){V.L.graded=false;V.L.draft=AN().final;render()},
+  rewrite(){const a=AN();V.L.graded=false;V.L.draft=a.final;V.L.parts=partsOf(a.final,a.finalParts);render()},
   finish(){if(V.L.only!=null){retryDone();return}const id=V.L.id,d=new Date(),k=dkey(d);
     S.done[id]=true;S.prog[id]=NP(id);delete S.pos[id];if(!S.days.includes(k))S.days.push(k);S.tries[id]=(S.tries[id]||0)+1;
     const mine=recsFor(id);
@@ -2723,8 +2787,14 @@ app.addEventListener('click',ev=>{if(V.busy)return;const el=ev.target.closest('[
 app.addEventListener('input',ev=>{
   if(ev.target.id==='q'){V.q=ev.target.value;document.getElementById('learn-list').innerHTML=learnList()}
   if(ev.target.id==='ans'){V.L.draft=ev.target.value;const b=document.getElementById('submit');if(b)b.disabled=V.L.draft.trim().length<2}
+  if(ev.target.classList&&ev.target.classList.contains('fpc-in')){const L=V.L,box=document.getElementById('fpc');if(!L.parts)L.parts={};
+    const k=ev.target.id.slice(4);L.parts[k]=ev.target.value;const keys=box.dataset.keys.split('');L.draft=fpcJoin(L.parts,keys);
+    ev.target.closest('.fr').classList.toggle('done',ev.target.value.trim().length>=2);
+    ev.target.style.height='auto';ev.target.style.height=ev.target.scrollHeight+'px';
+    const n=fpcFilled(L.parts,keys);document.getElementById('fcnt').textContent=`${keys.length}칸 중 ${n}칸 썼어요`;
+    const b=document.getElementById('submit');if(b)b.disabled=n<keys.length}
 });
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(V.settings){V.settings=false;render(true)}else if(V.sheet){V.sheet=null;render(true)}}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(V.settings){V.settings=false;render(true)}else if(V.sheet){V.sheet=null;render(true)}else if(V.csheet){V.csheet=null;render(true)}}});
 let tx=null;
 app.addEventListener('touchstart',ev=>{tx=ev.target.closest('.concept')?ev.touches[0].clientX:null},{passive:true});
 app.addEventListener('touchend',ev=>{if(tx===null)return;const dx=ev.changedTouches[0].clientX-tx;tx=null;
