@@ -1,0 +1,14 @@
+{
+  "name": "SEEDO",
+  "short_name": "SEEDO",
+  "description": "UX 원칙을 직접 써 보며 배우는 학습 앱",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "lang": "ko",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
