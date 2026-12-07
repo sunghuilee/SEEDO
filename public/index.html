@@ -2835,7 +2835,9 @@ const ACT={
   logout(){if(!V.confirmOut){V.confirmOut=true;render(true);return}
     S=fresh();save();V.confirmOut=false;V.settings=false;V.ob=0;V.filter='all';V.q='';V.tab='home';V.view='onb';render()},
   toast:e=>toast(e.dataset.msg),
-  exit(){V.view='tabs';render()},
+  exit(){const L=V.L;
+    if(L&&L.draft&&L.draft.trim()&&!V.exitArm){V.exitArm=true;toast('쓰던 답은 저장되지 않아요. 나가려면 한 번 더 눌러요');setTimeout(()=>{V.exitArm=false},3000);return}
+    V.exitArm=false;V.view='tabs';render()},
   poke(e){const b=document.getElementById('hb');e.classList.remove('jump');b.classList.remove('swap');void e.offsetWidth;e.classList.add('jump');b.textContent=POKES[pokeN++%POKES.length];b.classList.add('swap')},
   go(e){const id=V.L.id;V.L.step=e.dataset.step;V.L.draft='';if(!S.done[id])S.prog[id]=0;render()},
   warm(){const t=V.L.draft.trim();if(t.length<2)return;const a=AN();a.warm=t;a.re='';a.p1=null;a.miss={};save();V.L.step='concept';V.L.ci=0;V.L.draft='';render()},
