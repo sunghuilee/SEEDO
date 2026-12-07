@@ -275,6 +275,27 @@ textarea::placeholder{color:var(--mute-2)}
 .concept h3{font-size:12px;font-weight:700;color:var(--green);margin-top:16px}
 .concept p{font-size:14px;margin-top:6px}
 .flow-body .dots{display:flex;gap:3px;justify-content:center}
+/* 개념: 겹쳐 쌓인 카드를 옆으로 밀어 넘기기 */
+.cflow{padding-left:0;padding-right:0}
+.cstack{padding:30px 20px 6px}
+.cdeck{position:relative;transition:height .35s cubic-bezier(.2,.8,.2,1);user-select:none;-webkit-user-select:none}
+.cdeck>.concept{position:absolute;left:0;right:0;top:0;margin:0;box-sizing:border-box;overflow:hidden;touch-action:pan-y;cursor:grab;
+  transform-origin:50% 0;box-shadow:0 6px 18px rgba(0,0,0,.09);
+  transition:transform .38s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.cdeck>.concept.front{cursor:grab}
+.cdeck>.concept.drag{transition:none;cursor:grabbing}
+.cdeck.nt>.concept,.cdeck.nt{transition:none}
+.cdeck>.concept.gone{pointer-events:none}
+.cdots{margin-top:2px}
+.concept .ccount{position:absolute;top:22px;right:22px;font-size:13px;font-weight:700;line-height:22px;color:#9AA0A6;letter-spacing:.2px}
+.concept .ccount em{font-style:normal;color:inherit;font-weight:inherit;margin:0 1px}
+.cdots i{cursor:pointer;transition:width .2s,background .2s}
+.cbar{position:relative;height:56px;margin:2px 20px 0}
+.cbar .chint,.cbar .cgo{position:absolute;left:0;right:0;top:0;transition:opacity .25s,transform .25s}
+.chint{margin:0;text-align:center;font-size:13px;color:var(--mute);line-height:56px;opacity:0;pointer-events:none}
+.chint.show{opacity:1}
+.cgo{opacity:0;pointer-events:none;transform:translateY(8px)}
+.cgo.show{opacity:1;pointer-events:auto;transform:none}
 .ring{position:relative;width:94px;height:94px;margin:0 auto}
 .ring svg{width:94px;height:94px;transform:rotate(-90deg)}
 .ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
@@ -2546,13 +2567,14 @@ function lesson(){
   }
   else if(L.step==='concept'){
     const cs=LC.concepts,c=cs[L.ci],last=L.ci===cs.length-1;
-    h=flowHead(2,`${L.ci+1}/${cs.length}`)+`<div class="flow-body">
-      ${LC.v2?`<article class="card panel concept v2c"><span class="ctag">${c.tag}</span><h2>${c.t}</h2><p class="key ${c.soft?'soft':''}">${c.one}</p>${c.body()}</article>`:`<article class="card panel concept"><span class="ctag">개념 ${L.ci+1}</span><h2>${c.t}</h2><p class="key">${c.one}</p><div class="fig">${c.fig}</div>
+    const card=(c,i)=>LC.v2?`<article class="card panel concept v2c" data-i="${i}"><span class="ccount" aria-label="${i+1}번째, 전체 ${cs.length}장">${i+1}<em>/</em>${cs.length}</span><span class="ctag">${c.tag}</span><h2>${c.t}</h2><p class="key ${c.soft?'soft':''}">${c.one}</p>${c.body()}</article>`:`<article class="card panel concept" data-i="${i}"><span class="ccount" aria-label="${i+1}번째, 전체 ${cs.length}장">${i+1}<em>/</em>${cs.length}</span><span class="ctag">개념 ${i+1}</span><h2>${c.t}</h2><p class="key">${c.one}</p><div class="fig">${c.fig}</div>
         <div class="box do"><h3><i>${I.check}</i>이렇게 해요</h3>${bullets(c.ui)}</div>
-        <div class="box dont"><h3><i>${XI}</i>이러면 헷갈려요</h3>${bullets(c.bad)}</div></article>`}
-      <div class="dots">${cs.map((_,i)=>`<i class="${i===L.ci?'on':''}"></i>`).join('')}</div>
-      <div class="stack"><button class="btn primary" data-act="cnext">${last?'실습 시작':'다음'}</button>
-      ${L.ci?'<button class="btn ghost" data-act="cprev">이전</button>':''}</div></div>`;
+        <div class="box dont"><h3><i>${XI}</i>이러면 헷갈려요</h3>${bullets(c.bad)}</div></article>`;
+    h=flowHead(2,`${L.ci+1}/${cs.length}`)+`<div class="flow-body cflow">
+      <div class="cstack"><div class="cdeck" role="group" aria-label="개념 카드, 옆으로 밀어서 넘기기">${cs.map(card).join('')}</div></div>
+      <div class="dots cdots">${cs.map((_,i)=>`<i class="${i===L.ci?'on':''}" data-act="cgoto" data-i="${i}"></i>`).join('')}</div>
+      <div class="cbar"><p class="chint ${last?'':'show'}">카드를 옆으로 밀어서 넘겨요</p>
+      <button class="btn primary cgo ${last?'show':''}" data-act="cnext" ${last?'':'tabindex="-1"'}>실습 시작</button></div></div>`;
   }
   else if(L.step==='practice'){
     const pi0=L.pi,pi=LC.v2?[-1,0,4][pi0]:pi0,right=`${pi0+1}/${NP(L.id)}`;
@@ -2676,6 +2698,7 @@ function render(keepScroll,anim){
   app.innerHTML=(V.view==='onb'?onb():V.view==='lesson'?lesson():V.tab==='home'?home():V.tab==='learn'?learn():my())+sheet()+conceptSheet()+(V.toast?`<div class="toast" role="status">${V.toast}</div>`:'');
   app.querySelectorAll('.fpc-in').forEach(t=>{if(t.value){t.style.height='auto';t.style.height=t.scrollHeight+'px'}});
   const ns=app.querySelector('.screen'); if(ns&&y) ns.scrollTop=y;
+  if(app.querySelector('.cdeck'))deckInit()
   if(!keepScroll&&!REDUCED) app.querySelectorAll('[data-count]').forEach(el=>{
     const to=+el.dataset.count,t0=performance.now();
     (function tick(t){const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)})(t0);
@@ -2743,6 +2766,7 @@ const ACT={
     else if(L.step==='finish'){L.step='practice';L.pi=N-1;L.graded=true;reset()}
     render(false,'back')},
   cprev(){V.L.ci--;render(false,'back')},
+  cgoto(e){deckSet(+e.dataset.i)},
   fxtog(e){V.L.orig=e.dataset.k==="1";render(true)},
   pnext(){const L=V.L;if(L.only!=null){retryDone();return}L.orig=false;S.prog[L.id]=Math.max(S.prog[L.id]||0,Math.min(L.pi+1,NP(L.id)-1));save();L.pi++;L.si=0;L.tries=0;L.parts=null;V.csheet=null;L.pick=null;L.pick2=null;L.solved=false;L.draft='';render()},
   async rewrite1(){V.csheet=null;const L=V.L,LC=LS[L.id],a=AN(),t=L.draft.trim();if(L.parts)a.reParts={...L.parts};if(t.length<6){L.fb=lazy;render(true);return}
@@ -2830,10 +2854,40 @@ app.addEventListener('input',ev=>{
     const b=document.getElementById('submit');if(b)b.disabled=n<keys.length}
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(V.settings){V.settings=false;render(true)}else if(V.sheet){V.sheet=null;render(true)}else if(V.csheet){V.csheet=null;render(true)}}});
-let tx=null;
-app.addEventListener('touchstart',ev=>{tx=ev.target.closest('.concept')?ev.touches[0].clientX:null},{passive:true});
-app.addEventListener('touchend',ev=>{if(tx===null)return;const dx=ev.changedTouches[0].clientX-tx;tx=null;
-  if(dx<-45)ACT.cnext();else if(dx>45&&V.L.ci>0)ACT.cprev()},{passive:true});
+/* 개념 카드 덱: 맨 위 카드를 옆으로 밀면 다음 카드가 올라와요. 뒤에 깔린 카드는 위쪽으로 살짝 보여요 */
+const deck={nat:[],drag:null};
+function deckLayout(anim){const d=app.querySelector('.cdeck');if(!d)return;const cs=[...d.children],k=V.L.ci;
+  if(!anim)d.classList.add('nt');
+  const h=deck.nat[k]||cs[k].offsetHeight;d.style.height=h+'px';
+  cs.forEach((c,i)=>{const o=i-k;c.classList.toggle('front',o===0);c.classList.toggle('gone',o!==0);c.setAttribute('aria-hidden',o!==0?'true':'false');
+    c.style.zIndex=o<0?0:20-o;
+    if(o<0){c.style.height=(deck.nat[i]||'')+'px';c.style.transform='translateX(-118%) rotate(-9deg)';c.style.opacity=0}
+    else if(o===0){c.style.height=h+'px';c.style.transform='none';c.style.opacity=1}
+    else{const q=Math.min(o,3);c.style.height=h+'px';c.style.transform=`translateY(${-13*q}px) scale(${1-.05*q})`;c.style.opacity=o>3?0:1}});
+  if(!anim)requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.remove('nt')))}
+function deckMeasure(){const d=app.querySelector('.cdeck');if(!d)return;[...d.children].forEach((c,i)=>{const hh=c.style.height;c.style.height='auto';deck.nat[i]=c.offsetHeight;c.style.height=hh})}
+function deckInit(){deck.nat=[];deckMeasure();deckLayout(false);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(app.querySelector('.cdeck')){deckMeasure();deckLayout(false)}})}
+function deckSet(k){const n=LS[V.L.id].concepts.length;k=Math.max(0,Math.min(n-1,k));if(k===V.L.ci){deckLayout(true);return}V.L.ci=k;
+  app.querySelectorAll('.cdots i').forEach((d,i)=>d.classList.toggle('on',i===k));
+  const last=k===n-1,go=app.querySelector('.cgo'),hint=app.querySelector('.chint');if(go){go.classList.toggle('show',last);go.tabIndex=last?0:-1}if(hint)hint.classList.toggle('show',!last);
+  if(V.L.only==null){S.pos[V.L.id]={step:'concept',ci:k,pi:V.L.pi,si:V.L.si||0};save()}
+  deckLayout(true)}
+app.addEventListener('pointerdown',ev=>{const c=ev.target.closest('.cdeck>.concept.front');if(!c||(ev.pointerType==='mouse'&&ev.button!==0))return;
+  deck.drag={c,x:ev.clientX,y:ev.clientY,dx:0,t:performance.now(),id:ev.pointerId,moved:false}});
+window.addEventListener('pointermove',ev=>{const g=deck.drag;if(!g||ev.pointerId!==g.id)return;const dx=ev.clientX-g.x,dy=ev.clientY-g.y;
+  if(!g.moved){if(Math.abs(dx)<6)return;if(Math.abs(dy)>Math.abs(dx)*1.2){deck.drag=null;return}g.moved=true;g.c.classList.add('drag');try{g.c.setPointerCapture(g.id)}catch(e){}}
+  const n=LS[V.L.id].concepts.length,edge=(dx<0&&V.L.ci===n-1)||(dx>0&&V.L.ci===0),x=edge?dx*.25:dx;g.dx=dx;
+  g.c.style.transform=`translateX(${x}px) rotate(${x/24}deg)`;
+  /* 뒤 카드가 위로 올라오는 느낌 */
+  const p=Math.min(1,Math.abs(x)/160),d=g.c.parentNode,nx=d.children[V.L.ci+1];
+  if(nx&&dx<0&&!edge){nx.style.transition='none';nx.style.transform=`translateY(${-13*(1-p)}px) scale(${.95+.05*p})`}
+  const pv=d.children[V.L.ci-1];if(pv&&dx>0&&!edge){pv.style.transition='none';pv.style.opacity=Math.min(1,p*1.4);pv.style.transform=`translateX(${-118+118*p}%) rotate(${-9+9*p}deg)`}});
+function deckEnd(ev){const g=deck.drag;if(!g||(ev&&ev.pointerId!==g.id))return;deck.drag=null;if(!g.moved)return;
+  g.c.classList.remove('drag');const d=g.c.parentNode;[...d.children].forEach(c=>{c.style.transition=''});
+  const v=g.dx/Math.max(1,performance.now()-g.t),go=Math.abs(g.dx)>70||Math.abs(v)>.5;
+  if(go&&g.dx<0)deckSet(V.L.ci+1);else if(go&&g.dx>0)deckSet(V.L.ci-1);else deckLayout(true)}
+window.addEventListener('pointerup',deckEnd);window.addEventListener('pointercancel',deckEnd);
+window.addEventListener('resize',()=>{if(app.querySelector('.cdeck')){deckMeasure();deckLayout(false)}});
 window.addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(TABS.includes(t)&&V.view==='tabs'&&t!==V.tab){V.tab=t;render()}});
 render();
 </script>
