@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SEEDO 프로토타입</title>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -257,11 +257,13 @@ body{overflow:hidden}
 .dots i{width:6px;height:6px;border-radius:3px;background:#D5D5D5}
 .dots i.on{width:21px;background:var(--green)}
 .onb .stack{width:100%}
+.onb .btn.ghost{background:none;box-shadow:none;color:var(--mute);font-weight:600;font-size:14px;margin-top:2px}
+.onb p.nm-hint{font-size:15px}
 .name-in{width:100%;max-width:260px;height:50px;margin-top:18px;border-radius:14px;border:1.5px solid var(--green);background:#fff;padding:0 16px;font:inherit;font-size:16px;text-align:center;color:var(--ink)}
 
 /* 학습 플로우 */
 .flow-head .nav{display:flex;align-items:center;gap:8px;height:36px;margin-left:-8px}
-.flow-head .back{width:36px;height:36px;display:grid;place-items:center}
+.flow-head .back{width:44px;height:44px;margin-left:-8px;display:grid;place-items:center}
 .flow-head .back svg{width:8px;height:14px}
 .flow-head .nav b{font-size:15px;font-weight:700}
 .flow-head .nav span{margin-left:auto;font-size:13px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -728,13 +730,13 @@ mark.mf{background:#D7ECFF}mark.mp{background:#FFE9A8}mark.mc{background:#E6DAFF
 .flow-head{padding:30px 23px 0}
 .flow-head .nav{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;gap:0;margin-left:-8px;margin-right:-8px;height:44px}
 .flow-head .nav b{text-align:center;font-size:16px;font-weight:700}
-.flow-head .nav .xbtn{width:36px;height:36px;display:grid;place-items:center;color:var(--mute);margin-left:auto}
+.flow-head .nav .xbtn{width:44px;height:44px;margin-right:-8px;display:grid;place-items:center;color:var(--mute);margin-left:auto}
 .flow-head .nav .xbtn svg{width:14px;height:14px}
 .pg{display:flex;gap:4px;margin-top:14px}
 .pg .pgs{flex:1;min-width:0}
 .pg .pgs i{display:block;width:100%;height:4px;border-radius:2px;background:#E4E4E4}
 .pg .pgs i.on{background:var(--green)}
-.pg .pgs span{display:block;text-align:center;margin-top:8px;font-size:11.5px;font-weight:500;color:#B3AEAE;white-space:nowrap}
+.pg .pgs span{display:block;text-align:center;margin-top:8px;font-size:12.5px;font-weight:500;color:#B3AEAE;white-space:nowrap}
 .pg .pgs.cur span{color:var(--green);font-weight:700}
 .stgi{margin-top:26px}
 .stgh{font-size:22px;font-weight:800;line-height:1.3}
@@ -1247,6 +1249,18 @@ details.old.top{margin:0 0 12px;border-top:0;padding:0 0 12px;border-bottom:1px 
 /* MY: 이름과 설정 아이콘을 같은 줄 가운데에 맞춤 */
 .my-top h1{line-height:36px;max-width:calc(100% - 80px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .my-top .gear{right:13px}
+.lc{margin:12px 20px 0;padding:0}
+.lc-hero{display:flex;align-items:flex-end;justify-content:space-between;padding:20px 20px 16px;border-bottom:1px solid #F0F1F2}
+.lc-k{font-size:13px;font-weight:600;color:#8A8F94}
+.lc-n{font-size:34px;font-weight:800;line-height:1.1;color:var(--ink);letter-spacing:-1px;margin-top:4px}
+.lc-n small{font-size:16px;font-weight:600;color:#B5B8BC;letter-spacing:0;margin-left:4px}
+.lc-pill{font-size:12.5px;font-weight:700;color:#0B6B37;background:#E5F6EC;border-radius:14px;padding:6px 12px;margin-bottom:4px}
+.lc-units{padding:6px 20px 8px}
+.lc-u{padding:14px 0}.lc-u+.lc-u{border-top:1px solid #F0F1F2}
+.lc-ut{display:flex;align-items:baseline;justify-content:space-between;font-size:14px;font-weight:700;color:var(--ink)}
+.lc-ut b{font-size:13px;font-weight:800;color:#B5B8BC}.lc-ut b.on{color:var(--green)}.lc-ut small{font-size:13px;font-weight:600;color:#B5B8BC}
+.lc-seg{display:flex;gap:4px;margin-top:9px}.lc-seg i{flex:1;height:6px;border-radius:3px;background:#E6F2EB}
+.lc-seg i.d{background:var(--green)}.lc-seg i.p{background:linear-gradient(90deg,var(--green) 50%,#E6F2EB 50%)}
 </style>
 </head>
 <body>
@@ -1320,7 +1334,7 @@ const MY_STATES={
 };
 
 /* ---------- 상태 ---------- */
-const DEF={onboarded:false,name:'',fav:{},prog:{},done:{},pos:{},days:[],records:[],best:{},tries:{},notif:true,ans:{},notes:[]};
+const DEF={onboarded:false,name:'',fav:{},prog:{},done:{},pos:{},days:[],records:[],best:{},tries:{},notif:true,ans:{},notes:[],today:null};
 const fresh=()=>JSON.parse(JSON.stringify(DEF));
 let S=fresh();
 try{const v=localStorage.getItem('seedo:v3');if(v)S=Object.assign(S,JSON.parse(v))}catch(e){}
@@ -1419,7 +1433,13 @@ const tabbar=()=>`<nav class="tabbar" aria-label="주요 메뉴">${[['home','홈
   `<button data-act="tab" data-tab="${t[0]}" ${V.tab===t[0]?'aria-current="page"':''}>${t[2]}<span>${t[1]}</span></button>`).join('')}</nav>`;
 /* 홈 미리보기: Warm-Up 회원가입 화면(formRL)과 같은 구조. 라벨이 자기 칸보다 위 칸에 붙어 있는 틀린 UI */
 /* 오늘의 학습: 이 학습의 웜업 사진(고치기 전)을 그대로 보여 준다. 사진이 없는 학습은 웜업 화면을 줄여서 보여 준다 */
-const TODAY='near';
+/* 오늘의 학습: 하루에 하나. 아직 시작도 안 한 학습을 목록 순서대로, 없으면 안 끝낸 것, 모두 끝냈으면 날짜마다 돌려 가며 복습. 하루 동안은 바뀌지 않음 */
+function pickToday(){
+  const tk=dkey(new Date());
+  if(S.today&&S.today.d===tk&&ALL.some(l=>l.id===S.today.id))return S.today.id;
+  const f=ALL.find(l=>!S.done[l.id]&&!began(l.id))||ALL.find(l=>!S.done[l.id]);
+  const id=f?f.id:ALL[((Math.floor(dayOf(tk)/864e5)%ALL.length)+ALL.length)%ALL.length].id;
+  S.today={d:tk,id};save();return id}
 const todayPrev=id=>{
   const w=LS[id]&&LS[id].warm;if(!w)return `<div class="preview" role="img" aria-label="회원가입 폼 화면">${formMock}</div>`;
   let h='';try{h=typeof w.mock==='function'?w.mock(false):w.mock}catch(e){}
@@ -1447,10 +1467,10 @@ function addNote(id,type,title,desc,lesson){
   if(S.notes.length>30)S.notes.length=30;save()}
 function syncNotes(){
   if(!S.notif)return;
-  const si=streakInfo();if(si.demo)return;const tk=dkey(new Date());
+  const si=streakInfo();if(si.demo)return;const tk=dkey(new Date()),TD=pickToday();
   if(!si.never&&!si.doneToday){
-    if(si.rest>0)addNote('rest:'+tk,'streak','학습을 쉬고 있어요',`${si.rest}일째 쉬고 있어요. 가볍게 하나만 해 볼까요?`,TODAY);
-    else if(si.streak>=1)addNote('streak:'+tk,'streak','연속 학습이 끊길 수 있어요',`어제까지 ${si.streak}일 연속이에요. 오늘 하나만 해 볼까요?`,TODAY)}
+    if(si.rest>0)addNote('rest:'+tk,'streak','학습을 쉬고 있어요',`${si.rest}일째 쉬고 있어요. 가볍게 하나만 해 볼까요?`,TD);
+    else if(si.streak>=1)addNote('streak:'+tk,'streak','연속 학습이 끊길 수 있어요',`어제까지 ${si.streak}일 연속이에요. 오늘 하나만 해 볼까요?`,TD)}
   ALL.forEach(l=>{if(began(l.id))addNote('pause:'+l.id,'pause','멈춘 학습이 있어요',`${l.title}, ${whereOf(l.id)}에서 멈췄어요. 이어서 해 볼까요?`,l.id)})}
 const liveNotes=()=>S.notes.filter(n=>!(n.type==='pause'&&!began(n.lesson)));
 const unreadN=()=>S.notif?liveNotes().filter(n=>!n.read).length:0;
@@ -1470,7 +1490,7 @@ function inbox(){
 function home(){
   /* 오늘의 학습을 하던 중이면 그 카드가 '이어서 하기' 역할을 한다. 아래 '이어서 하기'에는 다른 학습만 보여 같은 학습이 두 번 나오지 않게 한다 */
   syncNotes();
-  const todayOn=began(TODAY), cont=ALL.find(l=>l.id!==TODAY&&began(l.id)), si=streakInfo(), where=cont&&whereOf(cont.id), un=unreadN();
+  const TD=pickToday(), todayOn=began(TD), cont=ALL.find(l=>l.id!==TD&&began(l.id)), si=streakInfo(), where=cont&&whereOf(cont.id), un=unreadN();
   return `<section class="screen">
     <header class="home-top">
       <img class="logo" src="${LOGO}" alt="SEEDO">
@@ -1480,12 +1500,12 @@ function home(){
       <button class="char" data-act="poke" aria-label="싹수 누르기" style="width:${charW(charSt(si))}px"><img src="${A(charSt(si).img)}" alt=""></button>
     </header>
     <section class="today-card">
-      <div class="today-head"><p class="eyebrow">오늘의 학습</p><span class="tag">${ALL.find(l=>l.id===TODAY).title}</span></div>
+      <div class="today-head"><p class="eyebrow">오늘의 학습</p><span class="tag">${ALL.find(l=>l.id===TD).title}</span></div>
       <h2>아래 디자인의 문제점은?</h2>
-      ${todayPrev(TODAY)}
-      ${todayOn?`<div class="today-prog"><div class="bar"><i style="width:${pct(TODAY)}%"></i></div><div class="meta"><span>${whereOf(TODAY)}에서 멈췄어요</span><span>약 10분</span></div></div>`:''}
-      ${todayOn?`<button class="start" data-act="resume" data-id="${TODAY}">이어서 하기</button>`
-        :`<button class="start" data-act="today" data-id="${TODAY}">${S.done[TODAY]?'다시 학습하기':'시작하기'}</button>`}
+      ${todayPrev(TD)}
+      ${todayOn?`<div class="today-prog"><div class="bar"><i style="width:${pct(TD)}%"></i></div><div class="meta"><span>${whereOf(TD)}에서 멈췄어요</span><span>약 10분</span></div></div>`:''}
+      ${todayOn?`<button class="start" data-act="resume" data-id="${TD}">이어서 하기</button>`
+        :`<button class="start" data-act="today" data-id="${TD}">${S.done[TD]?'다시 학습하기':'시작하기'}</button>`}
     </section>
     ${cont||!todayOn?`<h2 class="home-sec">이어서 하기</h2>`:''}
     ${cont?`<button class="card lesson resume" data-act="resume" data-id="${cont.id}">
@@ -1535,6 +1555,14 @@ function learn(){
 /* 홈·MY 공통: 학습 상태에 따라 싹수 그림이 바뀐다(쉰 날 수 → MY_STATES, 3일 연속 → 꽃, 그 외 → 기본) */
 const charSt=si=>{const r=si.rest;return r?MY_STATES[Math.min(r,4)]:si.streak>=3?MY_STATES[0]:{img:'char-home',pos:'width:140px'}};
 const charW=st=>+((/width:(\d+)/.exec(st.pos||'')||[])[1]||140);
+function learnCard(){
+  const dn=ALL.filter(l=>S.done[l.id]).length,T=ALL.length;
+  const units=UNITS.map(u=>{const d=u.lessons.filter(l=>S.done[l.id]).length;
+    return `<div class="lc-u"><div class="lc-ut"><span>${u.name}</span><b class="${d?'on':''}">${d}<small>/${u.lessons.length}</small></b></div>
+      <div class="lc-seg">${u.lessons.map(l=>`<i class="${S.done[l.id]?'d':began(l.id)?'p':''}"></i>`).join('')}</div></div>`}).join('');
+  return `<section class="card lc"><div class="lc-hero"><div><div class="lc-k">배운 원칙</div>
+    <div class="lc-n">${dn}<small>/ ${T}</small></div></div></div>
+    <div class="lc-units">${units}</div></section>`}
 function my(){
   const si=streakInfo(), names=['월','화','수','목','금','토','일'];
   let st,days,n,t,week,cls,say,mc;
@@ -1557,6 +1585,7 @@ function my(){
     </header>
     <section class="card streak"><div class="head"><span class="n ${cls}">${n}</span><span class="t">${t}</span><span class="w">이번 주 ${week}/7</span></div>
       <div class="days">${dayHtml}</div></section>
+    ${learnCard()}
     <div class="rec-head"><h2 class="sec-title">나의 기록</h2>${recs.length?`<span class="count">${recs.length}</span>`:''}</div>
     <div class="records">${recs.length?recs.map(r=>`<article class="card record tall">
       <div class="top"><span class="tag">${esc(r.tag)}</span>${r.sub?'<span class="tag outline">주관식</span>':''}<span class="date">${esc(r.date)}</span></div>
@@ -1581,7 +1610,7 @@ const OB=[
 ];
 function onb(){
   const o=OB[V.ob],last=V.ob===OB.length-1;
-  return `<section class="onb"><img src="${A(o.img)}" alt=""><h1>${o.h}</h1><p>${o.p}</p>
+  return `<section class="onb"><img src="${A(o.img)}" alt=""><h1>${o.h}</h1><p${o.name?' class="nm-hint"':''}>${o.p}</p>
     ${o.name?`<input id="nm" class="name-in" type="text" maxlength="8" placeholder="이름 또는 별명" autocomplete="off" aria-label="이름 또는 별명" value="${esc(S.name)}">`:''}
     <div class="dots">${OB.map((_,i)=>`<i class="${i===V.ob?'on':''}"></i>`).join('')}</div>
     <div class="stack"><button class="btn primary" data-act="obnext">${last?'시작하기':'다음'}</button>${last?'':'<button class="btn ghost" data-act="obskip">건너뛰기</button>'}</div></section>`;
@@ -2707,7 +2736,7 @@ function lesson(){
     const b=p5get().score;
     h=flowHead(4,'완료')+`<div class="confetti" aria-hidden="true">${Array.from({length:16},(_,i)=>`<i style="left:${4+i*6}%;background:${['#00A14D','#FFB400','#FF8FB1','#9BD3B3'][i%4]};animation-delay:${(i*37%10)/14}s"></i>`).join('')}</div><div class="flow-body">
       <div class="voice" style="justify-content:center;margin-top:6px"><img src="${A('char-yay')}" alt="" style="width:118px"><span class="bubble">${b>=75?'느낌으로 쓰던 애가<br>이제 근거로 쓰네?':'끝까지 했네. 인정.<br>내일 또 와라?'}</span></div>
-      <div class="center"><h1>${title} 완료</h1><p class="desc" style="margin-top:6px">마지막 피드백 문장은 ${b}점이에요.</p></div>
+      <div class="center"><h1>${title} 완료</h1><p class="desc" style="margin-top:6px">${b>0?`마지막 피드백 문장은 ${b}점이에요.`:'끝까지 마쳤어요. 수고했어요!'}</p></div>
       <div class="stack"><button class="btn primary" data-act="home">홈으로</button><button class="btn ghost" data-act="tomy">틀린 문제 보기</button></div></div>`;
   }
   if(L.only!=null)h=h.replace(/>(다음 실습|학습 완료|이대로 완료)</g,'>다시 풀기 끝내기<');
