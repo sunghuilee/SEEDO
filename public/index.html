@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="SEEDO">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* 레이아웃: 402×874 모바일 프레임 하나. 홈·학습·MY 3탭 + 학습 플로우(Warm-Up → 개념 → 실습 5 → 완료). */
 :root{
@@ -36,7 +36,7 @@
   --star:#FFB400;
   --stage:#E4E9E5;        /* 프레임 바깥 */
   --font-ui:"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --font-voice:"Jua", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;  /* 캐릭터가 말할 때만 */
+  --font-voice:"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;  /* 캐릭터 말투도 본문과 같은 폰트 */
   --shadow:0 3px 4px rgba(0,0,0,.07);
   --r-card:20px;
 }
@@ -1021,6 +1021,9 @@ details.card.tg .tgb{padding:0 14px 16px}
 .home-top h1 b{font-size:24px;font-weight:700;color:var(--ink)}
 .home-top .bubble{top:148px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .home-top .bubble::after{content:"";position:absolute;right:-5px;top:50%;margin-top:-5px;border:5px solid transparent;border-right:0;border-left-color:var(--mint)}
+/* 홈·MY 말풍선: 흰색 */
+.home-top .bubble,.my-top .bubble{background:#fff;color:var(--ink);font-weight:600;padding:8px 13px 7px;border-radius:15px;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+.home-top .bubble::after{border-left-color:#fff}
 /* 학습 탭 위쪽 여백: 제목 · 검색 · 필터 · 단원 사이를 살짝 띄움 */
 .page-top{height:92px}.page-top .peek{top:14px}
 #learn-list>.chips{margin-top:20px}
@@ -1032,7 +1035,7 @@ details.card.tg .tgb{padding:0 14px 16px}
 .meta{font-size:12px}
 .lesson .done{font-size:13px}
 .today-card .eyebrow{font-size:18px;font-weight:800;letter-spacing:-.2px}
-.today-card h2{font-size:17px;font-weight:700;margin-top:4px;color:var(--mute)}
+.today-card h2{font-size:17px;font-weight:700;margin-top:4px;color:var(--ink)}
 .today-card .start{font-size:16px}
 .rec-head button{font-size:13px}
 .record .date{font-size:12px}
