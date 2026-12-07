@@ -1131,9 +1131,15 @@ details.old.top{margin:0 0 12px;border-top:0;padding:0 0 12px;border-bottom:1px 
 .sb i{display:block;height:8px;background:#EEE;margin-top:6px}
 .sb em{display:block;height:100%}
 /* 홈·MY 캐릭터 크기와 잘리는 정도를 통일: 둘 다 140px, 카드가 몸 아래쪽만 살짝 가림 */
-.home-top .char{width:140px;right:34px;top:84px}
+.home-top .char{width:140px;right:34px;top:auto;bottom:-46px}
 .home-top .bubble{top:124px}
 .my-top .char{right:34px;bottom:-40px}
+/* 실제 휴대폰: 아래 홈 표시줄(바)과 탭 글자가 겹치지 않게 탭 바 내용을 위로 올림 */
+@media (max-width:480px){
+  .tabbar{height:calc(94px + env(safe-area-inset-bottom,0px));padding-bottom:calc(35px + env(safe-area-inset-bottom,0px))}
+  .screen{padding-bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+  .screen.flow{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
+}
 </style>
 </head>
 <body>
@@ -1198,11 +1204,11 @@ const UNITS=[
 const ALL=UNITS.flatMap(u=>u.lessons);
 const byId=id=>ALL.find(l=>l.id===id);
 const MY_STATES={
-  0:{n:'3일',t:'연속 학습 중',week:3,cls:'',img:'char-flower',pos:'width:140px',bub:'right:176px;top:110px',say:'3일 연속?<br>오, 싹수가 좀 보이는데~',days:'dddt...'},
-  1:{n:'1일',t:'쉬었어요',week:2,cls:'',img:'char-grumpy',pos:'width:140px',bub:'right:173px;top:118px',say:'어제 뭐했냐? ;; 좀 그렇다?',days:'ddmt...',mc:'amber'},
-  2:{n:'2일',t:'쉬었어요',week:1,cls:'amber',img:'char-yellow',pos:'width:194px',bub:'right:233px;top:92px',bc:'amber',say:'이틀 쉬었네?!<br>싹수 노래지는<br>소리가 여기까지<br>들린다;;',days:'dmmt...',mc:'amber'},
-  3:{n:'3일',t:'쉬었어요',week:1,cls:'amber',img:'char-spoon',pos:'width:166px',bub:'right:174px;top:110px',bc:'amber',say:'너 이러다 흙수저<br>되는 수가 있어',days:'dmmmt..',mc:'amber'},
-  4:{n:'4일',t:'쉬었어요',week:1,cls:'red',img:'char-angry',pos:'width:200px',bub:'right:213px;top:110px',bc:'red',say:'4일??! 너 진짜<br>흙수저 되고싶어?!!',days:'dmmmmt.',mc:'red'}
+  0:{n:'3일',t:'연속 학습 중',week:3,cls:'',img:'char-flower',pos:'width:114px',bub:'right:150px;top:116px',say:'3일 연속?<br>오, 싹수가 좀 보이는데~',days:'dddt...'},
+  1:{n:'1일',t:'쉬었어요',week:2,cls:'',img:'char-grumpy',pos:'width:106px',bub:'right:139px;top:124px',say:'어제 뭐했냐? ;; 좀 그렇다?',days:'ddmt...',mc:'amber'},
+  2:{n:'2일',t:'쉬었어요',week:1,cls:'amber',img:'char-yellow',pos:'width:148px',bub:'right:187px;top:100px',bc:'amber',say:'이틀 쉬었네?!<br>싹수 노래지는<br>소리가 여기까지<br>들린다;;',days:'dmmt...',mc:'amber'},
+  3:{n:'3일',t:'쉬었어요',week:1,cls:'amber',img:'char-spoon',pos:'width:152px',bub:'right:166px;top:114px',bc:'amber',say:'너 이러다 흙수저<br>되는 수가 있어',days:'dmmmt..',mc:'amber'},
+  4:{n:'4일',t:'쉬었어요',week:1,cls:'red',img:'char-angry',pos:'width:152px',bub:'right:170px;top:116px',bc:'red',say:'4일??! 너 진짜<br>흙수저 되고싶어?!!',days:'dmmmmt.',mc:'red'}
 };
 
 /* ---------- 상태 ---------- */
@@ -1330,8 +1336,8 @@ function home(){
     <header class="home-top">
       <img class="logo" src="${LOGO}" alt="SEEDO">
       <h1>${S.name?`안녕하세요,<b>${esc(S.name)}님</b>`:'<b>안녕하세요!</b>'}</h1>
-      <span class="bubble" id="hb">${si.doneToday?'오늘 치 했네? 인정.':si.never?'처음이지? 하나만 해 보자':si.rest?'어디 갔다 왔어? ;;':'오~ 열심인데? 싹수가 보인다 보여'}</span>
-      <button class="char" data-act="poke" aria-label="싹수 누르기"><img src="${A('char-home')}" alt=""></button>
+      <span class="bubble" id="hb" style="right:${charW(charSt(si))+42}px">${si.doneToday?'오늘 치 했네? 인정.':si.never?'처음이지? 하나만 해 보자':si.rest?'어디 갔다 왔어? ;;':'오~ 열심인데? 싹수가 보인다 보여'}</span>
+      <button class="char" data-act="poke" aria-label="싹수 누르기" style="width:${charW(charSt(si))}px"><img src="${A(charSt(si).img)}" alt=""></button>
     </header>
     <section class="today-card">
       <div class="today-head"><p class="eyebrow">오늘의 학습</p><span class="tag">${ALL.find(l=>l.id===TODAY).title}</span></div>
@@ -1386,6 +1392,9 @@ function learn(){
   </section>${tabbar()}`;
 }
 
+/* 홈·MY 공통: 학습 상태에 따라 싹수 그림이 바뀐다(쉰 날 수 → MY_STATES, 3일 연속 → 꽃, 그 외 → 기본) */
+const charSt=si=>{const r=si.rest;return r?MY_STATES[Math.min(r,4)]:si.streak>=3?MY_STATES[0]:{img:'char-home',pos:'width:140px'}};
+const charW=st=>+((/width:(\d+)/.exec(st.pos||'')||[])[1]||140);
 function my(){
   const si=streakInfo(), names=['월','화','수','목','금','토','일'];
   let st,days,n,t,week,cls,say,mc;
