@@ -1159,18 +1159,18 @@ details.old.top{margin:0 0 12px;border-top:0;padding:0 0 12px;border-bottom:1px 
 .fpc{position:relative;display:flex;flex-direction:column;gap:10px;padding-left:32px}
 .fpc::before{content:"";position:absolute;left:11px;top:16px;bottom:40px;width:2px;background:#E3E5E8}
 .fr{position:relative}
-.fd{position:absolute;left:-32px;top:13px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:#fff;border:2px solid #C9CDD2;color:#9AA0A6;box-sizing:border-box}
+.fd{position:absolute;left:-32px;top:15px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:#fff;border:2px solid #C9CDD2;color:#9AA0A6;box-sizing:border-box}
 .fr.done .fd{background:var(--green);border-color:var(--green);color:#fff}
-.fb{display:block;background:#fff;border-radius:16px;padding:12px 14px;border:1.5px solid transparent;cursor:text}
+.fb{display:block;background:#fff;border-radius:16px;padding:14px 16px 16px;border:1.5px solid transparent;cursor:text}
 .fr:focus-within .fb{border-color:var(--green);box-shadow:0 4px 14px rgba(0,161,77,.12)}
 .fr:focus-within .fd{border-color:var(--green);color:var(--green)}
 .fr.done:focus-within .fd{color:#fff}
-.fq{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
-.fq b{font-size:13px;font-weight:800}.fq small{font-size:11px;color:var(--mute);font-weight:500}
-.fpc-in{display:block;width:100%;border:0;outline:0;resize:none;background:none;padding:0;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);min-height:24px;overflow:hidden;border-radius:0}
+.fq{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.fq b{font-size:16px;font-weight:800}.fq small{font-size:12px;color:var(--mute);font-weight:500}
+.fpc-in{display:block;width:100%;border:0;outline:0;resize:none;background:none;padding:0;font:inherit;font-size:15px;line-height:1.5;color:var(--ink);min-height:54px;overflow:hidden;border-radius:0}
 .fb .fpc-in:focus-visible{outline:none}
 .csheet .cmp2 .t.no{color:var(--mute)}
-.fpc-in::placeholder{color:#B5B8BC}
+.fpc-in::placeholder{color:#B5B8BC;font-size:14px}
 .fcnt{text-align:center;font-size:12px;color:var(--mute);margin:2px 0 0 -32px}
 .csheet{max-height:82%;display:flex;flex-direction:column}
 .csheet .ch{display:flex;align-items:center;gap:8px;margin-bottom:12px}
@@ -1190,11 +1190,16 @@ details.old.top{margin:0 0 12px;border-top:0;padding:0 0 12px;border-bottom:1px 
 /* 싹수의 질문 카드 */
 .qcard{position:relative;background:#fff;border-radius:20px;padding:12px 16px 16px;margin-top:34px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
 .qcard>img{position:absolute;left:10px;top:-40px;height:78px;width:auto}   /* 그림마다 폭이 달라서 높이로 맞춤 → 싹수 몸 크기가 같아짐 */
-.qcard .qtop{display:flex;align-items:center;justify-content:space-between;padding-left:80px;min-height:30px;margin-bottom:8px}
+.qcard .qtop{display:flex;align-items:center;justify-content:space-between;padding-left:68px;min-height:30px;margin-bottom:8px}
 .qcard .qtop small{font-size:11.5px;font-weight:800;color:var(--green);background:var(--mint);border-radius:10px;padding:3px 9px}
 .qcard .qm{font-size:17px;font-weight:800;line-height:1.45;color:var(--ink);word-break:keep-all}
 .qcard .qs{font-size:13px;font-weight:500;color:#666;margin-top:6px;line-height:1.5;word-break:keep-all}
 .qcard.say .qm{font-size:15.5px}.qcard .qm em{font-style:normal;color:var(--green)}
+/* 상황 설명이 있는 질문 카드: 문제의 핵심(상황)을 먼저 크게, 질문은 아래에 조용히 */
+.qcard.ctx{display:flex;flex-direction:column}
+.qcard.ctx .qtop{order:0}
+.qcard.ctx .qs{order:1;font-size:17px;font-weight:800;color:var(--ink);margin:0 0 6px;line-height:1.45}
+.qcard.ctx .qm{order:2;font-size:14px;font-weight:500;color:#777;line-height:1.5}
 .cbk.sm{height:30px;font-size:12px;padding:0 11px 0 9px}.cbk.sm svg{width:15px;height:15px}
 </style>
 </head>
@@ -1928,7 +1933,7 @@ function conceptSheet(){
 }
 const qcard=(t,btn,img,label)=>{let main=String(t),sub='';
   if(!label){const ss=main.split(/(?<=[.?!])\s+/);let k=-1;ss.forEach((x,n)=>{if(k<0&&/\?$/.test(x.replace(/<[^>]+>/g,'').trim()))k=n});if(k<0)k=ss.length-1;main=ss.slice(k).join(' ');sub=ss.slice(0,k).join(' ')}
-  return `<div class="qcard ${label?'say':''}"><img src="${A(img||'char-think')}" alt=""><div class="qtop"><small>${label||'싹수의 질문'}</small>${btn?`<button class="cbk sm ${V.csheet?'on':''}" data-act="csheet" aria-haspopup="dialog">${BOOK}개념 보기</button>`:''}</div><p class="qm">${main}</p>${sub?`<p class="qs">${sub}</p>`:''}</div>`};
+  return `<div class="qcard ${label?'say':''}${sub?' ctx':''}"><img src="${A(img||'char-think')}" alt=""><div class="qtop"><small>${label||'싹수의 질문'}</small>${btn?`<button class="cbk sm ${V.csheet?'on':''}" data-act="csheet" aria-haspopup="dialog">${BOOK}개념 보기</button>`:''}</div><p class="qm">${main}</p>${sub?`<p class="qs">${sub}</p>`:''}</div>`};
 const inPrac=()=>V.view==='lesson'&&V.L&&V.L.step==='practice';
 const talk=(t,img)=>qcard(t,inPrac(),img);
 const SVG_TEE='<svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><path d="M42 10 28 16 14 30l10 9 6-5v40h60V34l6 5 10-9-14-14-14-6c-4 8-32 8-36 0z" fill="#fff" stroke="#B6A27C" stroke-width="2.5" stroke-linejoin="round"/></svg>';
