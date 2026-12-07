@@ -1173,6 +1173,19 @@ details.old.top{margin:0 0 12px;border-top:0;padding:0 0 12px;border-bottom:1px 
 .csheet .cs-card{box-shadow:none;border:1px solid var(--line);margin:0}
 .csheet .cft{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-top:14px}
 .csheet .cft span{color:var(--mute)}.csheet .cft button{color:var(--green);font-weight:800;font-size:13px}
+/* 학습 화면: 위 제목줄·진행 바는 스크롤해도 위에 붙어 있음 */
+.screen.flow>.flow-head{position:sticky;top:0;z-index:5;background:var(--bg);padding-bottom:12px}
+.screen.flow>.flow-head::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(var(--bg),rgba(246,246,246,0));pointer-events:none}
+.screen.flow>.flow-head+.flow-body{padding-top:14px}
+/* 싹수의 질문 카드 */
+.qcard{position:relative;background:#fff;border-radius:20px;padding:12px 16px 16px;margin-top:34px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.qcard>img{position:absolute;left:12px;top:-40px;width:62px}
+.qcard .qtop{display:flex;align-items:center;justify-content:space-between;padding-left:66px;min-height:30px;margin-bottom:8px}
+.qcard .qtop small{font-size:11.5px;font-weight:800;color:var(--green);background:var(--mint);border-radius:10px;padding:3px 9px}
+.qcard .qm{font-size:17px;font-weight:800;line-height:1.45;color:var(--ink);word-break:keep-all}
+.qcard .qs{font-size:13px;font-weight:500;color:#666;margin-top:6px;line-height:1.5;word-break:keep-all}
+.qcard.say .qm{font-size:15.5px}.qcard .qm em{font-style:normal;color:var(--green)}
+.cbk.sm{height:30px;font-size:12px;padding:0 11px 0 9px}.cbk.sm svg{width:15px;height:15px}
 </style>
 </head>
 <body>
@@ -1903,7 +1916,11 @@ function conceptSheet(){
     <div class="cbody">${all?cs.map(card).join(''):`<p class="cdef">${c0?c0.one:''}</p>${c1&&typeof c1.body==='function'?`<div class="ccmp">${c1.body()}</div>`:''}`}</div>
     <div class="cft"><span>✓ 쓰던 답은 그대로 있어요</span>${all?'<button data-act="csheet1">간단히 보기</button>':'<button data-act="csheetall">개념 카드 전체 보기 ›</button>'}</div></div>`;
 }
-const talk=(t,img)=>`<div class="named talk"><img src="${A(img||'char-think')}" alt=""><span class="bubble">${t}</span></div>`;
+const qcard=(t,btn,img,label)=>{let main=String(t),sub='';
+  if(!label){const ss=main.split(/(?<=[.?!])\s+/);let k=-1;ss.forEach((x,n)=>{if(/\?$/.test(x.replace(/<[^>]+>/g,'').trim()))k=n});if(k<0)k=ss.length-1;main=ss.slice(k).join(' ');sub=ss.slice(0,k).join(' ')}
+  return `<div class="qcard ${label?'say':''}"><img src="${A(img||'char-think')}" alt=""><div class="qtop"><small>${label||'싹수의 질문'}</small>${btn?`<button class="cbk sm ${V.csheet?'on':''}" data-act="csheet" aria-haspopup="dialog">${BOOK}개념 보기</button>`:''}</div><p class="qm">${main}</p>${sub?`<p class="qs">${sub}</p>`:''}</div>`};
+const inPrac=()=>V.view==='lesson'&&V.L&&V.L.step==='practice';
+const talk=(t,img)=>qcard(t,inPrac(),img);
 const SVG_TEE='<svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><path d="M42 10 28 16 14 30l10 9 6-5v40h60V34l6 5 10-9-14-14-14-6c-4 8-32 8-36 0z" fill="#fff" stroke="#B6A27C" stroke-width="2.5" stroke-linejoin="round"/></svg>';
 const SVG_MUG='<svg viewBox="0 0 120 80" width="120" height="80" aria-hidden="true"><rect x="38" y="14" width="38" height="50" rx="7" fill="#fff" stroke="#7F98B3" stroke-width="2.5"/><path d="M76 28h8a9 9 0 0 1 0 18h-8" fill="none" stroke="#7F98B3" stroke-width="2.5"/></svg>';
 const formRL=fix=>{
@@ -1983,12 +2000,12 @@ function v2Guided(){
   const L=V.L,LC=LS[L.id],G=LC.guided,si=L.si||0;
   let say,body;
   if(si===0){
-    say=talk(G.s1.say);body=`<div class="ftw">${ftabs(0)}${G.mock('tap',L)}</div><p class="note">화면에서 직접 눌러 보세요.</p>`;
+    say=qcard(G.s1.say,true);body=`<div class="ftw">${ftabs(0)}${G.mock('tap',L)}</div><p class="note">화면에서 직접 눌러 보세요.</p>`;
   } else {
     const Q=si===1?G.s2:G.s3;
     const opts=`<div class="reasons">${Q.opts.map((o,i)=>`<button data-act="v2opt" data-k="${i}" class="${L.pick===i?'sel'+(i===Q.right?' right':''):''}">${o}</button>`).join('')}</div>`;
-    if(L.solved){say=talk(G.fixSay||G.done,'char-praise');body=`<div class="fxtog" role="tablist" aria-label="화면 비교"><button role="tab" aria-selected="${!!L.orig}" class="${L.orig?'on':''}" data-act="fxtog" data-k="1">처음 화면</button><button role="tab" aria-selected="${!L.orig}" class="${L.orig?'':'on'}" data-act="fxtog" data-k="0">고친 화면</button></div><section class="card shot after ${L.orig?'was':'now'}">${L.orig?G.mock('static'):G.mock('fix')}</section><div class="stack"><button class="btn primary" data-act="pnext">다음 실습</button></div>`}
-    else{say=talk(Q.say);body=`<div class="ftw">${ftabs(si)}${G.mock('static')}</div>`+opts}
+    if(L.solved){say=qcard(G.fixSay||G.done,false,'char-praise','싹수의 한마디');body=`<div class="fxtog" role="tablist" aria-label="화면 비교"><button role="tab" aria-selected="${!!L.orig}" class="${L.orig?'on':''}" data-act="fxtog" data-k="1">처음 화면</button><button role="tab" aria-selected="${!L.orig}" class="${L.orig?'':'on'}" data-act="fxtog" data-k="0">고친 화면</button></div><section class="card shot after ${L.orig?'was':'now'}">${L.orig?G.mock('static'):G.mock('fix')}</section><div class="stack"><button class="btn primary" data-act="pnext">다음 실습</button></div>`}
+    else{say=qcard(Q.say,true);body=`<div class="ftw">${ftabs(si)}${G.mock('static')}</div>`+opts}
   }
   return flowHead(3,'1/3')+`<div class="flow-body"><h1 class="vh">${G.title}</h1>${say}${body}</div>`;
 }
@@ -2504,7 +2521,7 @@ function lesson(){
   }
   else if(L.step==='warm'){
     h=flowHead(1,'Warm-Up')+`<div class="flow-body">${hh(LC.warm.title)}
-      ${talk(LC.warm.say,'char-wave')}
+      ${qcard(LC.warm.say,false,'char-wave')}
       <div class="card panel">${LC.warm.mock(false)}</div>
       <textarea id="ans" placeholder="용어는 몰라도 괜찮아요. 느낀 대로 적어 보세요." aria-label="느낀 점">${esc(L.draft)}</textarea>
       <button class="btn primary" data-act="warm" id="submit" ${L.draft.trim().length<2?'disabled':''}>개념 학습 시작하기</button></div>`;
@@ -2524,8 +2541,8 @@ function lesson(){
     if(pi===-1){ h=v2Guided(); }
     else if(pi===0){
       if(!L.solved){
-        h=flowHead(3,right)+`<div class="flow-body">${qHead(LC.warm.title+', 다시',hh)}
-          ${talk(LC.warm.reSay?LC.warm.reSay:LC.v2?`아까 그 ${LC.warm.title} 다시 보자. 아까는 느낌대로 적었잖아. 이번엔 방금 배운 말로, 어디가 왜 문제인지 다시 써 봐.`:'개념 봤으니까 이제 다르게 보일걸? 아까 쓴 답을 배운 이름으로 다시 써 봐.')}
+        h=flowHead(3,right)+`<div class="flow-body">${hh(LC.warm.title+', 다시')}
+          ${(LC.v2?t=>qcard(t,true):talk)(LC.warm.reSay?LC.warm.reSay:LC.v2?`아까 그 ${LC.warm.title} 다시 보자. 아까는 느낌대로 적었잖아. 이번엔 방금 배운 말로, 어디가 왜 문제인지 다시 써 봐.`:'개념 봤으니까 이제 다르게 보일걸? 아까 쓴 답을 배운 이름으로 다시 써 봐.')}
           <section class="card shot"><b>아까 본 화면</b>${LC.warm.mock(false)}</section>
           <section class="card mine"><b>아까 쓴 답 · Warm-Up</b>${esc(a.warm)}</section>
           ${LC.v2?fpcBox('rewrite1',false,'다시 쓴 답'):`<textarea id="ans" placeholder="어디가(Fact), 어떤 원칙 때문에(Principle), 그래서 사용자가(Consequence), 이렇게 고치면(개선안)" aria-label="다시 쓴 답">${esc(L.draft)}</textarea>
@@ -2534,7 +2551,7 @@ function lesson(){
         const g=p1get(), all=g.f&&g.p&&g.c, B1=Object.fromEntries(LC.warm.base.map(x=>[x[0],x[1]]));
         const gotP=g.p&&!RXC().P.test(a.warm);
         h=flowHead(3,right)+`<div class="flow-body">
-          <div class="named talk"><img src="${A(all?'char-praise':'char-home')}" alt=""><span class="bubble">${esc(g.say).replace(LC.pname,`<em>${LC.pname}</em>`)}</span></div>
+          ${qcard(esc(g.say).replace(LC.pname,`<em>${LC.pname}</em>`),false,all?'char-praise':'char-home','싹수의 한마디')}
           ${ansCard2({oldTxt:esc(a.warm),oldLabel:'아까 쓴 답 보기',gain:gotP?gainLine('원칙 이름이 들어갔어요'):'',title:'다시 쓴 답',body:g.ai?hlSpans(a.re,g.sp):hl(a.re,{f:RXC().warmF,p:RXC().P,c:RXC().warmC}),legend:LGD(g)})}
           ${fixCard(g,LC.pname,false)}
           ${baseCard([['mf','Fact',B1.Fact],['mp','Principle',B1.Principle],['mc','Consequence',B1.Consequence],['mi','개선안',B1['개선안']]])}
@@ -2568,8 +2585,8 @@ function lesson(){
         ${L.solved?'<button class="btn primary" data-act="pnext">다음 실습</button>':''}</div>`;
     } else if(pi===4 && !L.graded){
       const P=LC.p5;
-      h=flowHead(3,right)+`<div class="flow-body">${LC.v2?qHead(P.title,hh):hh(P.title)}
-        ${talk(P.say)}
+      h=flowHead(3,right)+`<div class="flow-body">${hh(P.title)}
+        ${LC.v2?qcard(P.say,true):talk(P.say)}
         ${P.mock.includes('class="mk')?`<div class="card panel" style="padding:16px">${P.mock}</div>`:P.mock}
         <div class="quote"><small>팀원의 피드백</small>“${P.quote}”</div>
         ${LC.v2?fpcBox('final',true,'고쳐 쓴 피드백'):`<textarea id="ans" placeholder="어디가(Fact), 어떤 원칙 때문에(Principle), 그래서 사용자가(Consequence), 이렇게 고치면(개선안)" aria-label="고쳐 쓴 피드백">${esc(L.draft)}</textarea>
@@ -2581,7 +2598,7 @@ function lesson(){
         :!g.c?'문제는 잘 찾았어. 그런데 그게 왜 문제인지가 빠졌어. 사용자한테 무슨 일이 생겨?'
         :'거의 다 왔어. 방금 배운 이름으로 한 번만 다시 말해 볼래?';
       h=flowHead(3,right)+`<div class="flow-body">
-        <div class="named talk"><img src="${A(g.pass?'char-praise':'char-think')}" alt=""><span class="bubble">${say}</span></div>
+        ${qcard(say,false,g.pass?'char-praise':'char-think','싹수의 한마디')}
         ${ansCard2({quote:esc(LC.p5.quote),title:'내가 고쳐 쓴 피드백',body:g.ai?hlSpans(a.final,g.sp):hl(a.final,{f:RXC().p5F,p:RXC().P5||RXC().P,c:RXC().p5C,i:RXC().p5I}),legend:LGD(g,true)})}
         ${fixCard(g,LC.p5name||LC.pname,true)}
         ${baseCard([['mf','Fact',B5.F],['mp','Principle',B5.P],['mc','Consequence',B5.C],['mi','개선안',B5['개선안']]])}
