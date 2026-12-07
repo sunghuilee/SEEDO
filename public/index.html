@@ -1130,6 +1130,10 @@ details.old.top{margin:0 0 12px;border-top:0;padding:0 0 12px;border-bottom:1px 
 .sb .sbh span{color:#888;font-weight:700;font-size:11px}
 .sb i{display:block;height:8px;background:#EEE;margin-top:6px}
 .sb em{display:block;height:100%}
+/* 홈·MY 캐릭터 크기와 잘리는 정도를 통일: 둘 다 140px, 카드가 몸 아래쪽만 살짝 가림 */
+.home-top .char{width:140px;right:34px;top:84px}
+.home-top .bubble{top:124px}
+.my-top .char{right:34px;bottom:-40px}
 </style>
 </head>
 <body>
@@ -1389,7 +1393,7 @@ function my(){
     const r=si.rest;days=si.demo?MY_STATES[Math.min(Math.max(r,1),4)].days:si.week;week=si.wk;mc=r>=4?'red':'amber';
     if(r){st=MY_STATES[Math.min(r,4)];n=r+'일';t='쉬었어요';cls=r>=4?'red':r>=2?'amber':'';say=r>4?`${r}일??! 너 진짜<br>흙수저 되고싶어?!!`:st.say}
     else if(si.streak>=3){st=MY_STATES[0];n=si.streak+'일';t='연속 학습 중';cls='';say=`${si.streak}일 연속?<br>오, 싹수가 좀 보이는데~`}
-    else{st={img:'char-home',pos:'width:150px',bub:'right:162px;top:110px'};n=si.streak+'일';t=si.never?'아직 시작 전':'연속 학습 중';cls='';
+    else{st={img:'char-home',pos:'width:140px',bub:'right:156px;top:112px'};n=si.streak+'일';t=si.never?'아직 시작 전':'연속 학습 중';cls='';
       say=si.never?'처음이지?<br>오늘 거 하나만 해 보자':si.doneToday?`${si.streak}일째. 인정.<br>내일도 와라?`:'오늘 치 아직이네?<br>기다리는 중'}
   }
   const dayHtml=[...days].map((c,i)=>{
