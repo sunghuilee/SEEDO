@@ -250,10 +250,10 @@ body{overflow:hidden}
 
 /* 스플래시: 앱을 열면 로고를 먼저 보여 주고 부드럽게 사라져요 */
 .phone.splash{overflow:hidden}
-.phone.splash::after{content:"";position:absolute;inset:0;z-index:9999;background:#fff var(--splash-logo,none) center/190px auto no-repeat;animation:splashIn .5s ease both,splashOut .45s 1.5s ease forwards}
+.phone.splash::after{content:"";position:absolute;inset:0;z-index:9999;background:#fff var(--splash-logo,none) center/190px auto no-repeat;animation:splashIn .4s ease both,splashOut .5s 2.4s ease forwards}
 @keyframes splashIn{from{opacity:0}to{opacity:1}}
 @keyframes splashOut{to{opacity:0;visibility:hidden}}
-@media(prefers-reduced-motion:reduce){.phone.splash::after{animation:splashOut .01s 1.2s forwards}}
+@media(prefers-reduced-motion:reduce){.phone.splash::after{animation:splashOut .01s 2.4s forwards}}
 /* 온보딩 */
 .onb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px;text-align:center}
 .onb img{height:150px;width:auto;margin-bottom:22px}
@@ -3033,7 +3033,7 @@ window.addEventListener('pointerup',deckEnd);window.addEventListener('pointercan
 window.addEventListener('resize',()=>{if(app.querySelector('.cdeck')){deckMeasure();deckLayout(false)}});
 window.addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(TABS.includes(t)&&V.view==='tabs'&&t!==V.tab){V.tab=t;render()}});
 render();
-app.classList.add('splash');setTimeout(()=>app.classList.remove('splash'),2000);
+app.classList.add('splash');setTimeout(()=>app.classList.remove('splash'),3000);
 </script>
 </body>
 </html>
