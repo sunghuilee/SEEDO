@@ -1394,6 +1394,22 @@ const AN=()=>{const a=S.ans[V.L.id]||(S.ans[V.L.id]={warm:'',re:'',final:'',p1:n
 /* 오답 기록: 실습마다 처음 틀린 답만 남김 */
 const miss=(k,v)=>{const a=AN();if(!a.miss[k]){a.miss[k]=v;save()}};
 const save=()=>{try{localStorage.setItem('seedo:v3',JSON.stringify(S))}catch(e){}};
+/* 체험용 샘플 기록: 처음 온 사람이 온보딩을 마치면 '며칠 써 본' 상태로 시작한다.
+   완료 5개·진행 중 2개·즐겨찾기 2개·어제까지 6일 연속·오답 2개. 날짜는 오늘 기준으로 계산 */
+function demoSeed(){
+  if(S.days.length||Object.keys(S.done).length)return;
+  const ago=n=>plus(dayOf(dkey(new Date())),-n),md=n=>{const d=ago(n);return `${d.getMonth()+1}월 ${d.getDate()}일`};
+  const done=['sign','aff','near','chunk','fitts'];
+  done.forEach(id=>{S.done[id]=true;S.prog[id]=NP(id);S.tries[id]=1});
+  Object.assign(S.best,{sign:85,aff:92,near:75,chunk:100,fitts:50});
+  S.prog.mm=1;S.pos.mm={step:'practice',ci:2,pi:0,si:2};
+  S.prog.fg=1;S.pos.fg={step:'practice',ci:0,pi:0,si:0};
+  S.fav={mm:true,hick:true};
+  S.days=[6,5,4,3,2,1].map(n=>dkey(ago(n)));
+  S.records=[
+    {id:'fitts',pi:2,tag:'피츠의 법칙 · 실습문제 3',q:'광고 닫기 화면에 남은 막연한 피드백을 구체적으로 고쳐 쓰기',ans:'닫기 버튼이 너무 작아서 누르기 힘들어요',score:50,sub:true,fpc:[1,0,1,0],date:md(1),miss:true},
+    {id:'near',pi:1,tag:'근접성 · 실습문제 2',q:'상품 목록, 근접성으로 다시 쓰기',ans:'사진이랑 가격이 멀어요',score:33,sub:true,fpc:[1,0,0,0],date:md(4),miss:true}];
+}
 /* 날짜·연속 학습: 실제 학습한 날짜(S.days)로 계산 */
 const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const dayOf=k=>{const a=k.split('-');return new Date(+a[0],a[1]-1,+a[2])};
@@ -2889,7 +2905,7 @@ const lazy={ok:false,lazy:true,say:'ㅡㅡ 그게 다야?',ex:'눈에 걸린 데
 const ACT={
   tab:e=>setTab(e.dataset.tab),
   obnext(){if(V.ob<OB.length-1){V.ob++;render()}else{const el=document.getElementById('nm');S.name=el?el.value.trim().slice(0,8):'';ACT.obskip()}},
-  obskip(){S.onboarded=true;save();V.view='tabs';V.tab='home';render()},
+  obskip(){S.onboarded=true;demoSeed();save();V.view='tabs';V.tab='home';render()},
   start:e=>startLesson(e.dataset.id),
   /* MY '다시 풀기': 그 문제 하나만 바로 연다 */
   recf(e){V.recf=e.dataset.id;V.reco=null;render()},
