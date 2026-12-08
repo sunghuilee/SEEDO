@@ -117,18 +117,18 @@ body{overflow:hidden}
 .home-top .logo{position:absolute;left:17px;top:22px;width:86px;height:auto}
 .home-top h1{position:absolute;z-index:1;left:20px;top:58px;font-size:21px;line-height:1.38;font-weight:400;letter-spacing:-.02em}
 .home-top h1 b{display:block;font-size:24px;font-weight:800}
-.home-top .bubble{position:absolute;right:193px;top:138px;font-size:13px;z-index:1;white-space:nowrap}
+.home-top .bubble{position:absolute;right:193px;top:138px;font-size:13px;z-index:1;white-space:nowrap;line-height:1.4;text-align:left}
 .home-top .char{position:absolute;right:38px;top:93px;width:151px}
-.today-card{position:relative;margin:0 20px;background:var(--card);border-radius:var(--r-card);padding:18px 18px 18px;box-shadow:var(--shadow);color:var(--ink)}
+.today-card{position:relative;margin:0 20px;background:var(--card);border-radius:var(--r-card);padding:20px;box-shadow:var(--shadow);color:var(--ink)}
 .today-card .eyebrow{font-size:12px;font-weight:700;color:var(--green)}
 .today-card .today-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .today-card h2{font-size:17px;font-weight:800;margin-top:3px}
 .today-card .preview{background:var(--mint);border-radius:14px;padding:10px 48px;margin-top:10px;min-height:104px;display:flex;align-items:center}
 .today-card .today-prog{margin-top:12px}
 .today-card .today-prog .meta{margin-top:6px}
-.today-card .start{margin-top:26px;height:48px;border-radius:24px;background:var(--green);color:#fff;font-weight:800;font-size:15px;
+.today-card .start{margin-top:18px;height:48px;border-radius:24px;background:var(--green);color:#fff;font-weight:800;font-size:15px;
   display:flex;align-items:center;justify-content:center;width:100%}
-.home-sec{margin:18px 25px 8px;font-size:15px;font-weight:700;color:var(--mute)}
+.home-sec{margin:24px 20px 12px;font-size:15px;font-weight:700;color:var(--ink)}
 .resume{margin:0 20px;width:calc(100% - 40px);text-align:left}
 .resume .body h3{position:relative;padding-right:34px}
 .resume .play{position:absolute;right:-5px;top:50%;margin-top:-14px;width:28px;height:28px;border-radius:50%;background:var(--green);display:grid;place-items:center}
@@ -221,7 +221,7 @@ body{overflow:hidden}
 .day.miss .dot{color:inherit}
 .rec-head{display:flex;align-items:center;gap:8px;margin:24px 20px 0}
 .rec-head button{margin-left:auto;font-size:12px;font-weight:500;color:var(--mute);padding:4px 0}
-.records{display:flex;flex-direction:column;gap:16px;margin:16px 20px 0}
+.records{display:flex;flex-direction:column;gap:16px;margin:18px 20px 0}
 .record{padding:16px 20px 13px}
 .record .top{display:flex;align-items:center;gap:6px}
 .record .date{margin-left:auto;font-size:11px;font-weight:500;color:var(--mute)}
@@ -1059,7 +1059,7 @@ details.card.tg .tgb{padding:0 14px 16px}
 .search input{font-size:16px}
 .chip{height:32px;padding:0 14px;font-size:13px;border-radius:16px}
 .chips{gap:7px}
-.unit,.home-sec{font-size:13px;font-weight:700}
+.unit{font-size:13px;font-weight:700}
 /* 학습 시작 화면: 제목·단계·시작하기를 아래쪽으로 모아 엄지가 닿게 한다 */
 .flow-body.fin{min-height:calc(100% - 118px);gap:22px;padding-bottom:32px}
 .flow-body.fin>.voice{margin-top:auto;flex-direction:column-reverse;align-items:center;gap:22px;margin-bottom:20px}
@@ -1081,9 +1081,9 @@ details.card.tg .tgb{padding:0 14px 16px}
 .home-top .bubble::after{border-left-color:#fff}
 /* 학습 탭 위쪽 여백: 제목 · 검색 · 필터 · 단원 사이를 살짝 띄움 */
 .page-top{height:92px}.page-top .peek{top:14px}
-#learn-list>.chips{margin-top:20px}
-#learn-list .unit{margin-top:30px}
-#learn-list .lessons{margin-top:14px}
+#learn-list>.chips{margin-top:16px;gap:8px}
+#learn-list .unit{margin:24px 20px 0;font-size:15px;font-weight:700;color:var(--ink)}#learn-list .unit::after{display:none}
+#learn-list .lessons{margin-top:12px;gap:12px}
 .sec-title{font-size:16px}
 .lesson h3,.resume .body h3{font-size:16px;font-weight:800}
 .lesson p,.resume .body p{font-size:13px;font-weight:400}
@@ -1199,7 +1199,7 @@ details.old.top{margin:0 0 12px;border-top:0;padding:0 0 12px;border-bottom:1px 
 .home-top .char{width:140px;right:34px;top:auto;bottom:-46px}
 .home-top .bubble{top:124px}
 /* 홈 맨 윗줄을 MY와 같은 높이에 맞춤: 로고=MY 제목, 종=설정 톱니 (아래 내용은 같은 만큼 내림) */
-.home-top{height:196px}.home-top .logo{top:39px}.home-top h1{top:74px}.home-top .bubble{top:136px}
+.home-top{height:196px}.home-top .logo{top:39px}.home-top h1{top:74px}.home-top .bubble{top:126px}
 .home-top .bell{top:30px;right:12px}
 .my-top .char{right:34px;bottom:-40px}
 /* 실제 휴대폰: 아래 홈 표시줄(바)과 탭 글자가 겹치지 않게 탭 바 내용을 위로 올림 */
@@ -1280,9 +1280,9 @@ details.old.top{margin:0 0 12px;border-top:0;padding:0 0 12px;border-bottom:1px 
 .csheet .cdef{font-size:17px;font-weight:700;line-height:1.55;color:var(--ink);padding:6px 0 10px;word-break:keep-all}
 
 /* MY 나의 오답: 원칙 칩 + 원칙별 묶음. 카드를 누르면 그 자리에서 펼쳐져 내 답과 다시 풀기가 나온다(한 번에 하나만) */
-.rchips{display:flex;gap:6px;margin:12px 0 0;padding:0 20px;overflow-x:auto;scrollbar-width:none}.rchips::-webkit-scrollbar{display:none}
-.rchips button{flex:none;height:30px;padding:0 13px;border-radius:15px;border:1px solid #D9D9D9;background:#fff;font-size:12.5px;font-weight:600;color:var(--mute);white-space:nowrap}
-.rchips button.on{background:var(--mint);border-color:var(--mint);color:var(--green);font-weight:700}
+.rchips{display:flex;gap:8px;margin:14px 0 0;padding:0 20px;overflow-x:auto;scrollbar-width:none}.rchips::-webkit-scrollbar{display:none}
+.rchips button{flex:none;height:32px;padding:0 14px;border-radius:16px;border:1px solid #D5D5D5;background:#fff;font-size:13px;font-weight:500;color:#6D6868;white-space:nowrap}
+.rchips button.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
 .records{gap:12px}.records .rsec{display:flex;align-items:center;margin:10px 2px -2px}.records .rsec:first-child{margin-top:0}.records .rsec h3{font-size:15px;font-weight:700}.records .rsec small{font-size:12px;font-weight:500;color:var(--mute);margin-left:6px}
 .record.v3{padding:16px;cursor:pointer;transition:transform .12s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
 .record.v3:active{transform:scale(.985)}
@@ -1293,14 +1293,22 @@ details.old.top{margin:0 0 12px;border-top:0;padding:0 0 12px;border-bottom:1px 
 .record.v3 .mid{display:flex;gap:12px;align-items:flex-start;margin-top:10px}.record.v3 .mid .tx{flex:1;min-width:0}.record.v3 .mid h3{margin-top:2px;line-height:1.45}
 .record.v3 .mid .dt{display:block;margin-top:5px;font-size:12px;color:var(--mute);font-weight:500}
 .record.v3 img.th{width:60px;height:60px;border-radius:12px;object-fit:cover;margin:0;flex:none;background:var(--bg)}
-.record.v3 .fbar{display:flex;align-items:center;gap:5px;margin-top:10px;padding:8px 10px 8px 12px}
-.record.v3 .fbar .sc{color:var(--warn);font-weight:700;margin-right:auto}
-.record.v3 .fbar i{font-style:normal;display:inline-flex;align-items:center;gap:2px;font-size:11px;font-weight:500;line-height:1;padding:5px 8px;border-radius:10px;border:1px dashed #CFCFCF;background:#fff;color:var(--mute);white-space:nowrap}
-.record.v3 .fbar i.on{border:1px solid var(--mint);background:var(--mint);color:var(--green);font-weight:700}.record.v3 .fbar i svg{width:10px;height:10px}
+.record.v3 .th.mini{width:60px;height:60px;border-radius:12px;overflow:hidden;flex:none;background:#fff;box-shadow:inset 0 0 0 1px #E8EAED;position:relative}.record.v3 .th.mini .mini-in{position:absolute;left:0;top:0;width:330px;transform-origin:0 0;pointer-events:none}.record.v3 .th.mini .card{margin:0!important;padding:0!important;box-shadow:none!important;background:none!important}
+.record.v3 .top{display:flex;align-items:center;gap:8px}.record.v3 .top .meta{font-size:12px;color:var(--mute);font-weight:500}
+.record.v3 .fbar{display:flex;align-items:center;gap:5px;margin-top:12px;padding:12px 0 0;background:none;border-radius:0;border-top:1px solid #EEF0EE}
+.record.v3 .fbar .sc{color:var(--warn);font-size:13px;font-weight:800;margin-right:auto}.record.v3 .fbar .sc small{font-weight:500;color:var(--mute);margin-left:6px;font-size:12px}
+.record.v3 .fbar i{font-style:normal;display:inline-flex;align-items:center;font-size:11px;font-weight:700;line-height:1;padding:5px 9px;border-radius:999px;border:0;background:#F1F2F1;color:#B3B8B4;white-space:nowrap}
+.record.v3 .fbar i.f.on{background:#D7ECFF;color:#1E3A5F}.record.v3 .fbar i.p.on{background:#FFE9A8;color:#5C4500}.record.v3 .fbar i.c.on{background:#E6DAFF;color:#3D2A6B}.record.v3 .fbar i.i.on{background:#CDEFD9;color:#12402A}
+.record.v3 .fbar .my{font-size:12.5px;color:var(--mute);font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.record.v3 .fbar .my b{color:var(--ink);font-weight:700;margin-left:5px}.record.v3 .fbar .re{margin-left:auto;flex:none;font-size:12.5px;font-weight:700;color:var(--green)}
 .record.v3 .xd .lb{font-size:12px;font-weight:700;color:var(--mute);margin:14px 2px 6px}
 .record.v3 .xd .box{border:1px solid #E8EAED;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
 .record.v3 .xd .box.ok{border-color:var(--mint);background:var(--mint);color:var(--green);font-weight:600}
 .record.v3 .xd .go{display:flex;align-items:center;justify-content:center;width:100%;height:46px;border-radius:14px;background:var(--green);color:#fff;font-size:14px;font-weight:700;margin-top:14px}
+/* 말풍선 테두리 없음 (전체) */
+.bubble,.home-top .bubble,.my-top .bubble,.named .bubble,.voice .bubble,.named.talk .bubble,.qcard{border:0}
+.flow-body.fin>.voice .bubble::after{border:0}
+/* 홈·MY 말풍선 꼬리: 오른쪽 싹수를 가리킴. 배경색을 그대로 물려받아 주황·빨강 말풍선도 맞춤 */
+.home-top .bubble::after,.my-top .bubble::after{content:"";display:block;position:absolute;right:-4px;top:50%;width:10px;height:10px;margin-top:-5px;background:inherit;border:0;border-radius:0 2px 0 0;transform:rotate(45deg)}
 </style>
 </head>
 <body>
@@ -1445,7 +1453,9 @@ function p1rule(){const a=AN(),pn=LS[V.L.id].pname,g=gradeWarm(a.re),q=quoteOf(a
     :!g.c?`어디가, 왜 그런지까지 이름을 붙여 잘 썼어. 사용자한테 생기는 일만 빠졌어.`
     :'어디가, 왜, 그래서 어떻게 되는지까지 한 줄에 다 담았어. 아까보다 확 좋아졌어.';
   return {f:g.f,p:g.p,c:g.c,say,ai:false}}
-/* 틀린 문제 기록: 실습 한 문제마다 한 줄. pi는 그 문제의 실습 번호(0부터) */
+/* 틀린 문제 기록: 실습 한 문제마다 한 줄. pi는 그 문제의 실습 번호(0부터).
+   실습 1 '찾기'(사진에서 불편한 곳 누르기)는 다시 풀 가치가 낮아 오답에 넣지 않는다 */
+const isFindRec=r=>!!(LS[r.id]&&LS[r.id].v2&&recPi(r)===0);
 const recPi=r=>r.pi!=null?r.pi:Math.max(0,(+((/실습문제 (\d+)/.exec(r.tag||'')||[])[1])||1)-1);
 function recsFor(id){const LC=LS[id],a=AN(),d=new Date(),date=`${d.getMonth()+1}월 ${d.getDate()}일`,L1=byId(id).title+' · ',v2=LC.v2,m=a.miss||{},N=NP(id);
   const g1=a.re?p1get():null,s1=g1?Math.round(((g1.f?1:0)+(g1.p?1:0)+(g1.c?1:0))/3*100):null,s5=p5get().score;
@@ -1453,8 +1463,7 @@ function recsFor(id){const LC=LS[id],a=AN(),d=new Date(),date=`${d.getMonth()+1}
     ...(v2?[]:[m.p4&&{pi:3,tag:L1+'실습문제 4',q:LC.p4.title,ans:m.p4.ans,right:m.p4.right,date,id},
       m.p3&&{pi:2,tag:L1+'실습문제 3',q:LC.p3.title,ans:m.p3.ans,right:m.p3.right,date,id},
       m.p2&&{pi:1,tag:L1+'실습문제 2',q:LC.p2.title,ans:m.p2.ans,date,id}]),
-    s1!==null&&s1<=50&&{pi:v2?1:0,tag:L1+'실습문제 '+(v2?2:1),q:LC.warm.rec1,ans:a.re,score:s1,sub:true,fpc:[g1.f,g1.p,g1.c].map(x=>x?1:0),date,id},
-    v2&&m.g&&{pi:0,tag:L1+'실습문제 1',q:m.g.q,ans:m.g.ans,right:m.g.right,date,id}].filter(Boolean).map(r=>(r.miss=true,r))}
+    s1!==null&&s1<=50&&{pi:v2?1:0,tag:L1+'실습문제 '+(v2?2:1),q:LC.warm.rec1,ans:a.re,score:s1,sub:true,fpc:[g1.f,g1.p,g1.c].map(x=>x?1:0),date,id}].filter(Boolean).map(r=>(r.miss=true,r))}
 /* MY에서 한 문제만 다시 풀었을 때: 그 문제의 예전 기록은 지우고 이번 결과만 남긴다(맞히면 목록에서 빠진다) */
 function retryDone(){const L=V.L,id=L.id,pi=L.only,nr=recsFor(id).filter(r=>r.pi===pi);
   S.records=nr.concat(S.records.filter(r=>!(r.id===id&&recPi(r)===pi)));save();
@@ -1605,10 +1614,19 @@ function learnCard(){
   return `<section class="card lc"><div class="lc-hero"><div><div class="lc-k">배운 원칙</div>
     <div class="lc-n">${dn}<small>/ ${T}</small></div></div></div>
     <div class="lc-units">${units}</div></section>`}
-const FPC_NM=['문제 F','원칙 P','결과 C','개선안'];
-/* 나의 오답 카드 사진: 그 학습의 웜업 사진, 없으면 학습 썸네일 */
-function recThumb(r){let h='';try{const w=LS[r.id].warm;h=typeof w.mock==='function'?w.mock(false):w.mock}catch(e){}
-  const m=/<img[^>]*?src="([^"]+)"/.exec(h||'');return `<img class="th" src="${m?m[1]:A(byId(r.id).thumb)}" alt="">`}
+const FPC_NM=['F','P','C','개선안'],FPC_K=['f','p','c','i'];
+/* 나의 오답 카드 사진: 그 문제(실습)의 화면. 사진이면 사진을, 코드로 그린 화면이면 그 화면을 작게 줄여 보여 준다.
+   v2 학습: 실습1 찾기 · 실습2 웜업 화면 다시 쓰기 · 마지막 실습 p5 */
+function recObj(r){const LC=LS[r.id];if(!LC)return null;const pi=recPi(r),N=NP(r.id);
+  return LC.v2?(pi===N-1?LC.p5:pi===1?LC.warm:null):(pi===0?LC.warm:pi===N-1?LC.p5:LC['p'+(pi+1)])}
+/* 카드 제목도 지금 학습 내용에서 가져와 사진과 어긋나지 않게(예전 기록의 문구가 바뀌었을 수 있음) */
+function recQ(r){const o=recObj(r),pi=recPi(r);if(!o)return r.q;return (o===LS[r.id].warm?o.rec1:o===LS[r.id].p5?o.rec:o.title)||r.q}
+function recSrc(r){const o=recObj(r);
+  if(!o||!o.mock)return null;try{return typeof o.mock==='function'?o.mock(false):o.mock}catch(e){return null}}
+function recThumb(r){const h=recSrc(r)||'',m=/<img[^>]*?src="([^"]+)"/.exec(h);
+  if(m)return `<img class="th" src="${m[1]}" alt="">`;
+  if(h)return `<div class="th mini" aria-hidden="true"><div class="mini-in">${h.replace(/\sid="[^"]*"/g,'').replace(/data-act="[^"]*"/g,'')}</div></div>`;
+  return `<img class="th" src="${A(byId(r.id).thumb)}" alt="">`}
 function my(){
   const si=streakInfo(), names=['월','화','수','목','금','토','일'];
   let st,days,n,t,week,cls,say,mc;
@@ -1622,6 +1640,7 @@ function my(){
   const dayHtml=[...days].map((c,i)=>{
     const k=c==='d'?'done':c==='t'?'today':c==='T'?'today done':c==='m'?'miss '+mc:'';
     return `<div class="day ${k}"${c==='t'||c==='T'?' aria-current=date':''}><span class="dot">${c==='.'?'':I.sun}</span>${names[i]}</div>`}).join('');
+  if(S.records.some(isFindRec)){S.records=S.records.filter(r=>!isFindRec(r));save()}
   const recs=S.records.filter(r=>r.miss),rIds=[...new Set(recs.map(r=>r.id))],rf=rIds.includes(V.recf)?V.recf:'all';
   return `<section class="screen">
     <header class="my-top"><h1>${S.name?esc(S.name):'MY'}</h1>
@@ -1632,11 +1651,12 @@ function my(){
     <section class="card streak"><div class="head"><span class="n ${cls}">${n}</span><span class="t">${t}</span><span class="w">이번 주 ${week}/7</span></div>
       <div class="days">${dayHtml}</div></section>
     <div class="rec-head"><h2 class="sec-title">나의 오답</h2>${recs.length?`<span class="count">${recs.length}</span>`:''}</div>
-    ${recs.length?`<div class="rchips">${[['all','전체',recs.length]].concat(rIds.map(i=>[i,byId(i).title,recs.filter(r=>r.id===i).length])).map(c=>`<button class="${rf===c[0]?'on':''}" data-act="recf" data-id="${c[0]}" aria-pressed="${rf===c[0]}">${c[1]} ${c[2]}</button>`).join('')}</div>`:''}
-    <div class="records">${recs.length?rIds.filter(i=>rf==='all'||rf===i).map(i=>{const rs=recs.filter(r=>r.id===i);return `<div class="rsec"><h3>${byId(i).title}<small>틀린 문제 ${rs.length}개</small></h3></div>`+rs.map(r=>{const k=r.id+':'+recPi(r),op=V.reco===k;return `<article class="card record v3 ${op?'open':''}" data-act="reco" data-k="${k}" role="button" tabindex="0" aria-expanded="${op}">
-      <div class="top"><span class="tag">${esc(r.tag)}</span><span class="tag outline">${r.sub?'주관식':'객관식'}</span><span class="cv" aria-hidden="true"></span></div>
-      <div class="mid"><div class="tx"><h3>${esc(r.q)}</h3><span class="dt">${esc(r.date)}</span></div>${recThumb(r)}</div>
-      <p class="ans fbar">${r.sub?`<b class="sc">${r.score}점</b>${r.fpc?r.fpc.map((v,n)=>`<i class="${v?'on':''}">${v?I.check||'✓':''}${FPC_NM[n]}</i>`).join(''):''}`:'<b class="sc">틀렸어요</b>'}</p>
+    ${recs.length?`<div class="rchips">${[['all','전체',recs.length]].concat(rIds.map(i=>[i,byId(i).title,recs.filter(r=>r.id===i).length])).map(c=>`<button class="${rf===c[0]?'on':''}" data-act="recf" data-id="${c[0]}" aria-pressed="${rf===c[0]}">${c[1]}</button>`).join('')}</div>`:''}
+    <div class="records">${recs.length?rIds.filter(i=>rf==='all'||rf===i).map(i=>{const rs=recs.filter(r=>r.id===i);return `<div class="rsec"><h3>${byId(i).title}</h3></div>`+rs.map(r=>{const k=r.id+':'+recPi(r),op=V.reco===k;return `<article class="card record v3 ${op?'open':''}" data-act="reco" data-k="${k}" role="button" tabindex="0" aria-expanded="${op}">
+      <div class="top"><span class="tag">${esc(r.tag.split('·').pop().trim())}</span><span class="meta">${r.sub?'주관식':'객관식'} · ${esc(r.date)}</span><span class="cv" aria-hidden="true"></span></div>
+      <div class="mid"><div class="tx"><h3>${esc(recQ(r))}</h3></div>${recThumb(r)}</div>
+      <p class="ans fbar">${r.sub?`<b class="sc">${r.score}점</b>${r.fpc?FPC_K.map((k,n)=>`<i class="${k} ${r.fpc[n]?'on':''}">${FPC_NM[n]}</i>`).join(''):''}`
+        :`<span class="my">내가 고른 답<b>${esc(r.ans||'')}</b></span>${op?'':'<span class="re">다시 풀기 ›</span>'}`}</p>
       ${op?`<div class="xd"><div class="lb">${r.sub?'내가 쓴 답':'내가 고른 답'}</div><div class="box">${esc(r.ans||'')}</div>${r.right?`<div class="lb">정답</div><div class="box ok">${esc(r.right)}</div>`:''}
         <button class="go" data-act="redo" data-id="${r.id}" data-pi="${recPi(r)}">다시 풀기</button></div>`:''}
     </article>`}).join('')}).join(''):`<div class="card empty-note" style="margin:0"><img src="${A('char-praise')}" alt="" style="height:88px;display:block;margin:0 auto 8px"><b style="display:block;color:var(--ink);font-size:15px;margin-bottom:4px">다시 풀 문제가 없어요</b>틀린 문제와 50점 이하 주관식 답이 여기에 모여요.</div>`}</div>
@@ -2830,11 +2850,28 @@ function render(keepScroll,anim){
   app.querySelectorAll('.fpc-in').forEach(t=>{if(t.value){t.style.height='auto';t.style.height=t.scrollHeight+'px'}});
   const ns=app.querySelector('.screen'); if(ns&&y) ns.scrollTop=y;
   if(app.querySelector('.cdeck'))deckInit()
+  fitHB();
+  /* 오답 카드의 코드 화면 썸네일: 60px 칸을 꽉 채우도록(cover) 배율을 맞추고 가운데 정렬 */
+  app.querySelectorAll('.th.mini .mini-in').forEach(el=>{el.style.transform='none';const w=el.offsetWidth,h=el.offsetHeight||1,k=Math.max(60/w,60/h);el.style.transform=`translate(${(60-w*k)/2}px,${(60-h*k)/2}px) scale(${k})`});
   if(!keepScroll&&!REDUCED) app.querySelectorAll('[data-count]').forEach(el=>{
     const to=+el.dataset.count,t0=performance.now();
     (function tick(t){const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)})(t0);
   });
 }
+/* 홈 말풍선이 이름과 겹치지 않게: 1) 이름 오른쪽 빈 곳에 두 줄로 2) 자리가 좁으면 이름 아래로 내림.
+   애니메이션(scale) 영향을 안 받게 offset 값으로 잰다 */
+function fitHB(){
+  const b=document.getElementById('hb'),h=document.querySelector('.home-top h1');if(!b||!h)return;
+  b.style.whiteSpace='';b.style.maxWidth='';b.style.top='';
+  const W=b.parentNode.clientWidth,hR=h.offsetLeft+h.offsetWidth,hB=h.offsetTop+h.offsetHeight;
+  const bL=b.offsetLeft,bR=bL+b.offsetWidth;
+  if(bL>=hR+10||b.offsetTop>=hB+4)return;
+  const room=bR-(hR+12);
+  if(room>=128){b.style.whiteSpace='normal';b.style.maxWidth=room+'px';if(b.offsetHeight<=56)return;b.style.whiteSpace='';b.style.maxWidth=''}
+  b.style.top=(hB+6)+'px';
+  if(b.offsetLeft<16){b.style.whiteSpace='normal';b.style.maxWidth=(bR-16)+'px'}
+}
+addEventListener('resize',fitHB);document.fonts&&document.fonts.ready.then(fitHB);
 const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const POKES=['왜 찔러? 학습이나 해','간지러워 ㅡㅡ','오늘 치 하고 가라?','오~ 열심인데? 싹수가 보인다 보여'];let pokeN=0;
 let tt; function toast(m){V.toast=m;clearTimeout(tt);tt=setTimeout(()=>{V.toast='';const t=app.querySelector('.toast');if(t)t.remove()},2200);render(true)}
@@ -2887,7 +2924,7 @@ const ACT={
   exit(){const L=V.L;
     if(L&&L.draft&&L.draft.trim()&&!V.exitArm){V.exitArm=true;toast('쓰던 답은 저장되지 않아요. 나가려면 한 번 더 눌러요');setTimeout(()=>{V.exitArm=false},3000);return}
     V.exitArm=false;V.view='tabs';render()},
-  poke(e){const b=document.getElementById('hb');e.classList.remove('jump');b.classList.remove('swap');void e.offsetWidth;e.classList.add('jump');b.textContent=POKES[pokeN++%POKES.length];b.classList.add('swap')},
+  poke(e){const b=document.getElementById('hb');e.classList.remove('jump');b.classList.remove('swap');void e.offsetWidth;e.classList.add('jump');b.textContent=POKES[pokeN++%POKES.length];fitHB();b.classList.add('swap')},
   go(e){const id=V.L.id;V.L.step=e.dataset.step;V.L.draft='';if(!S.done[id])S.prog[id]=0;render()},
   warm(){const t=V.L.draft.trim();if(t.length<2)return;const a=AN();a.warm=t;a.re='';a.p1=null;a.miss={};save();V.L.step='concept';V.L.ci=0;V.L.draft='';render()},
   cnext(){const n=LS[V.L.id].concepts.length;if(V.L.ci<n-1){V.L.ci++;render()}else{V.L.step='practice';V.L.pi=0;V.L.draft='';V.L.parts=null;V.L.solved=false;render()}},
