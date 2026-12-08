@@ -248,6 +248,12 @@ body{overflow:hidden}
 .seg button{flex:1;height:28px;border-radius:7px;font-size:11px;white-space:nowrap;font-weight:700;color:var(--mute);text-align:center}
 .seg button[aria-pressed="true"]{background:#fff;color:var(--green);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 
+/* 스플래시: 앱을 열면 로고를 먼저 보여 주고 부드럽게 사라져요 */
+.phone.splash{overflow:hidden}
+.phone.splash::after{content:"";position:absolute;inset:0;z-index:9999;background:#fff var(--splash-logo,none) center/190px auto no-repeat;animation:splashIn .5s ease both,splashOut .45s 1.5s ease forwards}
+@keyframes splashIn{from{opacity:0}to{opacity:1}}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.phone.splash::after{animation:splashOut .01s 1.2s forwards}}
 /* 온보딩 */
 .onb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 20px;text-align:center}
 .onb img{height:150px;width:auto;margin-bottom:22px}
@@ -1338,7 +1344,7 @@ let LOGO='assets/logo-wordmark.png';
     if(t>.05){const p=k/4,px=p%w,py=(p/w)|0;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py}}
   x.putImageData(d,0,0);const pd=4,sx=Math.max(0,x0-pd),sy=Math.max(0,y0-pd),sw=Math.min(w,x1+pd)-sx,sh=Math.min(h,y1+pd)-sy;
   const c2=document.createElement('canvas');c2.width=sw;c2.height=sh;c2.getContext('2d').drawImage(c,sx,sy,sw,sh,0,0,sw,sh);
-  LOGO=c2.toDataURL('image/png');document.querySelectorAll('img.logo').forEach(e=>e.src=LOGO)}catch(e){}};im.src='assets/logo-wordmark.png'})();
+  LOGO=c2.toDataURL('image/png');document.getElementById('app').style.setProperty('--splash-logo','url('+LOGO+')');document.querySelectorAll('img.logo').forEach(e=>e.src=LOGO)}catch(e){}};im.src='assets/logo-wordmark.png'})();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- 데이터 ---------- */
@@ -3027,6 +3033,7 @@ window.addEventListener('pointerup',deckEnd);window.addEventListener('pointercan
 window.addEventListener('resize',()=>{if(app.querySelector('.cdeck')){deckMeasure();deckLayout(false)}});
 window.addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(TABS.includes(t)&&V.view==='tabs'&&t!==V.tab){V.tab=t;render()}});
 render();
+app.classList.add('splash');setTimeout(()=>app.classList.remove('splash'),2000);
 </script>
 </body>
 </html>
