@@ -198,7 +198,7 @@ body{overflow:hidden}
 .my-top h1{position:absolute;left:20px;top:68px;font-size:22px;font-weight:800}
 .my-top .gear{position:absolute;right:12px;top:68px;width:36px;height:36px;display:grid;place-items:center;color:#3A4A5A;z-index:8}
 .my-top .gear svg{width:22px;height:22px}
-.my-top .gear.on{color:var(--green)}
+.my-top .gear.on,.my-top .gear:active{color:var(--green)}
 .my-top .char{position:absolute;right:30px;bottom:-30px}
 .my-over{z-index:2;pointer-events:none}
 .my-top .bubble{position:absolute;white-space:nowrap;font-size:13px}
@@ -238,7 +238,6 @@ body{overflow:hidden}
 .settings .row small{font-size:13px;color:var(--mute)}
 .settings hr{border:0;border-top:1px solid var(--line);margin:4px 0}
 .settings .out{color:#E5341B}
-.settings .row small.nk{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nks .nk-hint{font-size:13px;color:var(--mute);margin:-4px 0 0}
 .nks .name-in{max-width:none;margin:14px 0 16px;text-align:left}
 .nks .btn:disabled{opacity:.4}
@@ -1279,6 +1278,10 @@ details.old.top{margin:0 0 12px;border-top:0;padding:0 0 12px;border-bottom:1px 
 /* MY: 이름과 설정 아이콘을 같은 줄 가운데에 맞춤 */
 .my-top h1{line-height:36px;max-width:calc(100% - 80px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .my-top .gear{right:13px}
+.my-top .nmb{display:flex;align-items:center;gap:6px;max-width:100%;font:inherit;color:inherit;padding:0;background:none;border:0;cursor:pointer}
+.my-top .nmb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.my-top .nmb svg{flex:none;width:20px;height:20px;fill:none;stroke:#9AA29C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:translateY(1px)}
+.my-top .nmb:active svg{stroke:var(--green)}
 .lc{margin:12px 20px 0;padding:0}
 .lc-hero{display:flex;align-items:flex-end;justify-content:space-between;padding:20px 20px 16px;border-bottom:1px solid #F0F1F2}
 .lc-k{font-size:13px;font-weight:600;color:#777D83}
@@ -1403,12 +1406,12 @@ const MY_STATES={
 };
 
 /* ---------- 상태 ---------- */
-const DEF={onboarded:false,name:'',fav:{},prog:{},done:{},pos:{},days:[],records:[],best:{},tries:{},notif:true,ans:{},notes:[],today:null};
+const DEF={onboarded:false,name:'',fav:{},prog:{},done:{},pos:{},days:[],records:[],best:{},tries:{},notif:true,ans:{},notes:[],drafts:{},today:null};
 const fresh=()=>JSON.parse(JSON.stringify(DEF));
 let S=fresh();
 try{const v=localStorage.getItem('seedo:v3');if(v)S=Object.assign(S,JSON.parse(v))}catch(e){}
 /* 예전 저장본(게슈탈트 1 하나뿐)을 학습별 저장으로 옮김 */
-if(!S.ans)S.ans={};if(!Array.isArray(S.notes))S.notes=[];
+if(!S.ans)S.ans={};if(!Array.isArray(S.notes))S.notes=[];if(!S.drafts||typeof S.drafts!=='object')S.drafts={};
 if((S.warm||S.re||S.final||S.p1||S.p5)&&!S.ans.g1)S.ans.g1={warm:S.warm||'',re:S.re||'',final:S.final||'',p1:S.p1||null,p5:S.p5||null};
 ['warm','re','final','p1','p5'].forEach(k=>{delete S[k]});
 const AN=()=>{const a=S.ans[V.L.id]||(S.ans[V.L.id]={warm:'',re:'',final:'',p1:null,p5:null});if(!a.miss)a.miss={};return a};
@@ -1690,7 +1693,7 @@ function my(){
   if(S.records.some(isFindRec)){S.records=S.records.filter(r=>!isFindRec(r));save()}
   const recs=S.records.filter(r=>r.miss),rIds=[...new Set(recs.map(r=>r.id))],rf=rIds.includes(V.recf)?V.recf:'all';
   return `<section class="screen">
-    <header class="my-top"><h1>${S.name?esc(S.name):'MY'}</h1>
+    <header class="my-top"><h1><button class="nmb" data-act="nick" aria-label="닉네임 바꾸기"><span>${S.name?esc(S.name):'MY'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5z"/><path d="M13.5 7.5l3 3"/></svg></button></h1>
       <img class="char" style="${st.pos}" src="${A(st.img)}" alt="">
       <span class="bubble ${st.bc||''}" style="${st.bub};--bd:${BUB_BD[st.img]||'#9AD6B5'}">${say}</span>
       <button class="gear ${V.settings?'on':''}" data-act="settings" aria-label="설정" aria-expanded="${V.settings}">${I.gear}</button>
@@ -1710,7 +1713,6 @@ function my(){
   </section>${tabbar()}
   ${V.settings?`<div class="dim" data-act="settings"></div>
   <div class="settings" role="dialog" aria-label="설정">
-    <button class="row" data-act="nick"><span>닉네임</span><small class="nk">${S.name?esc(S.name):'정하기'} ›</small></button>
     <div class="row"><span id="nl">알림</span><button class="switch" role="switch" aria-labelledby="nl" aria-checked="${S.notif}" data-act="notif"></button></div>
     <button class="row" data-act="guide"><span>사용 방법</span><small>›</small></button>
     <hr><button class="row out" data-act="logout">${V.confirmOut?'모든 기록이 지워져요. 한 번 더 누르면 처음부터 시작해요':'기록 초기화'}</button>
@@ -2955,6 +2957,18 @@ let tt; function toast(m){V.toast=m;clearTimeout(tt);tt=setTimeout(()=>{V.toast=
 /* 실습 1의 정답 자리를 학습마다 섞는다(정답 보기와 오답 해설의 짝은 함께 옮긴다) */
 (()=>{const mv=(Q,to)=>{if(!Q||!Q.opts||!Q.no||Q.no.length!==Q.opts.length||to>=Q.opts.length)return;const f=Q.right,o=Q.opts.splice(f,1)[0],n=Q.no.splice(f,1)[0];Q.opts.splice(to,0,o);Q.no.splice(to,0,n);Q.right=to};
   Object.keys(LS).filter(k=>LS[k].v2&&LS[k].guided).forEach((k,i)=>{const g=LS[k].guided;mv(g.s2,(i*3+1)%4);mv(g.s3,(i*2+2)%3)})})();
+/* 이어서 하기: 이미 제출한 답은 채점 결과 화면으로, 쓰다 만 답은 쓰던 그대로 되살린다 */
+const draftKey=L=>L.step==='warm'?'warm':L.step==='practice'?'p'+L.pi:'';
+function lessonRestore(){
+  const L=V.L,LC=LS[L.id],a=S.ans[L.id]||{},pi=LC.v2?[-1,0,4][L.pi]:L.pi;
+  if(L.step==='practice'&&pi===0&&(a.re||'').trim()){L.solved=true;L.draft=a.re;L.parts=partsOf(a.re,a.reParts);return}
+  if(L.step==='practice'&&pi===4&&(a.final||'').trim()){L.graded=true;L.draft=a.final;L.parts=partsOf(a.final,a.finalParts);return}
+  const d=S.drafts[L.id];if(d&&d.key===draftKey(L)){L.draft=d.draft||'';L.parts=d.parts?{...d.parts}:null}
+}
+/* 쓰는 중인 답을 학습별로 저장(타자 칠 때마다 저장하지 않고 잠깐 멈추면 저장) */
+let draftT;function draftSave(){const L=V.L;if(!L||L.only!=null)return;const k=draftKey(L);if(!k)return;
+  S.drafts[L.id]={key:k,draft:L.draft,parts:L.parts?{...L.parts}:null};clearTimeout(draftT);draftT=setTimeout(save,400)}
+const draftClear=id=>{if(S.drafts[id]){delete S.drafts[id];save()}};
 function startLesson(id,step,pi,ci,si){
   const l=byId(id);V.sheet=null;
   if(!l.ready){toast('이 학습은 아직 문제를 준비하고 있어요');return}
@@ -2977,7 +2991,7 @@ const ACT={
     V.L.only=pi;if(had)S.pos[id]=had;else delete S.pos[id];save();render()},
   /* 홈 '오늘의 학습'은 소개 페이지 없이 Warm-Up부터 */
   today(e){const id=e.dataset.id;startLesson(id,'warm');if(V.view==='lesson'){V.L.noIntro=true;if(!S.done[id])S.prog[id]=0}},
-  resume(e){const id=e.dataset.id,q=S.pos[id];if(q)startLesson(id,q.step,q.pi,q.ci,q.si);else startLesson(id)},
+  resume(e){const id=e.dataset.id,q=S.pos[id];if(q)startLesson(id,q.step,q.pi,q.ci,q.si);else startLesson(id);if(V.view==='lesson'&&q){lessonRestore();render()}},
   review:e=>startLesson(e.dataset.id,'concept'),
   open(e){const id=e.dataset.id;if(S.done[id]){V.sheet=id;render(true)}else if(S.pos[id])ACT.resume(e);else startLesson(id)},
   sheetx(){V.sheet=null;render(true)},
@@ -3006,11 +3020,11 @@ const ACT={
     S=fresh();save();V.confirmOut=false;V.settings=false;V.ob=0;V.filter='all';V.q='';V.tab='home';V.view='onb';render()},
   toast:e=>toast(e.dataset.msg),
   exit(){const L=V.L;
-    if(L&&L.draft&&L.draft.trim()&&!V.exitArm){V.exitArm=true;toast('쓰던 답은 저장되지 않아요. 나가려면 한 번 더 눌러요');setTimeout(()=>{V.exitArm=false},3000);return}
+    if(L&&L.only!=null&&!L.solved&&!L.graded&&L.draft&&L.draft.trim()&&!V.exitArm){V.exitArm=true;toast('쓰던 답은 저장되지 않아요. 나가려면 한 번 더 눌러요');setTimeout(()=>{V.exitArm=false},3000);return}
     V.exitArm=false;V.view='tabs';render()},
   poke(e){const b=document.getElementById('hb');e.classList.remove('jump');b.classList.remove('swap');void e.offsetWidth;e.classList.add('jump');b.textContent=POKES[pokeN++%POKES.length];fitHB();b.classList.add('swap')},
   go(e){const id=V.L.id;V.L.step=e.dataset.step;V.L.draft='';if(!S.done[id])S.prog[id]=0;render()},
-  warm(){const t=V.L.draft.trim();if(t.length<2)return;const a=AN();a.warm=t;a.re='';a.p1=null;a.miss={};save();V.L.step='concept';V.L.ci=0;V.L.draft='';render()},
+  warm(){const t=V.L.draft.trim();if(t.length<2)return;draftClear(V.L.id);const a=AN();a.warm=t;a.re='';a.p1=null;a.final='';a.p5=null;a.miss={};save();V.L.step='concept';V.L.ci=0;V.L.draft='';render()},
   cnext(){const n=LS[V.L.id].concepts.length;if(V.L.ci<n-1){V.L.ci++;render()}else{V.L.step='practice';V.L.pi=0;V.L.draft='';V.L.parts=null;V.L.solved=false;render()}},
   back(){const L=V.L,LC=LS[L.id],a=AN(),N=NP(L.id),last=LC.concepts.length-1;
     const reset=()=>{L.pick=null;L.pick2=null;L.fb=null;L.draft='';L.parts=null;L.tries=0};
@@ -3032,7 +3046,7 @@ const ACT={
   fxtog(e){V.L.orig=e.dataset.k==="1";render(true)},
   pnext(){const L=V.L;if(L.only!=null){retryDone();return}L.orig=false;S.prog[L.id]=Math.max(S.prog[L.id]||0,Math.min(L.pi+1,NP(L.id)-1));save();L.pi++;L.si=0;L.tries=0;L.parts=null;V.csheet=null;L.pick=null;L.pick2=null;L.solved=false;L.draft='';render()},
   async rewrite1(){V.csheet=null;const L=V.L,LC=LS[L.id],a=AN(),t=L.draft.trim();if(L.parts)a.reParts={...L.parts};if(t.length<6){L.fb=lazy;render(true);return}
-    a.re=t;a.p1=null;save();
+    a.re=t;a.p1=null;draftClear(L.id);save();
     const r=await ask(`화면: ${LC.warm.ai}
 학습자는 개념을 배우기 전에 이 화면을 보고 느낀 점을 이렇게 적었어: "${a.warm}"
 방금 ${LC.cnames} 개념을 배웠고, 같은 화면에 대해 답을 다시 썼어.
@@ -3071,7 +3085,7 @@ ${P.crit}
     if(k===P.right){L.solved=true;L.orig=false;L.fb={ok:true,say:P.okSay,ex:P.okEx,btn:'확인',items:it}}
     else{miss('p4',{ans:P.opts[k],right:P.opts[P.right]});L.fb={ok:false,say:'음, 다시 볼까? 할 수 있어',ex:P.no[k],btn:'다시 풀기',items:it}}render(true)},
   async final(){V.csheet=null;const L=V.L,LC=LS[L.id],a=AN(),t=L.draft.trim();if(L.parts)a.finalParts={...L.parts};if(t.length<6){L.fb=lazy;render(true);return}
-    a.final=t;S.prog[L.id]=NP(L.id);save();
+    a.final=t;S.prog[L.id]=NP(L.id);draftClear(L.id);save();
     const r=await ask(`화면: ${LC.p5.ai}
 팀원이 남긴 두루뭉실한 피드백 "${LC.p5.quote}"를, 학습자가 어디가 왜 문제인지 드러나게 고쳐 썼어.
 <답>${t}</답>
@@ -3086,7 +3100,7 @@ factText, principleText, consequenceText, improvementText에는 학습자 답에
     S.best[L.id]=Math.max(S.best[L.id]||0,p5get().score);save();L.graded=true;render()},
   rewrite(){const a=AN();V.L.graded=false;V.L.draft=a.final;V.L.parts=partsOf(a.final,a.finalParts);render()},
   finish(){if(V.L.only!=null){retryDone();return}const id=V.L.id,d=new Date(),k=dkey(d);
-    S.done[id]=true;S.prog[id]=NP(id);delete S.pos[id];if(!S.days.includes(k))S.days.push(k);S.tries[id]=(S.tries[id]||0)+1;
+    S.done[id]=true;S.prog[id]=NP(id);delete S.pos[id];delete S.drafts[id];if(!S.days.includes(k))S.days.push(k);S.tries[id]=(S.tries[id]||0)+1;
     const mine=recsFor(id);
     S.records=mine.concat(S.records.filter(r=>r.id!==id));
     addNote('done:'+id+':'+S.tries[id],'done',byId(id).title+' 완료!',(S.best[id]?`최고 ${S.best[id]}점이에요.`:'수고했어요!')+(mine.some(r=>r.miss)?' 틀린 문제는 MY에 모아 뒀어요.':''),id);
@@ -3111,13 +3125,13 @@ app.addEventListener('click',ev=>{if(V.busy)return;const el=ev.target.closest('[
 app.addEventListener('input',ev=>{
   if(ev.target.id==='nk'){const b=document.getElementById('nksave');if(b)b.disabled=!ev.target.value.trim()}
   if(ev.target.id==='q'){V.q=ev.target.value;document.getElementById('learn-list').innerHTML=learnList()}
-  if(ev.target.id==='ans'){V.L.draft=ev.target.value;const b=document.getElementById('submit');if(b)b.disabled=V.L.draft.trim().length<2}
+  if(ev.target.id==='ans'){V.L.draft=ev.target.value;const b=document.getElementById('submit');if(b)b.disabled=V.L.draft.trim().length<2;draftSave()}
   if(ev.target.classList&&ev.target.classList.contains('fpc-in')){const L=V.L,box=document.getElementById('fpc');if(!L.parts)L.parts={};
     const k=ev.target.id.slice(4);L.parts[k]=ev.target.value;const keys=box.dataset.keys.split('');L.draft=fpcJoin(L.parts,keys);
     ev.target.closest('.fr').classList.toggle('done',ev.target.value.trim().length>=2);
     ev.target.style.height='auto';ev.target.style.height=ev.target.scrollHeight+'px';
     const n=fpcFilled(L.parts,keys);document.getElementById('fcnt').textContent=`${keys.length}칸 중 ${n}칸 썼어요`;
-    const b=document.getElementById('submit');if(b)b.disabled=n<keys.length}
+    const b=document.getElementById('submit');if(b)b.disabled=n<keys.length;draftSave()}
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='nk'){ACT.nicksave();return}if(ev.key==='Escape'){if(V.nick){ACT.nickx()}else if(V.guide){ACT.guidex()}else if(V.inbox){ACT.inboxx()}else if(V.settings){V.settings=false;render(true)}else if(V.sheet){V.sheet=null;render(true)}else if(V.csheet){V.csheet=null;render(true)}}});
 /* 개념 카드 덱: 맨 위 카드를 옆으로 밀면 다음 카드가 올라와요. 뒤에 깔린 카드는 위쪽으로 살짝 보여요 */
