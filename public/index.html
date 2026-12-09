@@ -110,7 +110,9 @@ body{overflow:hidden}
 .ib-tx b{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.4}
 .ib-tx span{font-size:13px;color:#777;line-height:1.45}
 .ib-tx small{font-size:11.5px;color:#777D83;margin-top:5px}
-.ib-note:not(.un) .ib-tx b{font-weight:600;color:#555}
+.ib-note:not(.un){background:transparent;box-shadow:none;border:1px solid #E6E6E6}
+.ib-note:not(.un) .ib-ic{background:#ECEDEC;color:#A3A9A5}
+.ib-note:not(.un) .ib-tx b{font-weight:600;color:#7A7A7A}.ib-note:not(.un) .ib-tx span{color:#9A9A9A}
 .ib-dot{position:absolute;right:16px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--green)}
 .ib-empty{margin-top:90px;text-align:center;color:var(--mute);font-size:14px;line-height:1.6}
 .ib-off{text-align:center;color:var(--mute);font-size:12.5px;margin-top:6px}
@@ -1567,11 +1569,15 @@ function addNote(id,type,title,desc,lesson){
 function syncNotes(){
   if(!S.notif)return;
   const si=streakInfo();if(si.demo)return;const tk=dkey(new Date()),TD=pickToday();
+  /* 쉬는 중·연속 알림은 오늘 것만 남긴다 (지난 날 알림은 지금과 말이 안 맞는다) */
+  const n0=S.notes.length;S.notes=S.notes.filter(n=>n.type!=='streak'||n.id.endsWith(':'+tk));if(S.notes.length!==n0)save();
   if(!si.never&&!si.doneToday){
     if(si.rest>0)addNote('rest:'+tk,'streak','학습을 쉬고 있어요',`${si.rest}일째 쉬고 있어요. 가볍게 하나만 해 볼까요?`,TD);
     else if(si.streak>=1)addNote('streak:'+tk,'streak','연속 학습이 끊길 수 있어요',`어제까지 ${si.streak}일 연속이에요. 오늘 하나만 해 볼까요?`,TD)}
   ALL.forEach(l=>{if(began(l.id))addNote('pause:'+l.id,'pause','멈춘 학습이 있어요',`${l.title}, ${whereOf(l.id)}에서 멈췄어요. 이어서 해 볼까요?`,l.id)})}
 const liveNotes=()=>S.notes.filter(n=>!(n.type==='pause'&&!began(n.lesson)));
+/* 멈춘 학습 알림은 열 때마다 지금 위치로 다시 쓴다 */
+const noteDesc=n=>n.type==='pause'&&byId(n.lesson)?`${byId(n.lesson).title}, ${whereOf(n.lesson)}에서 멈췄어요. 이어서 해 볼까요?`:n.desc;
 const unreadN=()=>S.notif?liveNotes().filter(n=>!n.read).length:0;
 function agoTxt(t){const m=Math.floor((Date.now()-t)/6e4);if(m<1)return'방금 전';if(m<60)return m+'분 전';const h=Math.floor(m/60);if(h<24)return h+'시간 전';
   const d=Math.round((dayOf(dkey(new Date()))-dayOf(dkey(new Date(t))))/864e5);return d<=1?'어제':d+'일 전'}
@@ -1583,7 +1589,7 @@ function inbox(){
       ${ns.some(n=>!n.read)?'<button class="ib-all" data-act="noteall">모두 읽음</button>':''}</header>
     <div class="ib-list">${ns.length?ns.map(n=>`<button class="ib-note ${n.read?'':'un'}" data-act="note" data-nid="${esc(n.id)}">
       <span class="ib-ic">${NOTE_ICON[n.type]||NOTE_ICON.done}</span>
-      <span class="ib-tx"><b>${esc(n.title)}</b><span>${esc(n.desc)}</span><small>${agoTxt(n.t)}</small></span>${n.read?'':'<i class="ib-dot" aria-label="안 읽음"></i>'}</button>`).join('')
+      <span class="ib-tx"><b>${esc(n.title)}</b><span>${esc(noteDesc(n))}</span><small>${agoTxt(n.t)}</small></span>${n.read?'':'<i class="ib-dot" aria-label="안 읽음"></i>'}</button>`).join('')
       :'<p class="ib-empty">아직 알림이 없어요.<br>학습을 시작하면 여기에 소식이 쌓여요.</p>'}
       ${S.notif?'':'<p class="ib-off">알림이 꺼져 있어요. 설정에서 켜면 새 알림이 쌓여요.</p>'}</div></div>`}
 function home(){
@@ -3010,7 +3016,7 @@ const ACT={
   gprev(){gGo(Math.max(0,(V.gi||0)-1))},
   guidex(){V.guide=false;V.gfirst=false;render(true)},
   inbox(){V.inbox=true;render(true)},
-  inboxx(){V.inbox=false;S.notes.forEach(n=>{n.read=true});save();render(true)},
+  inboxx(){V.inbox=false;render(true)},
   noteall(){S.notes.forEach(n=>{n.read=true});save();render(true)},
   note(e){const n=S.notes.find(x=>x.id===e.dataset.nid);if(!n)return;n.read=true;save();V.inbox=false;
     if(n.type==='done'){V.tab='my';render()}
