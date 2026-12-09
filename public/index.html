@@ -1101,6 +1101,31 @@ details.card.tg .tgb{padding:0 14px 16px}
 .page-top{height:92px}.page-top .peek{top:14px}
 #learn-list>.chips{margin-top:16px;gap:8px}
 #learn-list .unit{margin:24px 20px 0;font-size:15px;font-weight:700;color:var(--ink)}#learn-list .unit::after{display:none}
+#learn-list .ufold{display:flex;align-items:center;gap:6px;font:inherit;color:inherit;padding:4px 0}
+#learn-list .ufold svg{width:12px;height:12px;color:#9AA29C;transition:transform .2s}
+#learn-list .ufold[aria-expanded="false"] svg{transform:rotate(-90deg)}
+#learn-list .lessons[hidden]{display:none}
+/* 학습 검색 화면: 학습 탭 자리 그대로, 검색창을 누르면 아래 목록만 목차로 바뀜 */
+.search.sr-open{width:calc(100% - 40px);text-align:left;cursor:text}.search.sr-open span{flex:1;font-size:16px;font-weight:500;color:var(--mute)}
+.search.sr-on{border-color:var(--green)}
+.sr-cols{display:flex;margin-top:14px;min-height:calc(100dvh - 176px);border-top:1px solid #ECECEC}
+.sr-units{width:150px;flex:none;background:#EEF0EE;padding:6px 0}
+.sr-u{display:block;width:100%;text-align:left;padding:16px 14px 16px 20px;font-size:14.5px;font-weight:700;color:#8A8A8A;line-height:1.4;position:relative}
+.sr-u[aria-pressed="true"]{background:var(--bg);color:var(--green)}
+.sr-clr{margin-left:auto;font-size:13px;font-weight:500;color:var(--mute);padding:4px 0}
+.sr-rec{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:12px 0 6px;padding:0 20px}.sr-rec::-webkit-scrollbar{display:none}
+.sr-rc{flex:none;display:flex;align-items:center;height:32px;border-radius:16px;border:1px solid #D5D5D5;background:#fff;padding:0 4px 0 14px;font-size:13px;color:#404040}
+.sr-rc .x{width:26px;height:26px;display:grid;place-items:center;color:var(--mute-2);font-size:11px}.sr-rc .x svg{width:11px;height:11px}
+.sr-ls{flex:1;min-width:0;padding:8px 12px 100px 10px}
+.sr-l{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 8px;border-radius:14px}
+.sr-l:active{background:var(--mint)}
+.sr-l img{width:52px;height:54px;border-radius:11px;flex:none;object-fit:cover}
+.sr-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.sr-l b{font-size:15px;font-weight:800;color:var(--ink);line-height:1.3}
+.sr-l .st{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:500;color:var(--mute)}
+.sr-l .st svg{width:15px;height:15px}
+.sr-l .st.d{color:var(--green);font-weight:700}.sr-l .st.p{color:var(--ink-2)}
+
 #learn-list .lessons{margin-top:12px;gap:12px}
 .sec-title{font-size:16px}
 .lesson h3,.resume .body h3{font-size:16px;font-weight:800}
@@ -1417,6 +1442,8 @@ let S=fresh();
 try{const v=localStorage.getItem('seedo:v3');if(v)S=Object.assign(S,JSON.parse(v))}catch(e){}
 /* 예전 저장본(게슈탈트 1 하나뿐)을 학습별 저장으로 옮김 */
 if(!S.ans)S.ans={};if(!Array.isArray(S.notes))S.notes=[];if(!S.drafts||typeof S.drafts!=='object')S.drafts={};
+if(!S.fold||typeof S.fold!=='object')S.fold={};
+if(!Array.isArray(S.recent))S.recent=[];
 if((S.warm||S.re||S.final||S.p1||S.p5)&&!S.ans.g1)S.ans.g1={warm:S.warm||'',re:S.re||'',final:S.final||'',p1:S.p1||null,p5:S.p5||null};
 ['warm','re','final','p1','p5'].forEach(k=>{delete S[k]});
 const AN=()=>{const a=S.ans[V.L.id]||(S.ans[V.L.id]={warm:'',re:'',final:'',p1:null,p5:null});if(!a.miss)a.miss={};return a};
@@ -1659,6 +1686,7 @@ function lessonCard(l){
     <button class="star" data-act="fav" data-id="${l.id}" aria-pressed="${!!S.fav[l.id]}" aria-label="${l.title} 즐겨찾기">${I.star(S.fav[l.id])}</button>
   </article>`;
 }
+const UCHEV='<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>';
 const FILTERS={all:()=>true,doing:l=>began(l.id),done:l=>S.done[l.id],fav:l=>S.fav[l.id]};
 function learnList(){
   const q=V.q.trim().toLowerCase(), f=FILTERS[V.filter];
@@ -1670,16 +1698,37 @@ function learnList(){
   const chips=[['all','전체'],['doing','진행 중'],['done','완료'],['fav','즐겨찾기']].map(c=>
     `<button class="chip" data-act="filter" data-f="${c[0]}" aria-pressed="${V.filter===c[0]}">${c[1]}${c[0]==='all'?'':' '+ALL.filter(FILTERS[c[0]]).length}</button>`).join('');
   let body;
-  if(V.filter==='all') body=UNITS.map(u=>`<h2 class="unit">${u.name}</h2><div class="lessons">${u.lessons.map(lessonCard).join('')}</div>`).join('');
+  if(V.filter==='all') body=UNITS.map((u,i)=>{const op=!S.fold[u.name];
+    return `<h2 class="unit"><button class="ufold" data-act="ufold" data-u="${i}" aria-expanded="${op}" aria-controls="ul${i}">${u.name}${UCHEV}</button></h2><div class="lessons" id="ul${i}" ${op?'':'hidden'}>${u.lessons.map(lessonCard).join('')}</div>`}).join('');
   else{const ls=ALL.filter(f);body=ls.length?`<div class="lessons">${ls.map(lessonCard).join('')}</div>`:`<div class="nores" style="margin-top:60px"><p>여기에 담긴 학습이 아직 없어요.</p></div>`}
   return `<div class="chips">${chips}</div>${body}`;
 }
 function learn(){
   return `<section class="screen">
     <header class="page-top"><h1>학습</h1><img class="peek" src="${A('char-peek')}" alt=""></header>
-    <label class="search">${I.search}<input id="q" type="search" placeholder="학습 검색" value="${esc(V.q)}" autocomplete="off" aria-label="학습 검색"></label>
-    <div id="learn-list">${learnList()}</div>
+    ${V.srch?`<label class="search sr-on">${I.search}<input id="q2" type="search" placeholder="학습 이름 검색" value="${esc(V.sq||'')}" autocomplete="off" aria-label="학습 검색"></label>
+    <div id="sr-body">${srchBody()}</div>`:`<button class="search sr-open" data-act="srch" aria-label="학습 검색 열기">${I.search}<span>학습 검색</span></button>
+    <div id="learn-list">${learnList()}</div>`}
   </section>${tabbar()}`;
+}
+/* 검색창을 누르면 열리는 화면: 글자를 치기 전엔 왼쪽 단원 · 오른쪽 학습 목차, 치면 검색 결과 */
+const curUnit=()=>{const l=ALL.find(x=>began(x.id))||ALL.find(x=>!S.done[x.id]);const i=l?UNITS.findIndex(u=>u.lessons.includes(l)):0;return i<0?0:i};
+const srSt=l=>S.done[l.id]?`<span class="st d">${I.checkC}완료</span>`:`<span class="st ${began(l.id)?'p':''}">${whereOf(l.id)}</span>`;
+const srRow=l=>`<button class="sr-l" data-act="sgo" data-id="${l.id}"><img src="${A(l.thumb)}" alt=""><span class="sr-t"><b>${l.title}</b>${srSt(l)}</span></button>`;
+/* 최근 검색: 검색 결과에서 학습을 열거나 Enter를 누르면 남김(최대 6개) */
+function addRecent(q){q=(q||'').trim();if(!q)return;S.recent=[q,...S.recent.filter(x=>x!==q)].slice(0,6);save()}
+const srRefresh=()=>{const b=document.getElementById('sr-body');if(b)b.innerHTML=srchBody()};
+function srchBody(){
+  const q=(V.sq||'').trim();
+  if(q){
+    const lq=q.toLowerCase(),hit=ALL.filter(l=>(l.title+l.sub).toLowerCase().includes(lq));
+    if(!hit.length)return `<div class="nores"><img src="${A('char-oops')}" alt=""><b>“${esc(q)}”은 없어요</b><p>다른 이름으로 찾아보세요<br>예) 근접성, 기표, 멘탈 모델</p></div>`;
+    return `<div class="result-head"><span class="sec-title">검색 결과</span><span class="count">${hit.length}</span></div><div class="lessons">${hit.map(lessonCard).join('')}</div>`;
+  }
+  const su=V.su||0,u=UNITS[su];
+  const rec=S.recent.length?`<div class="result-head"><span class="sec-title">최근 검색</span><button class="sr-clr" data-act="rqall">전체 삭제</button></div><div class="sr-rec">${S.recent.map((r,i)=>`<span class="sr-rc"><button data-act="rq" data-i="${i}">${esc(r)}</button><button class="x" data-act="rqx" data-i="${i}" aria-label="${esc(r)} 지우기">${I.x||'✕'}</button></span>`).join('')}</div>`:'';
+  return `${rec}<div class="result-head"><span class="sec-title">단원별로 보기</span></div><div class="sr-cols"><div class="sr-units">${UNITS.map((x,i)=>`<button class="sr-u" data-act="sunit" data-u="${i}" aria-pressed="${i===su}">${x.name}</button>`).join('')}</div>
+    <div class="sr-ls">${u.lessons.map(srRow).join('')}</div></div>`;
 }
 
 /* 홈·MY 공통: 학습 상태에 따라 싹수 그림이 바뀐다(쉰 날 수 → MY_STATES, 3일 연속 → 꽃, 그 외 → 기본) */
@@ -3005,7 +3054,7 @@ function startLesson(id,step,pi,ci,si){
   if(!l.ready){toast('이 학습은 아직 문제를 준비하고 있어요');return}
   V.view='lesson';V.segN=0;V.L={id,step:step||'intro',ci:ci||0,pi:pi||0,si:si||0,tries:0,pick:null,pick2:null,solved:false,fb:null,draft:'',graded:false};render();
 }
-function setTab(t){V.view='tabs';V.tab=t;V.settings=false;V.sheet=null;V.csheet=null;try{history.replaceState(null,'','#'+t)}catch(e){location.hash=t}render()}
+function setTab(t){V.view='tabs';V.tab=t;V.srch=false;V.sq='';V.settings=false;V.sheet=null;V.csheet=null;try{history.replaceState(null,'','#'+t)}catch(e){location.hash=t}render()}
 const lazy={ok:false,lazy:true,say:'ㅡㅡ 그게 다야?',ex:'눈에 걸린 데 딱 한 곳만 말해 봐.',btn:'다시 쓰기'};
 
 const ACT={
@@ -3024,7 +3073,7 @@ const ACT={
   today(e){const id=e.dataset.id;startLesson(id,'warm');if(V.view==='lesson'){V.L.noIntro=true;if(!S.done[id])S.prog[id]=0}},
   resume(e){const id=e.dataset.id,q=S.pos[id];if(q)startLesson(id,q.step,q.pi,q.ci,q.si);else startLesson(id);if(V.view==='lesson'&&q){lessonRestore();render()}},
   review:e=>startLesson(e.dataset.id,'concept'),
-  open(e){const id=e.dataset.id;if(S.done[id]){V.sheet=id;render(true)}else if(S.pos[id])ACT.resume(e);else startLesson(id)},
+  open(e){const id=e.dataset.id;if(V.srch)addRecent(V.sq);if(S.done[id]){V.sheet=id;render(true)}else if(S.pos[id])ACT.resume(e);else startLesson(id)},
   sheetx(){V.sheet=null;render(true)},
   csheet(){V.csheet=V.csheet?null:'one';render(true)},
   csheetx(){V.csheet=null;render(true)},
@@ -3032,6 +3081,16 @@ const ACT={
   csheet1(){V.csheet='one';render(true)},
   fav(e){const id=e.dataset.id;S.fav[id]=!S.fav[id];save();document.getElementById('learn-list').innerHTML=learnList();const st=app.querySelector(`.star[data-id="${id}"]`);if(st)st.classList.add('pop')},
   filter(e){V.filter=e.dataset.f;document.getElementById('learn-list').innerHTML=learnList()},
+  srch(){V.srch=true;V.sq='';V.su=curUnit();render(true);const i=document.getElementById('q2');if(i)i.focus()},
+  srchx(){V.srch=false;V.sq='';render(true)},
+  sunit(e){V.su=+e.dataset.u;document.getElementById('sr-body').innerHTML=srchBody()},
+  sgo(e){ACT.open(e)},
+  rq(e){V.sq=S.recent[+e.dataset.i]||'';const i=document.getElementById('q2');if(i)i.value=V.sq;srRefresh()},
+  rqx(e){S.recent.splice(+e.dataset.i,1);save();srRefresh()},
+  rqall(){S.recent=[];save();srRefresh()},
+  /* 학습 탭 단원 접기/펼치기: 접은 상태는 저장해서 다음에도 유지 */
+  ufold(e){const n=UNITS[+e.dataset.u].name;if(S.fold[n])delete S.fold[n];else S.fold[n]=true;save();
+    const op=!S.fold[n],b=e,l=document.getElementById(b.getAttribute('aria-controls'));b.setAttribute('aria-expanded',op);if(l)l.hidden=!op},
   settings(){V.settings=!V.settings;V.confirmOut=false;render(true)},
   nick(){V.settings=false;V.nick=true;render(true);const el=document.getElementById('nk');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}},
   nickx(){V.nick=false;render(true)},
@@ -3154,10 +3213,13 @@ factText, principleText, consequenceText, improvementText에는 학습자 답에
   home:()=>setTab('home'),
   tomy:()=>setTab('my')
 };
+/* 검색 화면은 검색창·칩·단원·학습 말고 다른 곳(제목, 빈 곳)을 누르면 닫힌다 */
+app.addEventListener('click',ev=>{if(V.srch&&V.view==='tabs'&&V.tab==='learn'&&!V.sheet&&ev.target.closest('.screen')&&!ev.target.closest('button,input,.search,.sr-units,.sr-rec,.card'))ACT.srchx()});
 app.addEventListener('click',ev=>{if(V.busy)return;const el=ev.target.closest('[data-act]');if(el&&!el.disabled&&ACT[el.dataset.act])ACT[el.dataset.act](el)});
 app.addEventListener('input',ev=>{
   if(ev.target.id==='nk'){const b=document.getElementById('nksave');if(b)b.disabled=!ev.target.value.trim()}
   if(ev.target.id==='q'){V.q=ev.target.value;document.getElementById('learn-list').innerHTML=learnList()}
+  if(ev.target.id==='q2'){V.sq=ev.target.value;document.getElementById('sr-body').innerHTML=srchBody()}
   if(ev.target.id==='ans'){V.L.draft=ev.target.value;const b=document.getElementById('submit');if(b)b.disabled=V.L.draft.trim().length<2;draftSave()}
   if(ev.target.classList&&ev.target.classList.contains('fpc-in')){const L=V.L,box=document.getElementById('fpc');if(!L.parts)L.parts={};
     const k=ev.target.id.slice(4);L.parts[k]=ev.target.value;const keys=box.dataset.keys.split('');L.draft=fpcJoin(L.parts,keys);
@@ -3166,7 +3228,10 @@ app.addEventListener('input',ev=>{
     const n=fpcFilled(L.parts,keys);document.getElementById('fcnt').textContent=`${keys.length}칸 중 ${n}칸 썼어요`;
     const b=document.getElementById('submit');if(b)b.disabled=n<keys.length;draftSave()}
 });
-document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='nk'){ACT.nicksave();return}if(ev.key==='Escape'){if(V.nick){ACT.nickx()}else if(V.guide){ACT.guidex()}else if(V.inbox){ACT.inboxx()}else if(V.settings){V.settings=false;render(true)}else if(V.sheet){V.sheet=null;render(true)}else if(V.csheet){V.csheet=null;render(true)}}});
+/* 한글은 글자를 조합하는 중에 Enter가 먼저 들어온다. 그때 바로 처리(blur)하면 마지막 글자가 한 번 더 붙으므로, 조합이 끝난 뒤에 처리한다 */
+const qEnter=t=>{addRecent(t.value);t.blur()};
+document.addEventListener('compositionend',ev=>{if(ev.target.id==='q2'&&V.qEnter){V.qEnter=false;const t=ev.target;setTimeout(()=>qEnter(t),0)}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='q2'){if(ev.isComposing||ev.keyCode===229){V.qEnter=true;return}qEnter(ev.target);return}if(ev.key==='Enter'&&ev.target.id==='nk'){ACT.nicksave();return}if(ev.key==='Escape'){if(V.nick){ACT.nickx()}else if(V.guide){ACT.guidex()}else if(V.inbox){ACT.inboxx()}else if(V.srch){ACT.srchx()}else if(V.settings){V.settings=false;render(true)}else if(V.sheet){V.sheet=null;render(true)}else if(V.csheet){V.csheet=null;render(true)}}});
 /* 개념 카드 덱: 맨 위 카드를 옆으로 밀면 다음 카드가 올라와요. 뒤에 깔린 카드는 위쪽으로 살짝 보여요 */
 const deck={nat:[],drag:null};
 function deckLayout(anim){const d=app.querySelector('.cdeck');if(!d)return;const cs=[...d.children],k=V.L.ci;
