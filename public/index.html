@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 아이폰은 글자가 16px보다 작은 입력칸을 누르면 화면을 확대한다. 앱 전체를 90%로 줄여 쓰고 있어서(zoom:.9) 16px 입력칸도 14.4px가 되므로,
+   아이폰에서만 자동 확대를 막는다(두 손가락 확대는 iOS가 그대로 허용). 안드로이드는 자동 확대가 없어 손대지 않는다 */
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content='width=device-width, initial-scale=1, maximum-scale=1';</script>
 <title>SEEDO 프로토타입</title>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
