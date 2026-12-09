@@ -1192,6 +1192,9 @@ details.old.top{margin:0 0 12px;border-top:0;padding:0 0 12px;border-bottom:1px 
 .el-mock .lb{display:block;flex:1;height:14px;border-radius:3px;background:#F2F3F5}
 .el-mock b{flex:none;width:16px;height:16px;border-radius:3px;background:#5F646A;box-shadow:inset 0 0 0 1px #B7BCC2}
 .today-card .preview.ph{padding:14px;justify-content:center;overflow:hidden;height:clamp(180px,32vh,300px);box-sizing:border-box;margin-top:14px}
+.today-card h2.tq{line-height:1.45;margin:10px 0 14px}
+.tq-pic{position:relative;width:100%;aspect-ratio:1.5;max-height:clamp(180px,32vh,300px);overflow:hidden;border-radius:16px;background:#E9E9E9}
+.tq-pic img{display:block;width:100%;height:100%;object-fit:cover}
 .tp-img{display:flex;gap:6px;justify-content:center;align-items:center;width:100%;height:100%}
 .tp-img img{display:block;max-width:100%;max-height:100%;border-radius:10px;object-fit:contain}
 .tp-img.n2 img{max-width:calc(50% - 3px)}
@@ -1541,6 +1544,24 @@ function pickToday(){
   const f=ALL.find(l=>!S.done[l.id]&&!began(l.id))||ALL.find(l=>!S.done[l.id]);
   const id=f?f.id:ALL[((Math.floor(dayOf(tk)/864e5)%ALL.length)+ALL.length)%ALL.length].id;
   S.today={d:tk,id};save();return id}
+/* 홈 '오늘의 학습' 카드: Warm-Up 사진에서 문제 부분만 확대해 보여 주고, 그 문제를 질문으로 묻는다.
+   i: Warm-Up 사진 중 몇 번째(나쁜 예), c: [확대 중심 x, y (0~1), 배율] */
+const TODAY_Q={
+  sign:{q:'갈림길에서 우회전하려는데 왜 망설여질까요?',i:1,c:[.5,.66,1.2]},
+  aff:{q:'미는 문인데 왜 자꾸 당기게 될까요?',c:[.6,.6,1.25]},
+  mm:{q:'시트 버튼을 조작할 때마다 왜 멈칫하게 될까요?',c:[.1,.5,1.65]},
+  cm:{q:'엄마는 왜 매번 TV 전원을 잘 못 켤까요?',c:[.5,.04,2]},
+  near:{q:'층을 누르려는데 왜 망설여질까요?',c:[.35,.15,1.9]},
+  fg:{q:'횡단보도 표지판을 왜 잘 못 보고 지나칠까요?',c:[.46,.58,1.6]},
+  sym:{q:'문을 볼 때마다 왜 거슬릴까요?',c:[.5,.45,1.25]},
+  fate:{q:'여기 주차해도 되는지 왜 헷갈릴까요?',c:[.5,.3,1]},
+  chunk:{q:'내가 원하는 음료를 왜 한참 찾게 될까요?',c:[.5,.3,1]},
+  hick:{q:'원하는 버튼을 누르기까지 왜 오래 걸릴까요?',c:[.5,.3,1]},
+  fitts:{q:'운전 중에 음량 조절이 왜 힘들까요?',c:[.85,.4,1.45]}};
+const warmImgs=id=>{const w=LS[id]&&LS[id].warm;if(!w)return[];let h='';try{h=typeof w.mock==='function'?w.mock(false):w.mock}catch(e){}
+  return [...h.matchAll(/<img[^>]*?src="([^"]+)"/g)].map(m=>m[1])};
+const todayCrop=id=>{const t=TODAY_Q[id],src=t&&warmImgs(id)[t.i||0];if(!src)return '';const [x,y,z]=t.c,o=`${x*100}% ${y*100}%`;
+  return `<div class="tq-pic" role="img" aria-label="${esc(LS[id].warm.title)} 사진"><img src="${src}" alt="" style="object-position:${o};transform-origin:${o};transform:scale(${z})"></div>`};
 const todayPrev=id=>{
   const w=LS[id]&&LS[id].warm;if(!w)return `<div class="preview" role="img" aria-label="회원가입 폼 화면">${formMock}</div>`;
   let h='';try{h=typeof w.mock==='function'?w.mock(false):w.mock}catch(e){}
@@ -1606,8 +1627,8 @@ function home(){
     </header>
     <section class="today-card">
       <div class="today-head"><p class="eyebrow">오늘의 학습</p><span class="tag">${ALL.find(l=>l.id===TD).title}</span></div>
-      <h2>아래 디자인의 문제점은?</h2>
-      ${todayPrev(TD)}
+      ${TODAY_Q[TD]&&todayCrop(TD)?`<h2 class="tq">${TODAY_Q[TD].q}</h2>${todayCrop(TD)}`
+      :`<h2>아래 디자인의 문제점은?</h2>${todayPrev(TD)}`}
       ${todayOn?`<div class="today-prog"><div class="bar"><i style="width:${pct(TD)}%"></i></div><div class="meta"><span>${whereOf(TD)}에서 멈췄어요</span><span>약 10분</span></div></div>`:''}
       ${todayOn?`<button class="start" data-act="resume" data-id="${TD}">이어서 하기</button>`
         :`<button class="start" data-act="today" data-id="${TD}">${S.done[TD]?'다시 학습하기':'시작하기'}</button>`}
