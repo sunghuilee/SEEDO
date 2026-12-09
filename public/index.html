@@ -1496,6 +1496,10 @@ const str=(v,max)=>typeof v==='string'&&v.trim()?v.trim().slice(0,max):null;
 /* AI 채점 공통 기준: 띄어쓰기·맞춤법 때문에 있는 걸 없다고 하지 않게, 한마디가 판정과 다른 말을 하지 않게 */
 const AI_RULE=pn=>`판단할 때 띄어쓰기·맞춤법·말투는 보지 마. 원칙 이름을 "${pn.replace(/\s/g,'')}"처럼 붙여 썼거나 조금 틀리게 써도 같은 이름이면 Principle로 인정해. 화면의 요소(예: 손잡이, 버튼, 이름표)를 짚어 그 모습을 말했으면 Fact야. 사용자가 무엇을 하게 되는지나 어떻게 느끼는지를 말했으면 Consequence야.
 say는 네가 위에서 내린 true/false 판단과 반드시 같은 말을 해야 해. true로 판단한 항목을 빠졌다거나 안 나왔다고 말하면 안 돼.`;
+/* 원칙 이름이 답에 글자 그대로 있으면(띄어쓰기·붙임표 무시) AI가 false라고 해도 Principle로 인정한다.
+   이름이 있는데 "원칙 이름이 빠졌어요"가 뜨는 일을 막는다 */
+const nameRx=pn=>new RegExp(pn.replace(/[-·\s]+/g,'').split('').map(ch=>ch.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('[\\s\\-·]*'));
+function forceP(r,t,pn){if(!r||r.principle)return;const m=nameRx(pn).exec(t);if(m){r.principle=true;if(!r.principleText||t.indexOf(r.principleText)<0)r.principleText=m[0]}}
 /* 한마디가 판정과 어긋나면(있다고 판정한 걸 빠졌다고 말하면) 쓰지 않는다 */
 const SAY_MISS='(빠졌|빠져|안 나왔|안 나와|없어|없네|없고|안 썼|안 들어)';
 const sayOK=(say,g)=>!!say&&!(g.p&&new RegExp('(이름|원칙)[은는이가도]?\\s?(아직\\s|또\\s)?'+SAY_MISS).test(say))
@@ -3084,6 +3088,7 @@ const ACT={
 ${AI_RULE(LC.pname)}
 할 일 3: factText, principleText, consequenceText에는 학습자 답에서 그 항목에 해당하는 구절을 한 글자도 바꾸지 말고 답에 있는 그대로 복사해서 넣어. 한 구절만, 2~25자로 짧게 잡고, 답 전체나 문장 하나 통째로 넣지 마. 해당 항목이 없거나 확실하지 않으면 빈 문자열("")로 둬. 답에 없는 글자를 만들어 내면 안 돼.
 출력: {"fact":boolean,"principle":boolean,"consequence":boolean,"say":string,"factText":string,"principleText":string,"consequenceText":string}`);
+    forceP(r,t,LC.pname);
     if(r){const fl={f:!!r.fact,p:!!r.principle,c:!!r.consequence};a.p1={for:t,f:fl.f,p:fl.p,c:fl.c,sp:cleanSpans({f:r.factText,p:r.principleText,c:r.consequenceText},t,fl),say:(x=>sayOK(x,fl)?x:sayP1(fl,quoteOf(t),LC.pname))(str(r.say,180)),ai:true};save()}
     L.solved=true;L.orig=false;render()},
   again1(){const L=V.L,a=AN();L.solved=false;L.draft=a.re;L.parts=partsOf(a.re,a.reParts);render()},
@@ -3122,6 +3127,7 @@ ${AI_RULE(LC.p5name||LC.pname)}
 say는 한두 문장(80자 이내)의 반응이야. 느낌만 있으면 "화면의 어디가 그래? 한 군데만 짚어 줘", 어디인지는 있는데 이유가 없으면 "사용자한테 무슨 일이 생겨?", 어디와 이유가 다 있는데 원칙 이름이 없으면 "방금 배운 이름으로 한 번만 다시 말해 볼래?" 쪽으로, 다 있으면 칭찬해 줘. 학습자가 쓴 표현을 짧게 인용하면 좋아.
 factText, principleText, consequenceText, improvementText에는 학습자 답에서 그 항목에 해당하는 구절을 한 글자도 바꾸지 말고 답에 있는 그대로 복사해서 넣어. 한 구절만, 2~25자로 짧게 잡고, 답 전체나 문장 하나 통째로 넣지 마. 해당 항목이 없거나 확실하지 않으면 빈 문자열("")로 둬. 답에 없는 글자를 만들어 내면 안 돼.
 출력: {"fact":boolean,"principle":boolean,"consequence":boolean,"improvement":boolean,"say":string,"factText":string,"principleText":string,"consequenceText":string,"improvementText":string}`);
+    forceP(r,t,LC.p5name||LC.pname);
     if(r){const f=!!r.fact,p=!!r.principle,c=!!r.consequence,i2=!!r.improvement;a.p5={for:t,f,p,c,i:i2,sp:cleanSpans({f:r.factText,p:r.principleText,c:r.consequenceText,i:r.improvementText},t,{f,p,c,i:i2}),score:(f+p+c+i2)*25,pass:f&&p,say:(x=>sayOK(x,{f,p,c})?x:null)(str(r.say,140)),ai:true}}
     else a.p5=null;
     S.best[L.id]=Math.max(S.best[L.id]||0,p5get().score);save();L.graded=true;render()},
