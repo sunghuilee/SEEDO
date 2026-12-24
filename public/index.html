@@ -1761,6 +1761,20 @@ const wkKey=()=>{const t=dayOf(dkey(new Date()));return dkey(plus(t,-((t.getDay(
 const dLeft=()=>{const l=(7-new Date().getDay())%7;return l?'D-'+l:'D-day'};
 const mDone=()=>S.missions.find(m=>m.wk===wkKey());
 const mWhen=m=>{const w=Math.round((dayOf(wkKey())-dayOf(m.wk))/6048e5);return w<=0?'이번 주':w===1?'지난주':w+'주 전'};
+/* 발견 노트 체험용 샘플 3개(1~3주 전). 이번 주 미션은 비워 둬서 직접 해 볼 수 있다.
+   샘플 기록으로 시작한 사람에게만 한 번 넣는다. 이미 저장한 발견이 있으면 넣지 않음 */
+function missionSeed(){
+  if(S.missions.length)return;
+  try{if(!localStorage.getItem('seedo:seeded')||localStorage.getItem('seedo:seeded-m'))return;localStorage.setItem('seedo:seeded-m','1')}catch(e){return}
+  const wk=n=>dkey(plus(dayOf(wkKey()),-7*n));
+  S.missions=[
+    {n:3,img:'assets/remote-bad.png',box:{x:22,y:25,w:65,h:70},name:'할머니 댁 리모컨',tag:'청킹',parts:{f:'숫자, 녹화, 재생 버튼이 같은 모양으로 빽빽하게 붙어 있어요',c:'채널 하나 바꾸려고 해도 버튼을 처음부터 다 훑어야 해요',i:'숫자, 채널, 재생끼리 묶고 묶음 사이를 띄워요'}},
+    {n:2,img:'assets/ad-bad.webp',box:{x:81.5,y:6.5,w:9,h:8},name:'쇼핑 앱 광고 팝업',tag:'피츠의 법칙',parts:{f:'닫기 버튼이 오른쪽 위 구석에 아주 작게 있어요',c:'닫으려다 자꾸 빗나가서 광고가 눌려요',i:'닫기 버튼을 키우고, 쿠폰 받기 아래에 닫기를 하나 더 둬요'}},
+    {n:1,img:'assets/elev-bad.webp',box:{x:7,y:41,w:72,h:25},name:'병원 엘리베이터',tag:'근접성',parts:{f:'층 안내판이 왼쪽 버튼과 오른쪽 버튼 사이에 비슷한 간격으로 끼어 있어요',c:'안내판이 어느 버튼 설명인지 헷갈려서 다른 층을 눌러요',i:'안내판을 자기 버튼 바로 옆에 붙이고, 다음 버튼과는 띄워요'}}
+  ].map(({n,...m})=>({...m,wk:wk(n),date:wk(n)}));
+  save();
+}
+if(S.onboarded)missionSeed();
 /* 정리 칸: 레슨과 같은 F·P·C·개선안 4칸. P는 원칙 칩을 고르고 이유를 한 줄 */
 const M_ROWS=()=>FPC_ROWS;
 const mOk=(M,k)=>k==='p'?!!M.tag:(M.parts[k]||'').trim().length>=2;
@@ -3241,7 +3255,7 @@ const lazy={ok:false,lazy:true,say:'ㅡㅡ 그게 다야?',ex:'눈에 걸린 데
 const ACT={
   tab:e=>setTab(e.dataset.tab),
   obnext(){if(V.ob<OB.length-1){V.ob++;render()}else{const el=document.getElementById('nm');S.name=el?el.value.trim().slice(0,8):'';ACT.obskip()}},
-  obskip(){S.onboarded=true;demoSeed();save();V.view='tabs';V.tab='home';V.guide=true;V.gfirst=true;V.gi=0;render()},
+  obskip(){S.onboarded=true;demoSeed();missionSeed();save();V.view='tabs';V.tab='home';V.guide=true;V.gfirst=true;V.gi=0;render()},
   start:e=>startLesson(e.dataset.id),
   /* MY '다시 풀기': 그 문제 하나만 바로 연다 */
   recf(e){V.recf=e.dataset.id;V.reco=null;render(true)},
