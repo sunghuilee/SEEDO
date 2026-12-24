@@ -1367,6 +1367,10 @@ details.old.top{margin:0 0 12px;border-top:0;padding:0 0 12px;border-bottom:1px 
 .screen.flow>.flow-head{position:sticky;top:0;z-index:5;background:var(--bg);padding-bottom:12px}
 .screen.flow>.flow-head::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(var(--bg),rgba(246,246,246,0));pointer-events:none}
 .screen.flow>.flow-head+.flow-body{padding-top:14px}
+/* 미션 진행 화면도 제목줄·진행 바 고정 */
+.mi-top{position:sticky;top:0;z-index:5;background:var(--bg);padding-bottom:8px}
+.mi-top::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(var(--bg),rgba(246,246,246,0));pointer-events:none}
+.mi-top+.mi-body{margin-top:-8px}
 /* 싹수의 질문 카드 */
 .qcard{position:relative;background:#E3F4E9;border:1px solid #BFE2CB;border-radius:20px;padding:12px 16px 16px;margin-top:34px;box-shadow:none}
 .qcard>img{position:absolute;left:10px;top:-40px;height:78px;width:auto}   /* 그림마다 폭이 달라서 높이로 맞춤 → 싹수 몸 크기가 같아짐 */
@@ -1844,7 +1848,7 @@ function missionFlow(){
       ${M.wk?'':`<div class="mi-saved"><span>✓</span><div><b>미션 탭 › 내 발견 노트에 저장했어요</b><small>이번 주 미션 완료</small></div></div>`}
       <button class="btn primary" data-act="mexit">${M.wk?'닫기':'발견 노트 보기'}</button>${M.wk?'':'<button class="btn ghost" data-act="home">홈으로</button>'}`;
   }
-  return `<section class="screen">${head}<div class="mi-body">${b}</div></section>`;
+  return `<section class="screen"><div class="mi-top">${head}</div><div class="mi-body">${b}</div></section>`;
 }
 const circ=(bx,sm)=>bx?`<span class="circ" style="left:${bx.x}%;top:${bx.y}%;width:${bx.w}%;height:${bx.h}%;${sm?'border-width:1.5px;border-radius:5px':''}"></span>`:'';
 /* 사진은 폭 720px JPEG로 줄여서 저장(로컬 저장 용량 때문) */
